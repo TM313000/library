@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テックイベント暦 11/27〜12/18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 文字は最小限。色と動きで伝える
+   IDEA: 壁掛けカレンダー。マスを押すと、そのマスがカードに伸びる
+   PICTURE: カレンダーそのもの。山場の日は脈打つ
+   COLOUR and TYPE: 淡いパステル。ピンク(株)・ミント(カンファ)・ラベンダー(学会) / Libre Franklin + Noto Sans JP
+   LAYOUT: タイトル1行→絞り込み→カレンダー。詳細は中央カード */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fd,#1d1e2b);--card:light-dark(#ffffff,#292a3b);--ink:light-dark(#2e3148,#ecebf7);--mut:light-dark(#8689a3,#a3a5c0);--line:light-dark(#e4e6f3,#3a3c52);
+--s:light-dark(#ffb8c8,#6b3346);--st:light-dark(#9c2f4d,#ffc7d4);--c:light-dark(#a8e6d2,#245e50);--ct:light-dark(#156350,#b5efdd);--a:light-dark(#cdc2fb,#463a80);--at:light-dark(#4a35a0,#d6ccff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans JP","Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+.band{padding:clamp(16px,3vw,36px) max(3vw,10px);max-width:1000px;margin:0 auto}
+h1{font:800 clamp(24px,5vw,38px)/1.1 "Libre Franklin","Noto Sans JP",sans-serif;margin:0}
+h1 span{color:var(--mut);font-weight:500;font-size:.5em;margin-left:.6em;white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bar button{font:700 14px "Noto Sans JP",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .25s,color .25s,transform .15s}
+.bar button:active{transform:scale(.94)}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar i{width:11px;height:11px;border-radius:3px}
+button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{font-size:12px;font-weight:700;text-align:center;color:var(--mut);padding-bottom:2px}
+.wd.su{color:var(--st)}.wd.sa{color:var(--at)}
+.cell{appearance:none;border:0;border-radius:10px;background:var(--card);color:var(--ink);text-align:start;padding:7px 6px;min-height:104px;display:flex;flex-direction:column;gap:3px;cursor:pointer;font:inherit;position:relative;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s}
+.cell:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgb(0 0 0/.14)}
+.cell:active{transform:scale(.95)}
+.cell.out{background:transparent;opacity:.35;cursor:default;pointer-events:none}
+.cell{box-shadow:0 1px 3px rgb(46 49 72/.07)}.cell.hot{background:color-mix(in srgb,var(--s) 32%,var(--card))}
+.cell.hot::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--s);animation:pulse 2s ease-in-out infinite;pointer-events:none}
+.num{font:800 17px/1 "Libre Franklin"}
+.num .m{font-size:11px;color:var(--mut);font-weight:500;margin-left:2px}
+.chip{display:block;font-size:12px;font-weight:700;line-height:1.35;padding:2px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pop .35s cubic-bezier(.2,.9,.3,1.5) both;animation-delay:calc(var(--j)*45ms)}
+.chip.s,.dots .s,.rowb.s{background:var(--s)}.chip.c,.dots .c,.rowb.c{background:var(--c)}.chip.a,.dots .a,.rowb.a{background:var(--a)}
+.chip.s{color:var(--st)}.chip.c{color:var(--ct)}.chip.a{color:var(--at)}.span{opacity:.55}
+.more{font-size:12px;color:var(--mut);font-weight:700}
+.dots{display:none;flex-wrap:wrap;gap:3px}
+.dots span{width:9px;height:9px;border-radius:3px;animation:pop .35s cubic-bezier(.2,.9,.3,1.5) both;animation-delay:calc(var(--j)*45ms)}
+.first .cell{animation:rise .45s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*16ms)}
+.hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.hl{appearance:none;border:0;font:inherit;color:var(--ink);text-align:start;cursor:pointer;border-radius:16px;padding:14px 14px 12px;background:linear-gradient(150deg,color-mix(in srgb,var(--s) 55%,var(--card)),var(--card) 75%);box-shadow:0 1px 3px rgb(46 49 72/.07);opacity:0;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s}
+.hl.in{animation:rise .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--i)*90ms);opacity:1}
+.hl:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgb(46 49 72/.16)}.hl:active{transform:scale(.96)}
+.hd{font:800 30px/1 "Libre Franklin";display:block}.hd small{font:700 13px "Noto Sans JP";color:var(--st);margin-left:7px}
+.hi{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:6px;font-weight:700;font-size:14px;margin-top:7px}
+.hi b{font-family:"Libre Franklin";color:var(--st)}
+.hl.in .hi{animation:rise .4s both;animation-delay:calc(var(--i)*90ms + var(--j)*70ms + 200ms)}
+@media(max-width:640px){.hls{grid-template-columns:minmax(0,1fr)}}
+.foot{color:var(--mut);font-size:12px;margin:10px 0 56px}
+.ov{position:fixed;inset:0;z-index:10;background:rgb(46 49 72/.28);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.ov[hidden]{display:none}
+.card{position:fixed;inset:0;margin:auto;width:min(92vw,440px);height:fit-content;max-height:82vh;overflow:auto;background:var(--card);border-radius:20px;padding:18px 16px 16px;box-shadow:0 24px 60px rgb(0 0 0/.35);transform-origin:top left;will-change:transform}
+.card.hot{border-top:6px solid var(--s)}
+.top{display:flex;align-items:center;gap:8px}
+.big{font:800 44px/1 "Libre Franklin";flex:1}
+.big small{font:700 16px "Noto Sans JP";color:var(--mut);margin-left:8px}
+.ib{appearance:none;border:0;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;transition:transform .15s,background .2s}
+.ib:active{transform:scale(.88)}.ib:disabled{opacity:.25;cursor:default}
+.list{margin-top:14px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:5px minmax(0,1fr);gap:11px;animation:rise .4s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--j)*55ms + 120ms)}
+.rowb{border-radius:3px}
+.rt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-weight:700;line-height:1.35}
+.q{font-size:11px;border:1.5px solid var(--mut);color:var(--mut);border-radius:4px;padding:0 5px;white-space:nowrap}
+.jst{font:700 14px "Libre Franklin","Noto Sans JP";color:var(--st);white-space:nowrap}
+.rp{font-size:14px;color:var(--mut);margin:1px 0 0}
+.none{color:var(--mut);margin:14px 0 4px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(1.04)}}
+@media(max-width:640px){.cal{gap:3px}.cell{min-height:62px;padding:6px 4px;border-radius:8px}.chip,.more{display:none}.dots{display:flex}.num{font-size:15px}.num .m{display:block;margin:0}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>テックイベント<span>11/27 – 12/18</span></h1>
+<div class="bar" role="group" aria-label="絞り込み">
+<button data-f="all" aria-pressed="true">すべて</button>
+<button data-f="s" aria-pressed="false"><i style="background:var(--s)"></i>株</button>
+<button data-f="c" aria-pressed="false"><i style="background:var(--c)"></i>カンファ</button>
+<button data-f="a" aria-pressed="false"><i style="background:var(--a)"></i>学会</button>
+</div>
+<div class="cal first" id="cal"></div>
+<div class="hls" id="hls"></div>
+<p class="foot">時刻は日本時間　ピンク枠＝山場　薄い色＝開催期間中</p>
+</main>
+<div class="ov" id="ov" hidden>
+<div class="card" id="card" role="dialog" aria-modal="true" aria-label="その日のイベント">
+<div class="top"><div class="big" id="big"></div><button class="ib" id="prev" aria-label="前の日">‹</button><button class="ib" id="next" aria-label="次の日">›</button><button class="ib" id="close" aria-label="閉じる">×</button></div>
+<div class="list" id="list"></div>
+</div>
+</div>
+<a href="../index.html" style="position:fixed;left:12px;bottom:14px;z-index:9;padding:8px 14px;border-radius:99px;background:rgba(20,22,40,.86);color:#fff;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← ライブラリ</a>
+<script>
+{
+const E=[
+{d:"11-27",k:"s",n:"米短縮取引",t:"米市場 短縮取引",jst:"翌3:00終了",p:"薄商いで値が飛びやすい"},
+{d:"11-29",e:"12-04",k:"a",n:"MRS",t:"MRS Fall Meeting",p:"材料学会。GaN・光材料"},
+{d:"11-30",e:"12-04",k:"c",n:"re:Invent",t:"AWS re:Invent",jst:"基調講演 12/2 1:30",p:"AIインフラ・自社チップ"},
+{d:"11-30",e:"12-03",k:"c",n:"GTC D.C.",t:"NVIDIA GTC D.C.",jst:"基調講演 12/2 4:00",p:"ジェンスン・フアン登壇"},
+{d:"12-01",k:"s",n:"MRVL決算",t:"Marvell 決算",jst:"12/2 6:30",p:"光DSP・カスタムチップ"},
+{d:"12-01",k:"s",n:"CRDO決算",t:"Credo 決算",jst:"12/2 7:00",p:"前回は翌日 −20%"},
+{d:"12-01",k:"s",n:"CRWD決算",t:"CrowdStrike 決算",jst:"12/2 7:00",p:"ソフト株の地合い"},
+{d:"12-01",k:"c",n:"UBS",t:"UBS Tech & AI Conference",p:"投資家向け。AMDなど登壇"},
+{d:"12-02",k:"s",n:"CRM・SNOW",t:"Salesforce・Snowflake 決算",jst:"12/3 7:00",p:"AIソフト需要"},
+{d:"12-04",k:"s",n:"雇用統計",t:"米雇用統計",jst:"22:30",p:"FOMC前の最後の雇用データ"},
+{d:"12-06",e:"12-12",k:"a",n:"NeurIPS",t:"NeurIPS 2026",p:"AI最大の学会。本会議 12/8–10"},
+{d:"12-08",k:"c",n:"WF TMT",t:"Wells Fargo TMT Summit",p:"投資家向け"},
+{d:"12-08",e:"12-09",k:"c",n:"Nasdaq London",t:"Nasdaq London Investor Conf.",q:"推定",p:"投資家向け"},
+{d:"12-08",e:"12-10",k:"c",n:"Q2B 量子",t:"Q2B × Chicago Quantum Summit",p:"量子コンピュータ"},
+{d:"12-09",k:"s",n:"FOMC",t:"FOMC 結果",jst:"12/10 4:00",p:"金利見通しも更新"},
+{d:"12-09",k:"s",n:"AVGO決算",t:"Broadcom 決算",jst:"12/10 7:00",p:"AIチップ・ネットワーク"},
+{d:"12-09",k:"s",n:"ADBE決算",t:"Adobe 決算",q:"予定",jst:"12/10 朝",p:"生成AIの収益化"},
+{d:"12-09",k:"c",n:"Barclays",t:"Barclays Tech Conference",jst:"AMD 12/10 2:55",p:"投資家向け"},
+{d:"12-09",e:"12-11",k:"c",n:"SEMICON JP",t:"SEMICON Japan",p:"東京ビッグサイト。第50回"},
+{d:"12-10",k:"s",n:"CIEN決算",t:"Ciena 決算",jst:"22:30",p:"光伝送。寄り前発表"},
+{d:"12-10",k:"s",n:"米CPI",t:"米CPI",jst:"22:30",p:"FOMCの翌日"},
+{d:"12-11",k:"s",n:"NDX入替",t:"Nasdaq-100 入れ替え発表",q:"推定",jst:"12/12 朝",p:"採用銘柄に指数買い"},
+{d:"12-12",e:"12-16",k:"a",n:"IEDM",t:"IEEE IEDM",p:"半導体デバイス学会"},
+{d:"12-14",k:"s",n:"ORCL決算",t:"Oracle 決算",q:"予定",jst:"12/15 朝",p:"12/9–10説もあり"},
+{d:"12-15",k:"s",n:"米PPI",t:"米PPI",jst:"22:30",p:"生産者物価"},
+{d:"12-16",k:"s",n:"MU決算",t:"Micron 決算",q:"推定",jst:"12/17 朝",p:"AI向けメモリ"},
+{d:"12-17",e:"12-18",k:"s",n:"日銀会合",t:"日銀 金融政策決定会合",jst:"結果 12/18 昼",p:"円相場に影響"},
+{d:"12-18",k:"s",n:"SQ",t:"米メジャーSQ",p:"出来高増。NDX入替も反映"}
+];
+const HOT=["12-01","12-09","12-10"],WD="日月火水木金土";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const key=x=>String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+const toD=s=>{const[m,d]=s.split("-").map(Number);return new Date(2026,m-1,d)};
+const fmt=s=>{const[m,d]=s.split("-").map(Number);return m+"/"+d};
+const DAYS=[];for(let x=toD("11-27");x<=toD("12-18");x.setDate(x.getDate()+1))DAYS.push(key(x));
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let filt="all",sel=null,busy=false;
+const dayEv=k=>{const x=toD(k),l=E.filter(e=>(filt==="all"||e.k===filt)&&(e.e?toD(e.d)<=x&&x<=toD(e.e):e.d===k));return l.filter(e=>!e.e||e.d===k).concat(l.filter(e=>e.e&&e.d!==k))};
+const isHot=k=>HOT.includes(k)&&(filt==="all"||filt==="s");
+const $=id=>document.getElementById(id);
+const cal=$("cal"),ov=$("ov"),card=$("card");
+function drawCal(){
+ let h=[...WD].map((w,i)=>`<div class="wd${i===0?" su":i===6?" sa":""}">${w}</div>`).join("");
+ const s=new Date(2026,10,22);
+ for(let i=0;i<28;i++){const x=new Date(s);x.setDate(s.getDate()+i);const k=key(x),inR=DAYS.includes(k);
+  const md=x.getDate()===1||i===0?`<span class="m">${x.getMonth()+1}月</span>`:"";
+  if(!inR){h+=`<div class="cell out" style="--i:${i}"><span class="num">${x.getDate()}${md}</span></div>`;continue}
+  const l=dayEv(k),cont=e=>e.e&&e.d!==k?" span":"";
+  h+=`<button class="cell${isHot(k)?" hot":""}" style="--i:${i}" data-k="${k}" aria-label="${x.getMonth()+1}月${x.getDate()}日 ${l.length}件"><span class="num">${x.getDate()}${md}</span>`+
+   l.slice(0,3).map((e,j)=>`<span class="chip ${e.k}${cont(e)}" style="--j:${j}">${esc(e.n)}</span>`).join("")+(l.length>3?`<span class="more">+${l.length-3}</span>`:"")+
+   `<span class="dots">${l.map((e,j)=>`<span class="${e.k}${cont(e)}" style="--j:${j}"></span>`).join("")}</span></button>`}
+ cal.innerHTML=h;
+}
+function fill(dir){
+ const k=sel,x=toD(k),l=dayEv(k),list=$("list");
+ $("big").innerHTML=`${fmt(k)}<small>${WD[x.getDay()]}</small>`;
+ card.classList.toggle("hot",isHot(k));
+ const i=DAYS.indexOf(k);$("prev").disabled=i===0;$("next").disabled=i===DAYS.length-1;
+ list.innerHTML=l.length?l.map((e,j)=>`<div class="row" style="--j:${j}"><span class="rowb ${e.k}"></span><div><div class="rt"><span>${esc(e.t)}</span>${e.q?`<span class="q">${e.q}</span>`:""}${e.jst?`<span class="jst">${esc(e.jst)}</span>`:""}</div><p class="rp">${esc(e.p)}${e.e?`　${fmt(e.d)}–${fmt(e.e)}`:""}</p></div></div>`).join(""):`<p class="none">イベントなし</p>`;
+ if(dir&&!calm)list.animate([{opacity:0,transform:`translateX(${dir*36}px)`},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.9,.3,1)"});
+ card.scrollTop=0;
+}
+const cellOf=k=>cal.querySelector(`[data-k="${k}"]`);
+let src=null;const tgt=()=>src||cellOf(sel);
+function flip(){const r=tgt().getBoundingClientRect(),c=card.getBoundingClientRect();
+ return {transform:`translate(${r.left-c.left}px,${r.top-c.top}px) scale(${r.width/c.width},${r.height/c.height})`,opacity:.5}}
+function openCard(k,el){
+ if(busy)return;sel=k;src=el||null;ov.hidden=false;document.body.classList.add("lock");fill(0);
+ if(!calm){card.animate([flip(),{transform:"none",opacity:1}],{duration:460,easing:"cubic-bezier(.2,.9,.25,1.12)"});
+  ov.animate([{opacity:0},{opacity:1}],{duration:260})}
+ $("close").focus({preventScroll:true});
+}
+function closeCard(){
+ if(busy||ov.hidden)return;const t=tgt(),done=()=>{ov.hidden=true;busy=false;document.body.classList.remove("lock");if(t)t.focus({preventScroll:true})};
+ if(calm)return done();
+ busy=true;ov.animate([{opacity:1},{opacity:0}],{duration:280,fill:"forwards"}).onfinish=function(){this.cancel()};
+ card.animate([{transform:"none",opacity:1},flip()],{duration:300,easing:"cubic-bezier(.5,0,.8,.4)"}).onfinish=done;
+}
+function step(d){const i=DAYS.indexOf(sel)+d;if(i<0||i>=DAYS.length)return;sel=DAYS[i];src=null;fill(d)}
+cal.addEventListener("click",ev=>{const b=ev.target.closest("button.cell");if(b)openCard(b.dataset.k)});
+ov.addEventListener("click",ev=>{if(ev.target===ov)closeCard()});
+$("close").addEventListener("click",closeCard);
+$("prev").addEventListener("click",()=>step(-1));
+$("next").addEventListener("click",()=>step(1));
+document.addEventListener("keydown",ev=>{if(ov.hidden)return;if(ev.key==="Escape")closeCard();if(ev.key==="ArrowLeft")step(-1);if(ev.key==="ArrowRight")step(1)});
+let tx=null;
+card.addEventListener("touchstart",ev=>{tx=ev.touches[0].clientX},{passive:true});
+card.addEventListener("touchend",ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)step(dx<0?1:-1)},{passive:true});
+document.querySelectorAll(".bar button").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".bar button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cal.classList.remove("first");drawCal()}));
+drawCal();
+const HL=[{k:"12-01",d:"12/2",w:"水 朝",it:[["4:00","NVIDIA 基調講演"],["6:30","MRVL 決算"],["7:00","CRDO 決算"]]},{k:"12-09",d:"12/10",w:"木 朝",it:[["4:00","FOMC"],["7:00","AVGO 決算"]]},{k:"12-10",d:"12/10",w:"木 夜",it:[["22:30","米CPI"],["22:30","CIEN 決算"]]}];
+const hls=$("hls");
+hls.innerHTML=HL.map((x,i)=>`<button class="hl" style="--i:${i}" data-k="${x.k}"><span class="hd">${x.d}<small>${x.w}</small></span>${x.it.map((t,j)=>`<span class="hi" style="--j:${j}"><b>${t[0]}</b><span>${esc(t[1])}</span></span>`).join("")}</button>`).join("");
+hls.addEventListener("click",ev=>{const b=ev.target.closest(".hl");if(b)openCard(b.dataset.k,b)});
+const show=()=>hls.querySelectorAll(".hl").forEach(e=>e.classList.add("in"));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(en=>{if(en.some(e=>e.isIntersecting)){show();io.disconnect()}},{threshold:.15});io.observe(hls)}else show();
+}
+</script>
+</body>
+</html>

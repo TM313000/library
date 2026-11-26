@@ -1,0 +1,23 @@
+[
+ {
+  "category": "stocks",
+  "title": "テックイベント暦 11/27〜12/18",
+  "note": "決算・FOMC・CPI・カンファ・学会のカレンダー。山場は12/2朝と12/10",
+  "file": "stocks/tech-events-dec.html",
+  "date": "2026-11-27"
+ },
+ {
+  "category": "stocks",
+  "title": "NVIDIA決算 直前ブリーフ",
+  "note": "FY2027 Q3。合格ライン、シナリオ、6:20と7:00の確認項目",
+  "file": "stocks/nvda-q3-fy27.html",
+  "date": "2026-11-17"
+ },
+ {
+  "category": "stocks",
+  "title": "AI株ノート",
+  "note": "決算カレンダー、NBIS影響度、業界マップ、相場メモ",
+  "file": "stocks/ai-note.html",
+  "date": "2026-11-16"
+ }
+]
