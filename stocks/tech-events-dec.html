@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .dots{display:none;flex-wrap:wrap;gap:3px}
 .dots span{width:9px;height:9px;border-radius:3px;animation:pop .35s cubic-bezier(.2,.9,.3,1.5) both;animation-delay:calc(var(--j)*45ms)}
 .first .cell{animation:rise .45s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i)*16ms)}
-.hls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.hls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:22px}
 .hl{appearance:none;border:0;font:inherit;color:var(--ink);text-align:start;cursor:pointer;border-radius:16px;padding:14px 14px 12px;background:linear-gradient(150deg,color-mix(in srgb,var(--s) 55%,var(--card)),var(--card) 75%);box-shadow:0 1px 3px rgb(46 49 72/.07);opacity:0;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s}
 .hl.in{animation:rise .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--i)*90ms);opacity:1}
 .hl:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgb(46 49 72/.16)}.hl:active{transform:scale(.96)}
@@ -105,10 +105,13 @@ const E=[
 {d:"11-27",k:"s",n:"米短縮取引",t:"米市場 短縮取引",jst:"翌3:00終了",p:"薄商いで値が飛びやすい"},
 {d:"11-29",e:"12-04",k:"a",n:"MRS",t:"MRS Fall Meeting",p:"材料学会。GaN・光材料"},
 {d:"11-30",e:"12-04",k:"c",n:"re:Invent",t:"AWS re:Invent",jst:"基調講演 12/2 1:30",p:"AIインフラ・自社チップ"},
-{d:"11-30",e:"12-03",k:"c",n:"GTC D.C.",t:"NVIDIA GTC D.C.",jst:"基調講演 12/2 4:00",p:"ジェンスン・フアン登壇"},
+{d:"11-30",e:"12-03",k:"c",n:"GTC D.C.",t:"NVIDIA GTC D.C.",jst:"基調講演 12/2 4:00",p:"登壇はバック副社長。フアン氏は議会対応"},
 {d:"12-01",k:"s",n:"MRVL決算",t:"Marvell 決算",jst:"12/2 6:30",p:"光DSP・カスタムチップ"},
 {d:"12-01",k:"s",n:"CRDO決算",t:"Credo 決算",jst:"12/2 7:00",p:"前回は翌日 −20%"},
 {d:"12-01",k:"s",n:"CRWD決算",t:"CrowdStrike 決算",jst:"12/2 7:00",p:"ソフト株の地合い"},
+{d:"12-01",k:"s",n:"下院聴取",t:"フアン氏 下院の非公開聴取",jst:"23:00〜",p:"外交・中国特別委員会。中継なし"},
+{d:"12-02",k:"s",n:"下院聴取2",t:"NVIDIA法務責任者 下院聴取",p:"ティーター氏。同じ委員会"},
+{d:"12-03",k:"s",n:"上院公聴会",t:"フアン氏 上院公聴会",jst:"12/4 0:00〜",p:"公開。中国への流出と輸出規制"},
 {d:"12-01",k:"c",n:"UBS",t:"UBS Tech & AI Conference",p:"投資家向け。AMDなど登壇"},
 {d:"12-02",k:"s",n:"CRM・SNOW",t:"Salesforce・Snowflake 決算",jst:"12/3 7:00",p:"AIソフト需要"},
 {d:"12-04",k:"s",n:"雇用統計",t:"米雇用統計",jst:"22:30",p:"FOMC前の最後の雇用データ"},
@@ -116,7 +119,7 @@ const E=[
 {d:"12-08",k:"c",n:"WF TMT",t:"Wells Fargo TMT Summit",p:"投資家向け"},
 {d:"12-08",e:"12-09",k:"c",n:"Nasdaq London",t:"Nasdaq London Investor Conf.",q:"推定",p:"投資家向け"},
 {d:"12-08",e:"12-10",k:"c",n:"Q2B 量子",t:"Q2B × Chicago Quantum Summit",p:"量子コンピュータ"},
-{d:"12-09",k:"s",n:"FOMC",t:"FOMC 結果",jst:"12/10 4:00",p:"金利見通しも更新"},
+{d:"12-09",k:"s",n:"FOMC",t:"FOMC 結果",jst:"12/10 4:00",p:"0.25%利上げはほぼ織り込み。0.5%や先の見通しに注目"},
 {d:"12-09",k:"s",n:"AVGO決算",t:"Broadcom 決算",jst:"12/10 7:00",p:"AIチップ・ネットワーク"},
 {d:"12-09",k:"s",n:"ADBE決算",t:"Adobe 決算",q:"予定",jst:"12/10 朝",p:"生成AIの収益化"},
 {d:"12-09",k:"c",n:"Barclays",t:"Barclays Tech Conference",jst:"AMD 12/10 2:55",p:"投資家向け"},
@@ -131,7 +134,7 @@ const E=[
 {d:"12-17",e:"12-18",k:"s",n:"日銀会合",t:"日銀 金融政策決定会合",jst:"結果 12/18 昼",p:"円相場に影響"},
 {d:"12-18",k:"s",n:"SQ",t:"米メジャーSQ",p:"出来高増。NDX入替も反映"}
 ];
-const HOT=["12-01","12-09","12-10"],WD="日月火水木金土";
+const HOT=["12-01","12-03","12-09","12-10"],WD="日月火水木金土";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=x=>String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
 const toD=s=>{const[m,d]=s.split("-").map(Number);return new Date(2026,m-1,d)};
@@ -192,7 +195,7 @@ card.addEventListener("touchstart",ev=>{tx=ev.touches[0].clientX},{passive:true}
 card.addEventListener("touchend",ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)step(dx<0?1:-1)},{passive:true});
 document.querySelectorAll(".bar button").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".bar button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cal.classList.remove("first");drawCal()}));
 drawCal();
-const HL=[{k:"12-01",d:"12/2",w:"水 朝",it:[["4:00","NVIDIA 基調講演"],["6:30","MRVL 決算"],["7:00","CRDO 決算"]]},{k:"12-09",d:"12/10",w:"木 朝",it:[["4:00","FOMC"],["7:00","AVGO 決算"]]},{k:"12-10",d:"12/10",w:"木 夜",it:[["22:30","米CPI"],["22:30","CIEN 決算"]]}];
+const HL=[{k:"12-01",d:"12/2",w:"水 朝",it:[["4:00","GTC 基調講演"],["6:30","MRVL 決算"],["7:00","CRDO 決算"]]},{k:"12-03",d:"12/4",w:"金",it:[["0:00","上院公聴会"],["22:30","米雇用統計"]]},{k:"12-09",d:"12/10",w:"木 朝",it:[["4:00","FOMC"],["7:00","AVGO 決算"]]},{k:"12-10",d:"12/10",w:"木 夜",it:[["22:30","米CPI"],["22:30","CIEN 決算"]]}];
 const hls=$("hls");
 hls.innerHTML=HL.map((x,i)=>`<button class="hl" style="--i:${i}" data-k="${x.k}"><span class="hd">${x.d}<small>${x.w}</small></span>${x.it.map((t,j)=>`<span class="hi" style="--j:${j}"><b>${t[0]}</b><span>${esc(t[1])}</span></span>`).join("")}</button>`).join("");
 hls.addEventListener("click",ev=>{const b=ev.target.closest(".hl");if(b)openCard(b.dataset.k,b)});

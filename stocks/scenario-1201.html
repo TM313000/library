@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12月第1週シナリオ</title>
+<style>
+/* VOICE: LINESの画面と同じ口調。結論と数字だけ、説明は最小限
+   IDEA: LINESの1タブ。シナリオを選ぶと、3銘柄の「はしご」の上で今の位置から行き先へ点が動く
+   PICTURE: SPY・QQQ・SOXLの縦のはしご（壁＝赤、支え①②③＝緑の帯、今＝オレンジ）
+   COLOUR and TYPE: LINES基準。薄いグレー地・白いカード・オレンジ1色・上げ下げは緑と赤 / システムフォント＋等幅の数字
+   LAYOUT: 上のバー → 山場 → シナリオ切り替え → はしご → 日程 → 動き方 → 下院と上院 */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2F3F7,#06070B);--card:light-dark(#FFFFFF,#12141B);--ink:light-dark(#0B0E14,#EEF0F6);--ink2:light-dark(#3A4150,#C3C8D4);--mut:light-dark(#5B6270,#8A91A0);
+--line:light-dark(#E4E6EC,#232733);--rule:light-dark(#ECEEF2,#1B1E27);--acc:#F26B00;--acct:light-dark(#B84F00,#FF8A1F);
+--up:light-dark(#0F8A55,#2BD48A);--dn:light-dark(#D2263B,#FF5C6E);--upbg:light-dark(rgba(15,138,85,.13),rgba(43,212,138,.16));--dnbg:light-dark(rgba(210,38,59,.12),rgba(255,92,110,.16));
+--mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;--spring:cubic-bezier(.3,1.5,.5,1);--ios:cubic-bezier(.32,.72,0,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:11px max(14px,4vw);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--acc)}
+.bar b{font-weight:900;letter-spacing:.08em;color:var(--acct)}
+.bar span{font-size:12.5px;color:var(--mut)}.bar .st{margin-left:auto;font-family:var(--mono);white-space:nowrap}
+main{max-width:980px;margin:0 auto;padding:14px max(14px,4vw) 84px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 1px rgba(11,14,20,.04),0 10px 30px -10px rgba(11,14,20,.12);animation:rise .55s var(--spring) both;animation-delay:calc(var(--o,0)*70ms)}
+.k{font-size:12.5px;font-weight:700;color:var(--acct);margin:0}
+h1{margin:2px 0 0;font-size:clamp(22px,5vw,30px);line-height:1.2;text-wrap:balance}
+h1 em{font-style:normal;font-family:var(--mono)}
+h2{margin:0 0 10px;font-size:15px}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 18px}
+.hero .sub{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--rule);color:var(--ink2);white-space:nowrap}
+.pill.hot{background:var(--dnbg);color:var(--dn)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--rule);border-radius:12px;padding:3px}
+.seg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:10px;background:var(--acc);transition:transform .45s var(--spring)}
+.seg button{position:relative;appearance:none;border:0;background:none;font:700 14px inherit;font-family:inherit;color:var(--ink2);min-height:48px;cursor:pointer;border-radius:10px;line-height:1.25;transition:color .25s}
+.seg button[aria-pressed=true]{color:#111}
+.seg button small{display:block;font-size:11px;font-weight:600;opacity:.75}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sc{display:grid;gap:4px;margin-top:12px}
+.sc p{margin:0}.sc .if{font-weight:700}.sc .do{color:var(--ink2);font-size:14px}
+.sc.swap{animation:swap .4s var(--ios) both}
+.lad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.col h3{margin:0;font:800 15px var(--mono)}
+.col .now{font:600 12.5px var(--mono);color:var(--mut)}
+.scale{position:relative;height:340px;margin-top:8px;border-radius:12px;background:var(--rule);overflow:hidden}
+.band{position:absolute;left:0;right:0;transition:opacity .4s,box-shadow .4s}
+.band.s{background:var(--upbg)}.band.w{background:var(--dnbg)}
+.band.on{box-shadow:inset 0 0 0 2px var(--up)}.band.w.on{box-shadow:inset 0 0 0 2px var(--dn)}
+.band.dim{opacity:.35}
+.lab{position:absolute;left:6px;right:6px;display:flex;justify-content:space-between;gap:4px;font:700 11.5px var(--mono);transform:translateY(-50%);pointer-events:none;white-space:nowrap}
+.lab .t{color:var(--ink2)}.lab .p{color:var(--mut)}
+.band.s .t{color:var(--up)}.band.w .t{color:var(--dn)}
+.nowl{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--acc)}
+.bad{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--dn)}
+.bad span{position:absolute;right:6px;top:-17px;font:700 10.5px var(--mono);color:var(--dn);background:var(--card);padding:0 4px;border-radius:4px}
+.dot{position:absolute;left:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px rgba(242,107,0,.22);transition:top .9s var(--spring)}
+.dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--acc);animation:ping 1.8s ease-out infinite}
+.dest{font:700 13px var(--mono);margin-top:6px;transition:color .3s}
+.note{font-size:12px;color:var(--mut);margin:8px 0 0}
+.tl{display:grid}
+.ev{display:grid;grid-template-columns:4.6em 3.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*45ms + 200ms)}
+.ev:last-child{border-bottom:0}
+.ev .d{font:700 13px var(--mono);color:var(--mut);white-space:nowrap}
+.ev .h{font:800 15px var(--mono);white-space:nowrap}
+.ev .n{font-weight:600}
+.ev .n small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.ev.big .n{font-weight:800}
+.imp{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.imp.h{background:var(--dnbg);color:var(--dn)}.imp.m{background:var(--rule);color:var(--ink2)}
+.ev.past{opacity:.45}
+.rules{display:grid;gap:8px}
+.rule{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:start;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*60ms + 250ms)}
+.rule b{font:900 18px var(--mono);color:var(--acct);line-height:1.3}
+.rule p{margin:0}.rule small{display:block;color:var(--mut);font-size:12.5px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vs>div{border-radius:12px;background:var(--rule);padding:12px}
+.vs>div.big{background:var(--dnbg)}
+.vs h3{margin:0 0 4px;font-size:14px}
+.vs .when{font:800 17px var(--mono)}
+.vs p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+.foot{font-size:12px;color:var(--mut);text-align:center;margin:4px 0 0}
+.back{position:fixed;left:12px;bottom:14px;z-index:9;padding:9px 15px;border-radius:999px;background:rgba(20,22,40,.86);color:#fff;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s var(--spring)}
+.back:active{transform:scale(.94)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes swap{from{opacity:0;transform:translateX(14px)}}
+@keyframes ping{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.6)}}
+@media(max-width:600px){.scale{height:300px}.lab{font-size:10.5px;left:4px;right:4px}.lab .p{display:none}.ev{grid-template-columns:4.2em 3.3em minmax(0,1fr)}.ev .imp{display:none}.vs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><b>SCENARIO</b><span>12/1〜12/4</span><span class="st">12/1 9:06 時点</span></div>
+<main>
+ <section class="card hero" style="--o:0">
+  <div><p class="k">最初の山場</p><h1><em>12/4 0:00</em> 上院公聴会</h1></div>
+  <div class="sub"><span class="pill hot">上院 ＞ 下院</span><span class="pill">MRVL・CRDO決算と重なる</span></div>
+ </section>
+
+ <section class="card" style="--o:1">
+  <div class="seg" role="group" aria-label="シナリオ"><i id="ind"></i>
+   <button type="button" data-s="0" aria-pressed="true">A 押して止まる<small>本命</small></button>
+   <button type="button" data-s="1" aria-pressed="false">B 深押し<small>半導体ショック</small></button>
+   <button type="button" data-s="2" aria-pressed="false">C 上に抜ける<small>出尽くし</small></button>
+  </div>
+  <div class="sc" id="sc"></div>
+ </section>
+
+ <section class="card" style="--o:2">
+  <div class="lad" id="lad"></div>
+  <p class="note">緑の帯＝支え①②③　赤＝壁　オレンジの点線＝今　赤い線＝追加を止める線</p>
+ </section>
+
+ <section class="card" style="--o:3">
+  <h2>日程（日本時間）</h2>
+  <div class="tl" id="tl"></div>
+ </section>
+
+ <section class="card" style="--o:4">
+  <h2>動き方</h2>
+  <div class="rules">
+   <div class="rule" style="--i:0"><b>1</b><p>公聴会の前は①で一部だけ<small>12/4 0:00が一番読めない。残りは公聴会の後に</small></p></div>
+   <div class="rule" style="--i:1"><b>2</b><p>QQQ 634を5分足で割ったら追加を止める<small>Bが③まで進む合図</small></p></div>
+   <div class="rule" style="--i:2"><b>3</b><p>SOXLは1日で②まで来うる<small>1日の平均値幅 約21%（SPY 約2%、QQQ 約3%）</small></p></div>
+   <div class="rule" style="--i:3"><b>4</b><p>FOMCの前に入れきらない<small>0.25%利上げは織り込み済み。0.5%や先の見通しで動く</small></p></div>
+  </div>
+ </section>
+
+ <section class="card" style="--o:5">
+  <h2>下院と上院</h2>
+  <div class="vs">
+   <div><h3>下院</h3><div class="when">12/1 23:00〜</div><p>非公開・中継なし。終わった後の議員のコメントが材料</p></div>
+   <div class="big"><h3>上院</h3><div class="when">12/4 0:00〜</div><p>公開。中国への流出と輸出規制。発言がそのまま株価に響く</p></div>
+  </div>
+ </section>
+ <p class="foot">価格はLINESの地図（11/30 アフター）。起こりうる筋書きで、売買の判断は自分で</p>
+</main>
+<a class="back" href="../index.html">← ライブラリ</a>
+<script>
+{
+const S=[
+ {if:"決算・公聴会に大きな悪材料なし。イベント前の利確で①まで押す",do:"①で一部。止まれば雇用統計に向けて持ち直す",to:"s1"},
+ {if:"中国への流出を認める／新しい規制の話／MRVL・CRDOの見通しが弱い",do:"SOXLが一番下げる。QQQ 634割れなら③も",to:"s2"},
+ {if:"決算が強く、公聴会が無事に終わって出尽くし",do:"①は埋まらない。先に入れた一部が効く",to:"w"}
+];
+const T=[
+ {k:"SPY",now:734.2,lo:700,hi:746,w:[735.2,736.4],s1:[728,731],s2:[717,720],s3:[705,711],up:[738,742],bad:null},
+ {k:"QQQ",now:660.0,lo:620,hi:680,w:[661.6,663],s1:[653,656],s2:[634,641],s3:[625,629],up:[665,671],bad:634},
+ {k:"SOXL",now:40.6,lo:29,hi:44,w:[41,41.4],s1:[38.1,39.8],s2:[33,35],s3:[31,32],up:[41.8,43],bad:null}
+];
+const E=[
+ ["12/1 火","23:00","下院 非公開聴取","フアン氏。中継なし","m","2026-12-01T23:00:00+09:00"],
+ ["12/2 水","4:00","GTC 基調講演","登壇はバック副社長","m","2026-12-02T04:00:00+09:00"],
+ ["12/2 水","6:30","MRVL・CRDO・CRWD 決算","光・接続の数字","h","2026-12-02T06:30:00+09:00"],
+ ["12/3 木","7:00","CRM・SNOW 決算","","m","2026-12-03T07:00:00+09:00"],
+ ["12/4 金","0:00","上院 公聴会","公開。輸出規制","h","2026-12-04T00:00:00+09:00"],
+ ["12/4 金","22:30","米雇用統計","","h","2026-12-04T22:30:00+09:00"],
+ ["12/10 木","4:00","FOMC","0.25%利上げは織り込み","h","2026-12-10T04:00:00+09:00"],
+ ["12/10 木","7:00","AVGO 決算","","h","2026-12-10T07:00:00+09:00"],
+ ["12/10 木","22:30","米CPI・CIEN 決算","","h","2026-12-10T22:30:00+09:00"]
+];
+const $=id=>document.getElementById(id),f=v=>v>=100?v.toFixed(1):v.toFixed(2).replace(/0$/,'');
+const pos=(t,v)=>(1-(v-t.lo)/(t.hi-t.lo))*100;
+const band=(t,r,cls,lab,key)=>`<div class="band ${cls}" data-b="${key}" style="top:${pos(t,r[1])}%;height:${pos(t,r[0])-pos(t,r[1])}%"></div><div class="lab" style="top:${(pos(t,r[0])+pos(t,r[1]))/2}%"><span class="t">${lab}</span><span class="p">${f(r[0])}–${f(r[1])}</span></div>`;
+$('lad').innerHTML=T.map((t,i)=>`<div class="col"><h3>${t.k}</h3><div class="now">今 ${f(t.now)}</div><div class="scale" id="sc${i}">`+
+ band(t,t.w,'w','壁','w')+band(t,t.s1,'s','①','s1')+band(t,t.s2,'s','②','s2')+band(t,t.s3,'s','③','s3')+
+ (t.bad?`<div class="bad" style="top:${pos(t,t.bad)}%"><span>${t.bad}</span></div>`:'')+
+ `<div class="nowl" style="top:${pos(t,t.now)}%"></div><div class="dot" id="d${i}" style="top:${pos(t,t.now)}%"></div></div><div class="dest" id="x${i}"></div></div>`).join('');
+const now=Date.now();
+$('tl').innerHTML=E.map((e,i)=>`<div class="ev${e[4]=='h'?' big':''}${Date.parse(e[5])<now-3600e3?' past':''}" style="--i:${i}"><span class="d">${e[0]}</span><span class="h">${e[1]}</span><span class="n">${e[2]}${e[3]?`<small>${e[3]}</small>`:''}</span><span class="imp ${e[4]}">${e[4]=='h'?'大':'中'}</span></div>`).join('');
+const btns=[...document.querySelectorAll('.seg button')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function pick(n,first){
+ btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i==n)));
+ $('ind').style.transform=`translateX(${n*100}%)`;
+ const s=S[n],sc=$('sc');
+ sc.innerHTML=`<p class="if">${s.if}</p><p class="do">${s.do}</p>`;
+ if(!first&&!calm){sc.classList.remove('swap');void sc.offsetWidth;sc.classList.add('swap')}
+ T.forEach((t,i)=>{
+  const r=s.to=='w'?t.up:t[s.to];
+  document.querySelectorAll(`#sc${i} .band`).forEach(b=>{const on=b.dataset.b==s.to;b.classList.toggle('on',on);b.classList.toggle('dim',!on&&!(s.to=='w'&&b.dataset.b=='w'))});
+  const go=()=>{$('d'+i).style.top=pos(t,(r[0]+r[1])/2)+'%'};
+  if(first&&!calm){setTimeout(go,650+i*120)}else go();
+  const x=$('x'+i);x.textContent='→ '+f(r[0])+'–'+f(r[1]);x.style.color=s.to=='w'?'var(--up)':'var(--acct)';
+ });
+}
+btns.forEach((b,i)=>b.addEventListener('click',()=>pick(i,false)));
+pick(0,true);
+}
+</script>
+</body>
+</html>
