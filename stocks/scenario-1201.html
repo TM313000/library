@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>12月第1週シナリオ（12/2更新）</title>
+<title>12月第1週シナリオ（12/3更新）</title>
 <style>
 /* VOICE: LINESの画面と同じ口調。結論と数字だけ、説明は最小限
    IDEA: LINESの1タブ。ここまでの答え合わせ → これからの3つの分かれ道。選ぶと3銘柄のはしごで点が行き先へ動く
@@ -32,9 +32,10 @@ h2{margin:0 0 10px;font-size:15px}
 .pill{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--rule);color:var(--ink2);white-space:nowrap}
 .pill.ok{background:var(--upbg);color:var(--up)}.pill.hot{background:var(--dnbg);color:var(--dn)}
 /* ここまで */
-.chk{display:grid;gap:12px}
-.cr{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:center}
-.cr b{font:800 14px var(--mono)}
+.chk{display:grid;gap:14px;padding-top:12px}
+.cr{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;align-items:center}
+.cr b{font:800 14px var(--mono)}.cr .zz{display:block;font:600 10px/1.25 var(--mono);color:var(--up)}
+.tl2.h{top:auto;bottom:100%;margin:0 0 2px}
 .trk{position:relative;height:30px;border-radius:8px;background:var(--rule)}
 .tz{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--upbg);box-shadow:inset 0 0 0 1.5px var(--up)}
 .tz span{position:absolute;bottom:100%;left:0;margin-bottom:1px;font:700 10.5px var(--mono);color:var(--up);white-space:nowrap}
@@ -102,32 +103,64 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @keyframes ping{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.6)}}
 @media(max-width:600px){.scale{height:320px}.lab{font-size:10.5px;left:4px;right:4px}.lab .p{display:none}.ev{grid-template-columns:4.2em 3.3em minmax(0,1fr)}.ev .imp{display:none}.why{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+
+.tabs{position:sticky;top:46px;z-index:4;max-width:980px;margin:0 auto;padding:10px max(14px,4vw) 0}
+.tabs .seg{grid-template-columns:repeat(2,minmax(0,1fr));box-shadow:0 6px 18px -8px rgba(11,14,20,.25);background:color-mix(in srgb,var(--rule) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tabs .seg i{width:calc((100% - 6px)/2)}
+.tabs .seg button{min-height:42px}
+.pane{display:grid;gap:14px}
+.pane[hidden]{display:none}
+.pane.in>.card{animation:rise .5s var(--spring) both;animation-delay:calc(var(--o,0)*60ms)}
+.seg2{grid-template-columns:repeat(2,minmax(0,1fr))}.seg2 i{width:calc((100% - 6px)/2)}
+.big1{height:420px}
+.nv .lab{font-size:12.5px}
+.nv .lab .p{display:inline!important}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts div{border-radius:12px;background:var(--rule);padding:10px 11px}
+.facts b{display:block;font:800 16px var(--mono)}
+.facts span{font-size:12px;color:var(--mut)}
+.ent{display:grid;gap:10px}
+.en{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*70ms + 200ms)}
+.en.pick{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.en h3{margin:0;font-size:15px;display:flex;gap:8px;align-items:center}
+.en h3 .pill{font-size:11px}
+.en p{margin:0;font-size:13.5px;color:var(--ink2)}
+.rr2{display:grid;grid-template-columns:3.6em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font:700 12px var(--mono)}
+.rr2 .b{height:10px;border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform .9s var(--spring)}
+.rr2 .b.l{background:var(--dn)}.rr2 .b.g{background:var(--up)}
+.in .rr2 .b{transform:scaleX(1)}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.big1{height:380px}}
 </style>
 </head>
 <body>
-<div class="bar"><b>SCENARIO</b><span>12/1〜12/4</span><span class="st">12/2 13:17 時点</span></div>
+<div class="bar"><b>SCENARIO</b><span>12/1〜12/4</span><span class="st">12/3 8:30 時点</span></div>
+<nav class="tabs"><div class="seg" role="tablist" id="tabs"><i id="tind"></i>
+ <button type="button" role="tab" data-t="0" aria-pressed="true">今週のシナリオ</button>
+ <button type="button" role="tab" data-t="1" aria-pressed="false">NVDA</button>
+</div></nav>
 <main>
+<div class="pane in" id="p0">
  <section class="card hero" style="--o:0">
   <div><p class="k">次の山場</p><h1><em>12/4 0:00</em> 上院公聴会</h1></div>
-  <div class="sub"><span class="pill ok">C 上抜け 達成</span><span class="pill hot">今：抜けた壁を試す</span></div>
+  <div class="sub"><span class="pill ok">12/2 支えで止まった</span><span class="pill hot">半導体は売られた</span></div>
  </section>
 
  <section class="card" style="--o:1">
-  <h2>ここまで　シナリオCの目安と実際</h2>
+  <h2>ここまで　シナリオCの目安と今</h2>
   <div class="chk" id="chk"></div>
   <div class="why">
-   <div><h3 class="u">12/1 上げた理由</h3><p>フアン氏が規制違反を否定 → NVDA +2.7%<br>AMD +8.4%、MU +6%。11月の下げの買い戻し</p></div>
-   <div><h3 class="d">今、夜間で下げている理由</h3><p>MRVL・CRDOが好決算でも売られ、光通信に波及<br>金利とドルが上昇</p></div>
+   <div><h3 class="d">12/2 半導体が下げた</h3><p>フアン氏が流出を認めたと議員が発表、司法省の召喚状も<br>NVDA −3.2%、半導体指数 −2.6%</p></div>
+   <div><h3 class="u">それ以外は上げた</h3><p>ダウ +0.6%、小型株 +0.5%。S&amp;P500の3分の2が上昇<br>資金はハイテクから他へ移っただけ</p></div>
   </div>
-  <p class="note">枠＝シナリオCで立てた目安　緑の点＝12/1の高値　オレンジ＝今</p>
+  <p class="note">枠＝シナリオCで立てた目安　緑の点＝12/1の高値　オレンジ＝今（SOXLは推定）</p>
  </section>
 
  <section class="card" style="--o:2">
   <p class="k">ここからの分かれ道</p>
   <div class="seg" role="group" aria-label="シナリオ" style="margin-top:8px"><i id="ind"></i>
-   <button type="button" data-s="0" aria-pressed="true">① 押して続伸<small>Cの続き</small></button>
-   <button type="button" data-s="1" aria-pressed="false">② レンジ戻り<small>壁を割る</small></button>
-   <button type="button" data-s="2" aria-pressed="false">③ 深押し<small>公聴会・雇用</small></button>
+   <button type="button" data-s="0" aria-pressed="true">① 戻して利確<small>本命の筋</small></button>
+   <button type="button" data-s="1" aria-pressed="false">② レンジ戻り<small>新しい悪材料</small></button>
+   <button type="button" data-s="2" aria-pressed="false">③ 深押し<small>＋雇用が強すぎ</small></button>
   </div>
   <div class="sc" id="sc"></div>
  </section>
@@ -140,11 +173,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
  <section class="card" style="--o:4">
   <h2>動き方</h2>
   <div class="rules">
-   <div class="rule" style="--i:0"><b>1</b><p>判断は5分足の終値で<small>ヒゲで割るのはよくある。終値で割ったら本物</small></p></div>
-   <div class="rule" style="--i:1"><b>2</b><p>今の支えで止まったら、一部だけ<small>12/4 0:00の上院公聴会の前に入れきらない</small></p></div>
+   <div class="rule" style="--i:0"><b>1</b><p>公聴会は冒頭の上げで判断しない<small>下院は上げた翌日に議員の発言で −3%。上院は公開なので同じ日に起きうる</small></p></div>
+   <div class="rule" style="--i:1"><b>2</b><p>判断は5分足の終値で<small>ヒゲで割るのはよくある。終値で割ったら本物</small></p></div>
    <div class="rule" style="--i:2"><b>3</b><p>赤い線を割ったら追加を止める<small>SPY 734・QQQ 661・SOXL 41.2。次は②の帯まで待つ</small></p></div>
-   <div class="rule" style="--i:3"><b>4</b><p>壁の手前では追わない<small>SPY 740・QQQ 671はコールが多く、12/1も止まった</small></p></div>
-   <div class="rule" style="--i:4"><b>5</b><p>SOXLは振れ幅が大きい<small>12/1は目安43を超えて46.4まで。1日で±20%近く動く</small></p></div>
+   <div class="rule" style="--i:3"><b>4</b><p>雇用統計は取引開始の1時間前<small>12/4 22:30。利確が入るのは公聴会の日の午後と夜間だけ</small></p></div>
+   <div class="rule" style="--i:4"><b>5</b><p>FOMCの前に入れきらない<small>0.25%利上げは織り込み済み。0.5%や先の見通しで動く</small></p></div>
   </div>
  </section>
 
@@ -152,50 +185,99 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <h2>日程（日本時間）</h2>
   <div class="tl" id="tl"></div>
  </section>
- <p class="foot">価格はLINESの地図（12/2 13:17 夜間）。起こりうる筋書きで、売買の判断は自分で</p>
+</div>
+
+<div class="pane" id="p1" hidden>
+ <section class="card hero" style="--o:0">
+  <div><p class="k">公聴会で守るライン</p><h1><em>149.4〜150.0</em></h1></div>
+  <div class="sub"><span class="pill">今 150.43（時間外）</span><span class="pill hot">最後の支えの真上</span></div>
+ </section>
+
+ <section class="card" style="--o:1">
+  <p class="k">公聴会の結果</p>
+  <div class="seg seg2" role="group" aria-label="NVDAの分かれ道" style="margin-top:8px"><i id="nind"></i>
+   <button type="button" data-n="0" aria-pressed="true">守れた<small>152.0〜152.6を回復</small></button>
+   <button type="button" data-n="1" aria-pressed="false">割れた<small>149.4を終値で割る</small></button>
+  </div>
+  <div class="sc" id="nsc"></div>
+  <div class="nv"><div class="scale big1" id="nlad"></div></div>
+  <p class="note">赤＝上の壁　緑＝支え　オレンジ＝戻りの合図　点線＝今</p>
+ </section>
+
+ <section class="card" style="--o:2">
+  <h2>1時間足の形</h2>
+  <div class="facts">
+   <div><b>160.75→</b><span>12/1の高値から高値を切り下げ</span></div>
+   <div><b>7&lt;21&lt;75&lt;50</b><span>移動平均の並びは下向き</span></div>
+   <div><b>150.67</b><span>200本線。ここに乗っているだけ</span></div>
+  </div>
+ </section>
+
+ <section class="card" style="--o:3">
+  <h2>入るタイミングの候補</h2>
+  <div class="ent" id="ent"></div>
+  <p class="note">1日の平均値幅 約9.5%。12/2は議員の発言で一時 −5%近く。判断は自分で</p>
+ </section>
+</div>
+ <p class="foot">価格はLINESの地図（12/2 13:17）とmoomooの1時間足（12/3 8:32）、ニュースの終値。起こりうる筋書きで、売買の判断は自分で</p>
 </main>
 <a class="back" href="../index.html">← ライブラリ</a>
 <script>
 {
 const C=[
- {k:"SPY",lo:730,hi:744,z:[738,742],h:740.2,n:736.6},
- {k:"QQQ",lo:655,hi:675,z:[665,671],h:671.0,n:664.8},
- {k:"SOXL",lo:39,hi:48,z:[41.8,43],h:46.4,n:42.3}
+ {k:"SPY",lo:730,hi:744,z:[738,742],h:740.2,n:738.9},
+ {k:"QQQ",lo:655,hi:675,z:[665,671],h:671.0,n:666.3},
+ {k:"SOXL",lo:39,hi:48,z:[41.8,43],h:46.4,n:42.0}
 ];
 const S=[
- {if:"今の支えで止まる。上院公聴会も無難",mv:"12/1の高値をもう一度試す。ただし壁で止まりやすい",do:"支えで止まるのを確かめて一部。壁の手前では追わない",to:"up"},
- {if:"赤い線を5分足の終値で割る",mv:"12/1の上げが帳消し。前のレンジの下側へ",do:"追加は止める。②の帯で止まるかを見てから",to:"s1"},
- {if:"上院で中国への流出・新しい規制の話／雇用統計が強すぎる",mv:"半導体が一番下げる。SOXLが大きく崩れる",do:"一番下の帯まで待つ。FOMCの前に入れきらない",to:"s2"}
+ {if:"上院で新しい事実が出ない。流出を認めた件はもう株価に入っている",mv:"公聴会の前半で戻す → 雇用統計の前に午後と夜間で利確の押し",do:"冒頭の上げは追わない。押しが今の支えで止まるか見て一部",to:"up"},
+ {if:"規制強化・制裁・司法省の調査など新しい悪材料",mv:"半導体からもう一段下げ。前のレンジの下側へ",do:"追加は止める。②の帯で止まるかを見てから",to:"s1"},
+ {if:"②に加えて雇用統計が強すぎ（予想は民間8.6万人）",mv:"0.5%利上げの観測でハイテク全体が下げる",do:"一番下の帯まで待つ。FOMCの前に入れきらない",to:"s2"}
 ];
 const T=[
- {k:"SPY",now:736.6,lo:712,hi:748,up:[740,745],s0:[735.7,736.5],s1:[728,731],s2:[717,720],bad:734},
- {k:"QQQ",now:664.8,lo:628,hi:680,up:[671,676.5],s0:[661.3,663.8],s1:[653,656],s2:[634,641],bad:661},
- {k:"SOXL",now:42.3,lo:31,hi:48,up:[44,46.4],s0:[41.2,41.4],s1:[38.1,39.8],s2:[33,35],bad:41.2}
+ {k:"SPY",now:738.9,lo:712,hi:748,up:[740,745],s0:[735.7,736.5],s1:[728,731],s2:[717,720],bad:734},
+ {k:"QQQ",now:666.3,lo:628,hi:680,up:[671,676.5],s0:[661.3,663.8],s1:[653,656],s2:[634,641],bad:661},
+ {k:"SOXL",now:42.0,lo:31,hi:48,up:[44,46.4],s0:[41.2,41.4],s1:[38.1,39.8],s2:[33,35],bad:41.2}
 ];
 const E=[
- ["12/1 火","23:00","下院 非公開聴取","規制違反を否定。NVDA +2.7%","m","2026-12-01T23:00:00+09:00"],
- ["12/2 水","6:30","MRVL・CRDO 決算","好決算でも時間外で下落","h","2026-12-02T06:30:00+09:00"],
- ["12/2 水","22:15","ADP 民間雇用","法務責任者の下院聴取も","m","2026-12-02T22:15:00+09:00"],
- ["12/3 木","7:00","CRM・SNOW 決算","","m","2026-12-03T07:00:00+09:00"],
- ["12/4 金","0:00","上院 公聴会","公開。輸出規制","h","2026-12-04T00:00:00+09:00"],
- ["12/4 金","22:30","米雇用統計","","h","2026-12-04T22:30:00+09:00"],
+ ["12/1 火","23:00","下院 フアン氏","流出を認めたと翌日に議員が発表","m","2026-12-01T23:00:00+09:00"],
+ ["12/2 水","6:30","MRVL・CRDO 決算","好決算でも下落","m","2026-12-02T06:30:00+09:00"],
+ ["12/2 水","22:15","ADP・法務責任者の聴取","ADP 7.6万人。ほぼ予想どおり","m","2026-12-02T22:15:00+09:00"],
+ ["12/3 木","6:05","CRM・SNOW 決算","CRM −10%、SNOW +9%（時間外）","m","2026-12-03T06:05:00+09:00"],
+ ["12/4 金","0:00","上院 公聴会","公開。取引開始の30分後","h","2026-12-04T00:00:00+09:00"],
+ ["12/4 金","22:30","米雇用統計","取引開始の1時間前","h","2026-12-04T22:30:00+09:00"],
  ["12/10 木","4:00","FOMC","0.25%利上げは織り込み","h","2026-12-10T04:00:00+09:00"],
  ["12/10 木","7:00","AVGO 決算","","h","2026-12-10T07:00:00+09:00"]
 ];
+const NV={now:150.43,lo:145.5,hi:156.5,bands:[
+ {r:[155,155.8],c:'w',t:'壁',k:'w2'},{r:[153.8,154],c:'w',t:'壁',k:'w1'},
+ {r:[152,152.6],c:'g',t:'戻りの合図',k:'sig'},
+ {r:[149.4,150],c:'s',t:'守るライン',k:'hold'},
+ {r:[148.2,148.8],c:'s',t:'次の支え',k:'s1'},{r:[146.3,146.9],c:'s',t:'11/30の安値',k:'s2'}]};
+const NS=[
+ {if:"149.4を5分足の終値で割らず、152.0〜152.6を取り戻す",mv:"1時間足の21本線・75本線を回復。次は153.8〜154、155〜155.8",to:'sig',go:154},
+ {if:"149.4を5分足の終値で割る",mv:"148.2〜148.8まで一気に。悪い発言が続けば146台も",to:'s1',go:147.6}
+];
+const EN=[
+ {t:"A 慎重",pk:1,p:"公聴会を1時間見て、152.0〜152.6を回復したあとの押しで",cut:"150割れ",l:1.0,g:2.0},
+ {t:"B 支えで拾う",pk:0,p:"149.4〜150.5で少量。公聴会の前か最中",cut:"149.4を終値で割ったら",l:0.7,g:1.5,g2:3.0},
+ {t:"見送り",pk:0,p:"今の時間外（150.43）は商いが薄く、イベントの直前。入る利点は小さい",cut:"—"}
+];
 const $=id=>document.getElementById(id),f=v=>v>=100?v.toFixed(1):v.toFixed(2).replace(/\.?0+$/,'');
+const f2=v=>v.toFixed(2).replace(/0$/,'');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const px=(c,v)=>((v-c.lo)/(c.hi-c.lo))*100;
-$('chk').innerHTML=C.map((c,i)=>`<div class="cr"><b>${c.k}</b><div><div class="trk"><div class="tz" style="left:${px(c,c.z[0])}%;width:${px(c,c.z[1])-px(c,c.z[0])}%"><span>目安 ${f(c.z[0])}–${f(c.z[1])}</span></div><div class="tm h" data-x="${px(c,c.h)}" style="left:${calm?px(c,c.h):0}%"></div><div class="tm n" data-x="${px(c,c.n)}" style="left:${calm?px(c,c.n):0}%"></div><div class="tl2 h" data-x="${px(c,c.h)}" style="left:${calm?px(c,c.h):0}%">高 ${f(c.h)}</div><div class="tl2 n" data-x="${px(c,c.n)}" style="left:${calm?px(c,c.n):0}%">今 ${f(c.n)}</div></div><div class="gap"></div></div></div>`).join('');
+$('chk').innerHTML=C.map(c=>`<div class="cr"><b>${c.k}<small class="zz">目安<br>${f(c.z[0])}–${f(c.z[1])}</small></b><div><div class="trk"><div class="tz" style="left:${px(c,c.z[0])}%;width:${px(c,c.z[1])-px(c,c.z[0])}%"></div><div class="tm h" data-x="${px(c,c.h)}" style="left:${calm?px(c,c.h):0}%"></div><div class="tm n" data-x="${px(c,c.n)}" style="left:${calm?px(c,c.n):0}%"></div><div class="tl2 h" data-x="${px(c,c.h)}" style="left:${calm?px(c,c.h):0}%">高 ${f(c.h)}</div><div class="tl2 n" data-x="${px(c,c.n)}" style="left:${calm?px(c,c.n):0}%">今 ${f(c.n)}</div></div><div class="gap"></div></div></div>`).join('');
 setTimeout(()=>document.querySelectorAll('#chk [data-x]').forEach(e=>e.style.left=e.dataset.x+'%'),300);
 const pos=(t,v)=>(1-(v-t.lo)/(t.hi-t.lo))*100;
-const band=(t,r,cls,lab,key)=>`<div class="band ${cls}" data-b="${key}" style="top:${pos(t,r[1])}%;height:${pos(t,r[0])-pos(t,r[1])}%"></div><div class="lab" style="top:${(pos(t,r[0])+pos(t,r[1]))/2}%"><span class="t">${lab}</span><span class="p">${f(r[0])}–${f(r[1])}</span></div>`;
-$('lad').innerHTML=T.map((t,i)=>`<div class="col"><h3>${t.k}</h3><div class="now">今 ${f(t.now)}</div><div class="scale" id="sc${i}">`+
+const band=(t,r,cls,lab,key,ff=f)=>`<div class="band ${cls}" data-b="${key}" style="top:${pos(t,r[1])}%;height:${Math.max(pos(t,r[0])-pos(t,r[1]),1.2)}%${cls=='g'?';background:rgba(242,107,0,.16)':''}"></div><div class="lab" style="top:${(pos(t,r[0])+pos(t,r[1]))/2}%"><span class="t"${cls=='g'?' style="color:var(--acct)"':''}>${lab}</span><span class="p">${ff(r[0])}–${ff(r[1])}</span></div>`;
+$('lad').innerHTML=T.map((t,i)=>`<div class="col"><h3>${t.k}</h3><div class="now">今 ${f(t.now)}${t.k=='SOXL'?'（推定）':''}</div><div class="scale" id="sc${i}">`+
  band(t,t.up,'w','壁','up')+band(t,t.s0,'s','今の支え','s0')+band(t,t.s1,'s','②','s1')+band(t,t.s2,'s','③','s2')+
  `<div class="bad" style="top:${pos(t,t.bad)}%"><span>${f(t.bad)}</span></div>`+
  `<div class="nowl" style="top:${pos(t,t.now)}%"></div><div class="dot" id="d${i}" style="top:${pos(t,t.now)}%"></div></div><div class="dest" id="x${i}"></div></div>`).join('');
 const now=Date.now();
 $('tl').innerHTML=E.map((e,i)=>`<div class="ev${e[4]=='h'?' big':''}${Date.parse(e[5])<now-3600e3?' past':''}" style="--i:${i}"><span class="d">${e[0]}</span><span class="h">${e[1]}</span><span class="n">${e[2]}${e[3]?`<small>${e[3]}</small>`:''}</span><span class="imp ${e[4]}">${e[4]=='h'?'大':'中'}</span></div>`).join('');
-const btns=[...document.querySelectorAll('.seg button')];
+const btns=[...document.querySelectorAll('[data-s]')];
 function pick(n,first){
  btns.forEach((b,i)=>b.setAttribute('aria-pressed',String(i==n)));
  $('ind').style.transform=`translateX(${n*100}%)`;
@@ -212,6 +294,35 @@ function pick(n,first){
 }
 btns.forEach((b,i)=>b.addEventListener('click',()=>pick(i,false)));
 pick(0,true);
+/* NVDA */
+$('nlad').innerHTML=NV.bands.map(b=>band(NV,b.r,b.c=='g'?'g':b.c,b.t,b.k,f2)).join('')+`<div class="nowl" style="top:${pos(NV,NV.now)}%"></div><div class="lab" style="top:${pos(NV,NV.now)-2.6}%"><span class="t" style="color:var(--acct)">今</span><span class="p">${f2(NV.now)}</span></div><div class="dot" id="nd" style="top:${pos(NV,NV.now)}%"></div>`;
+const nb=[...document.querySelectorAll('[data-n]')];let nfirst=true;
+function npick(n){
+ nb.forEach((b,i)=>b.setAttribute('aria-pressed',String(i==n)));
+ $('nind').style.transform=`translateX(${n*100}%)`;
+ const s=NS[n],sc=$('nsc');
+ sc.innerHTML=`<div class="sr"><span>条件</span><p>${s.if}</p></div><div class="sr"><span>動き</span><p>${s.mv}</p></div>`;
+ if(!nfirst&&!calm){sc.classList.remove('swap');void sc.offsetWidth;sc.classList.add('swap')}
+ document.querySelectorAll('#nlad .band').forEach(b=>{const k=b.dataset.b;const on=n==0?(k=='sig'||k=='hold'):(k=='s1'||k=='hold');b.classList.toggle('on',on&&k!='hold');b.classList.toggle('dim',!on&&!(n==0&&k.startsWith('w')))});
+ const go=()=>{$('nd').style.top=pos(NV,s.go)+'%'};
+ if(nfirst&&!calm){setTimeout(go,500)}else go();nfirst=false;
+}
+nb.forEach((b,i)=>b.addEventListener('click',()=>npick(i)));
+$('ent').innerHTML=EN.map((e,i)=>{const mx=3.2,w=v=>`${v/mx*100}%`;
+ const bars=e.l?`<div class="rr2"><span>損</span><div><div class="b l" style="width:${w(e.l)}"></div></div><span>−${e.l}%</span></div><div class="rr2"><span>得</span><div><div class="b g" style="width:${w(e.g)}"></div></div><span>+${e.g}%</span></div>`+(e.g2?`<div class="rr2"><span>得(155)</span><div><div class="b g" style="width:${w(e.g2)}"></div></div><span>+${e.g2}%</span></div>`:''):'';
+ return `<div class="en${e.pk?' pick':''}" style="--i:${i}"><h3>${e.t}${e.pk?'<span class="pill ok">基本</span>':''}</h3><p>${e.p}</p>${e.cut!='—'?`<p>損切り：${e.cut}</p>`:''}${bars}</div>`}).join('');
+/* tabs */
+const tb=[...document.querySelectorAll('[data-t]')];
+function tab(n){
+ tb.forEach((b,i)=>b.setAttribute('aria-pressed',String(i==n)));
+ $('tind').style.transform=`translateX(${n*100}%)`;
+ [0,1].forEach(i=>{const p=$('p'+i);p.hidden=i!=n;p.classList.toggle('in',i==n)});
+ if(n==1&&nfirst)npick(0);
+ try{history.replaceState(null,'',n?'#nvda':'#')}catch(e){}
+ scrollTo({top:0,behavior:calm?'auto':'smooth'});
+}
+tb.forEach((b,i)=>b.addEventListener('click',()=>tab(i)));
+if(location.hash=='#nvda')tab(1);
 }
 </script>
 </body>
