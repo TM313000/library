@@ -72,6 +72,20 @@ button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .jst{font:700 14px "Libre Franklin","Noto Sans JP";color:var(--st);white-space:nowrap}
 .rp{font-size:14px;color:var(--mut);margin:1px 0 0}
 .none{color:var(--mut);margin:14px 0 4px}
+.rr{display:flex;gap:6px;align-items:baseline;font-size:14px;font-weight:700;margin:5px 0 0}
+.rr em{font:800 11px "Noto Sans JP";font-style:normal;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--mut);white-space:nowrap}
+.cell.past{opacity:.6}
+.rev{margin-top:26px}
+.rev h2{font:800 20px/1 "Libre Franklin","Noto Sans JP";margin:0 0 4px}
+.rev .sub{color:var(--mut);font-size:13px;margin:0 0 12px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.ri{background:var(--card);border-radius:14px;padding:12px 13px;box-shadow:0 1px 3px rgb(46 49 72/.07);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;opacity:0}
+.rev.in .ri{animation:rise .5s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--i)*80ms);opacity:1}
+.ri b{font-size:15px}.ri p{grid-column:1/-1;margin:0;font-size:13px;color:var(--mut);font-weight:500}
+.ar{grid-row:1;grid-column:2;font:800 13px "Libre Franklin";padding:2px 9px;border-radius:999px;align-self:start}
+.ar.u{background:var(--c);color:var(--ct)}.ar.d{background:var(--s);color:var(--st)}.ar.f{background:var(--a);color:var(--at)}
+.rev.in .ar{animation:pop .45s cubic-bezier(.2,.9,.3,1.6) both;animation-delay:calc(var(--i)*80ms + 300ms)}
+.take{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--a) 45%,var(--card));font-weight:700;font-size:14px}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(1.04)}}
@@ -89,28 +103,31 @@ button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 <button data-f="a" aria-pressed="false"><i style="background:var(--a)"></i>学会</button>
 </div>
 <div class="cal first" id="cal"></div>
+<section class="rev" id="rev"><h2>ここまで</h2><p class="sub">12/1（米国）の結果</p><div class="rg" id="rg"></div><p class="take" id="take"></p></section>
 <div class="hls" id="hls"></div>
 <p class="foot">時刻は日本時間　ピンク枠＝山場　薄い色＝開催期間中</p>
 </main>
+<a href="../index.html" style="position:fixed;left:12px;bottom:14px;z-index:9;padding:8px 14px;border-radius:99px;background:rgba(20,22,40,.86);color:#fff;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← ライブラリ</a>
 <div class="ov" id="ov" hidden>
 <div class="card" id="card" role="dialog" aria-modal="true" aria-label="その日のイベント">
 <div class="top"><div class="big" id="big"></div><button class="ib" id="prev" aria-label="前の日">‹</button><button class="ib" id="next" aria-label="次の日">›</button><button class="ib" id="close" aria-label="閉じる">×</button></div>
 <div class="list" id="list"></div>
 </div>
 </div>
-<a href="../index.html" style="position:fixed;left:12px;bottom:14px;z-index:9;padding:8px 14px;border-radius:99px;background:rgba(20,22,40,.86);color:#fff;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">← ライブラリ</a>
 <script>
 {
 const E=[
 {d:"11-27",k:"s",n:"米短縮取引",t:"米市場 短縮取引",jst:"翌3:00終了",p:"薄商いで値が飛びやすい"},
 {d:"11-29",e:"12-04",k:"a",n:"MRS",t:"MRS Fall Meeting",p:"材料学会。GaN・光材料"},
 {d:"11-30",e:"12-04",k:"c",n:"re:Invent",t:"AWS re:Invent",jst:"基調講演 12/2 1:30",p:"AIインフラ・自社チップ"},
-{d:"11-30",e:"12-03",k:"c",n:"GTC D.C.",t:"NVIDIA GTC D.C.",jst:"基調講演 12/2 4:00",p:"登壇はバック副社長。フアン氏は議会対応"},
-{d:"12-01",k:"s",n:"MRVL決算",t:"Marvell 決算",jst:"12/2 6:30",p:"光DSP・カスタムチップ"},
-{d:"12-01",k:"s",n:"CRDO決算",t:"Credo 決算",jst:"12/2 7:00",p:"前回は翌日 −20%"},
+{d:"11-30",e:"12-03",k:"c",n:"GTC D.C.",t:"NVIDIA GTC D.C.",jst:"基調講演 12/2 4:00",p:"登壇はバック副社長。フアン氏は議会対応",r:"宇宙で動くVera Rubin（SpaceXと共同、2027年）、Cerebrasと提携"},
+{d:"12-01",k:"s",n:"MRVL決算",t:"Marvell 決算",jst:"12/2 6:30",p:"光DSP・カスタムチップ",r:"売上は予想並み。次の四半期の見通しは予想を大きく上回る。それでも時間外 −4%",dn:1},
+{d:"12-01",k:"s",n:"CRDO決算",t:"Credo 決算",jst:"12/2 7:00",p:"前回は翌日 −20%",r:"売上5.4億ドル（前年の2倍）で予想超え。見通しも上。それでも時間外 −6%",dn:1},
 {d:"12-01",k:"s",n:"CRWD決算",t:"CrowdStrike 決算",jst:"12/2 7:00",p:"ソフト株の地合い"},
-{d:"12-01",k:"s",n:"下院聴取",t:"フアン氏 下院の非公開聴取",jst:"23:00〜",p:"外交・中国特別委員会。中継なし"},
+{d:"12-01",k:"s",n:"下院聴取",t:"フアン氏 下院の非公開聴取",jst:"23:00〜",p:"外交・中国特別委員会。中継なし",r:"輸出規制違反を否定。NVDA +2.7%",up:1},
+{d:"12-01",k:"s",n:"ISM・求人",t:"ISM製造業・JOLTS求人",jst:"12/2 0:00",p:"景気の強さ",r:"ISM 55.4、求人774万件。景気は強い→利上げ観測を支える"},
 {d:"12-02",k:"s",n:"下院聴取2",t:"NVIDIA法務責任者 下院聴取",p:"ティーター氏。同じ委員会"},
+{d:"12-02",k:"s",n:"ADP",t:"ADP 民間雇用",jst:"22:15",p:"金曜の雇用統計の前哨戦"},
 {d:"12-03",k:"s",n:"上院公聴会",t:"フアン氏 上院公聴会",jst:"12/4 0:00〜",p:"公開。中国への流出と輸出規制"},
 {d:"12-01",k:"c",n:"UBS",t:"UBS Tech & AI Conference",p:"投資家向け。AMDなど登壇"},
 {d:"12-02",k:"s",n:"CRM・SNOW",t:"Salesforce・Snowflake 決算",jst:"12/3 7:00",p:"AIソフト需要"},
@@ -134,7 +151,7 @@ const E=[
 {d:"12-17",e:"12-18",k:"s",n:"日銀会合",t:"日銀 金融政策決定会合",jst:"結果 12/18 昼",p:"円相場に影響"},
 {d:"12-18",k:"s",n:"SQ",t:"米メジャーSQ",p:"出来高増。NDX入替も反映"}
 ];
-const HOT=["12-01","12-03","12-09","12-10"],WD="日月火水木金土";
+const HOT=["12-03","12-09","12-10"],TODAY="12-02",WD="日月火水木金土";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=x=>String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
 const toD=s=>{const[m,d]=s.split("-").map(Number);return new Date(2026,m-1,d)};
@@ -153,7 +170,7 @@ function drawCal(){
   const md=x.getDate()===1||i===0?`<span class="m">${x.getMonth()+1}月</span>`:"";
   if(!inR){h+=`<div class="cell out" style="--i:${i}"><span class="num">${x.getDate()}${md}</span></div>`;continue}
   const l=dayEv(k),cont=e=>e.e&&e.d!==k?" span":"";
-  h+=`<button class="cell${isHot(k)?" hot":""}" style="--i:${i}" data-k="${k}" aria-label="${x.getMonth()+1}月${x.getDate()}日 ${l.length}件"><span class="num">${x.getDate()}${md}</span>`+
+  h+=`<button class="cell${isHot(k)?" hot":""}${toD(k)<toD(TODAY)?" past":""}" style="--i:${i}" data-k="${k}" aria-label="${x.getMonth()+1}月${x.getDate()}日 ${l.length}件"><span class="num">${x.getDate()}${md}</span>`+
    l.slice(0,3).map((e,j)=>`<span class="chip ${e.k}${cont(e)}" style="--j:${j}">${esc(e.n)}</span>`).join("")+(l.length>3?`<span class="more">+${l.length-3}</span>`:"")+
    `<span class="dots">${l.map((e,j)=>`<span class="${e.k}${cont(e)}" style="--j:${j}"></span>`).join("")}</span></button>`}
  cal.innerHTML=h;
@@ -163,7 +180,7 @@ function fill(dir){
  $("big").innerHTML=`${fmt(k)}<small>${WD[x.getDay()]}</small>`;
  card.classList.toggle("hot",isHot(k));
  const i=DAYS.indexOf(k);$("prev").disabled=i===0;$("next").disabled=i===DAYS.length-1;
- list.innerHTML=l.length?l.map((e,j)=>`<div class="row" style="--j:${j}"><span class="rowb ${e.k}"></span><div><div class="rt"><span>${esc(e.t)}</span>${e.q?`<span class="q">${e.q}</span>`:""}${e.jst?`<span class="jst">${esc(e.jst)}</span>`:""}</div><p class="rp">${esc(e.p)}${e.e?`　${fmt(e.d)}–${fmt(e.e)}`:""}</p></div></div>`).join(""):`<p class="none">イベントなし</p>`;
+ list.innerHTML=l.length?l.map((e,j)=>`<div class="row" style="--j:${j}"><span class="rowb ${e.k}"></span><div><div class="rt"><span>${esc(e.t)}</span>${e.q?`<span class="q">${e.q}</span>`:""}${e.jst?`<span class="jst">${esc(e.jst)}</span>`:""}</div><p class="rp">${esc(e.p)}${e.e?`　${fmt(e.d)}–${fmt(e.e)}`:""}</p>${e.r?`<p class="rr"><em>結果</em><span>${esc(e.r)}</span></p>`:""}</div></div>`).join(""):`<p class="none">イベントなし</p>`;
  if(dir&&!calm)list.animate([{opacity:0,transform:`translateX(${dir*36}px)`},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.9,.3,1)"});
  card.scrollTop=0;
 }
@@ -195,7 +212,11 @@ card.addEventListener("touchstart",ev=>{tx=ev.touches[0].clientX},{passive:true}
 card.addEventListener("touchend",ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)step(dx<0?1:-1)},{passive:true});
 document.querySelectorAll(".bar button").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".bar button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cal.classList.remove("first");drawCal()}));
 drawCal();
-const HL=[{k:"12-01",d:"12/2",w:"水 朝",it:[["4:00","GTC 基調講演"],["6:30","MRVL 決算"],["7:00","CRDO 決算"]]},{k:"12-03",d:"12/4",w:"金",it:[["0:00","上院公聴会"],["22:30","米雇用統計"]]},{k:"12-09",d:"12/10",w:"木 朝",it:[["4:00","FOMC"],["7:00","AVGO 決算"]]},{k:"12-10",d:"12/10",w:"木 夜",it:[["22:30","米CPI"],["22:30","CIEN 決算"]]}];
+const RV=[["下院聴取","輸出規制違反を否定","NVDA +2.7%","u","↑"],["米国株","Nasdaq +1.3%、S&P +0.8%","VIX −12%。AI株が主役","u","↑"],["GTC D.C.","宇宙向けVera Rubin・Cerebras提携","材料としては小さめ","f","→"],["MRVL・CRDO","どちらも予想超えの決算","時間外 −4%、−6%","d","↓"],["金利","10年債 5.05%","利上げ観測が上げの重し","d","↓"]];
+$("rg").innerHTML=RV.map((r,i)=>`<div class="ri" style="--i:${i}"><b>${esc(r[0])}</b><span class="ar ${r[3]}" style="--i:${i}">${r[4]}</span><p>${esc(r[1])}<br>${esc(r[2])}</p></div>`).join("");
+$("take").textContent="聴取は無難に通過。ただ好決算でも売られる＝期待が先に織り込まれている";
+const rv=$("rev");if("IntersectionObserver" in window){const io2=new IntersectionObserver(en=>{if(en.some(e=>e.isIntersecting)){rv.classList.add("in");io2.disconnect()}},{threshold:.15});io2.observe(rv)}else rv.classList.add("in");
+const HL=[{k:"12-02",d:"12/2",w:"水 夜",it:[["22:15","ADP 民間雇用"],["—","法務責任者の下院聴取"]]},{k:"12-03",d:"12/4",w:"金",it:[["0:00","上院公聴会"],["22:30","米雇用統計"]]},{k:"12-09",d:"12/10",w:"木 朝",it:[["4:00","FOMC"],["7:00","AVGO 決算"]]},{k:"12-10",d:"12/10",w:"木 夜",it:[["22:30","米CPI"],["22:30","CIEN 決算"]]}];
 const hls=$("hls");
 hls.innerHTML=HL.map((x,i)=>`<button class="hl" style="--i:${i}" data-k="${x.k}"><span class="hd">${x.d}<small>${x.w}</small></span>${x.it.map((t,j)=>`<span class="hi" style="--j:${j}"><b>${t[0]}</b><span>${esc(t[1])}</span></span>`).join("")}</button>`).join("");
 hls.addEventListener("click",ev=>{const b=ev.target.closest(".hl");if(b)openCard(b.dataset.k,b)});
