@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>12月第1週シナリオ（12/3更新）</title>
+<title>12月第1週シナリオ（12/4更新）</title>
 <style>
 /* VOICE: LINESの画面と同じ口調。結論と数字だけ、説明は最小限
    IDEA: LINESの1タブ。ここまでの答え合わせ → これからの3つの分かれ道。選ぶと3銘柄のはしごで点が行き先へ動く
@@ -130,58 +130,110 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .rr2 .b.l{background:var(--dn)}.rr2 .b.g{background:var(--up)}
 .in .rr2 .b{transform:scaleX(1)}
 @media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}.big1{height:380px}}
+
+.tabs .seg.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs .seg.t3 i{width:calc((100% - 6px)/3)}
+.semi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.semi div{border-radius:12px;background:var(--rule);padding:10px 11px}
+.semi b{display:block;font:800 17px var(--mono)}.semi b.u{color:var(--up)}.semi b.d{color:var(--dn)}
+.semi span{font-size:12px;color:var(--mut)}
+.lead{display:grid;gap:6px;margin-top:12px}
+.lr{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font:700 12.5px var(--mono)}
+.lr .b{height:10px;border-radius:5px;background:var(--rule);overflow:hidden;position:relative}
+.lr .b i{position:absolute;top:0;bottom:0;border-radius:5px;transform:scaleX(0);transition:transform .9s var(--spring)}
+.lr .b i.u{left:50%;background:var(--up);transform-origin:left}.lr .b i.d{right:50%;background:var(--dn);transform-origin:right}
+.lr .b::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mut)}
+.pane.in .lr .b i{transform:scaleX(1)}
+.ty{border:1px solid var(--line);border-radius:12px;background:var(--card);animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*55ms + 150ms)}
+.ty+.ty{margin-top:8px}
+.ty>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px}
+.ty>summary::-webkit-details-marker{display:none}
+.ty>summary b{font:900 16px var(--mono);color:var(--acct)}
+.ty>summary span{font-weight:800}.ty>summary small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.ty>summary::after{content:"›";color:var(--mut);font-size:20px;transition:transform .35s var(--spring)}
+.ty[open]>summary::after{transform:rotate(90deg)}
+.ty .bd{padding:0 12px 12px 3.2em;display:grid;gap:7px;animation:swap .35s var(--ios) both}
+.ty .bd p{margin:0;font-size:13.5px}
+.ty .sig{display:flex;flex-wrap:wrap;gap:5px}
+.ty .sig span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--rule);color:var(--ink2)}
+.ty .sig span.u{background:var(--upbg);color:var(--up)}.ty .sig span.d{background:var(--dnbg);color:var(--dn)}
+.ty .bd .lb{font-size:11.5px;font-weight:800;color:var(--mut);margin-right:6px}
+.flow{display:grid;gap:6px}
+.fq{display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:8px;align-items:start;font-size:13.5px;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*60ms + 100ms)}
+.fq b{font:900 14px var(--mono);color:var(--acct)}.fq p{margin:0}.fq em{font-style:normal;font-weight:800}
+@media(max-width:600px){.semi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.semi div:last-child{grid-column:1/-1}.ty .bd{padding-left:12px}}
+
+.grp{display:grid;gap:8px}
+.gc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*60ms + 120ms)}
+.gc b{font-size:14.5px}.gc .ex{font:700 12px var(--mono);color:var(--acct)}.gc p{margin:0;font-size:13px;color:var(--ink2)}
+.mx{display:grid;grid-template-columns:7.2em repeat(4,minmax(0,1fr));gap:3px;font-size:11.5px}
+.mx>span{padding:6px 4px;text-align:center;border-radius:6px;background:var(--rule);animation:rise .4s var(--spring) both;animation-delay:calc(var(--i)*18ms + 150ms)}
+.mx>span.h{background:none;font-weight:800;color:var(--mut)}.mx>span.r{text-align:left;font-weight:700;background:none}
+.mx>span.l0{background:var(--upbg);color:var(--up);font-weight:700}.mx>span.l1{background:var(--rule)}
+.mx>span.l2{background:color-mix(in srgb,var(--dn) 14%,transparent)}.mx>span.l3{background:color-mix(in srgb,var(--dn) 28%,transparent)}.mx>span.l4{background:color-mix(in srgb,var(--dn) 45%,transparent);color:var(--dn);font-weight:800}
 </style>
 </head>
 <body>
-<div class="bar"><b>SCENARIO</b><span>12/1〜12/4</span><span class="st">12/3 8:30 時点</span></div>
-<nav class="tabs"><div class="seg" role="tablist" id="tabs"><i id="tind"></i>
- <button type="button" role="tab" data-t="0" aria-pressed="true">今週のシナリオ</button>
+<div class="bar"><b>SCENARIO</b><span>12/1〜12/4</span><span class="st">12/4 8:15 時点</span></div>
+<nav class="tabs"><div class="seg t3" role="tablist" id="tabs"><i id="tind"></i>
+ <button type="button" role="tab" data-t="0" aria-pressed="true">今週</button>
  <button type="button" role="tab" data-t="1" aria-pressed="false">NVDA</button>
+ <button type="button" role="tab" data-t="2" aria-pressed="false">下げの種類</button>
 </div></nav>
 <main>
 <div class="pane in" id="p0">
  <section class="card hero" style="--o:0">
-  <div><p class="k">次の山場</p><h1><em>12/4 0:00</em> 上院公聴会</h1></div>
-  <div class="sub"><span class="pill ok">12/2 支えで止まった</span><span class="pill hot">半導体は売られた</span></div>
+  <div><p class="k">次の山場</p><h1><em>22:30</em> 米雇用統計</h1></div>
+  <div class="sub"><span class="pill ok">12/3 半導体 +3.9%</span><span class="pill hot">NVDAは割れて戻った</span></div>
  </section>
 
  <section class="card" style="--o:1">
   <h2>ここまで　シナリオCの目安と今</h2>
   <div class="chk" id="chk"></div>
   <div class="why">
-   <div><h3 class="d">12/2 半導体が下げた</h3><p>フアン氏が流出を認めたと議員が発表、司法省の召喚状も<br>NVDA −3.2%、半導体指数 −2.6%</p></div>
-   <div><h3 class="u">それ以外は上げた</h3><p>ダウ +0.6%、小型株 +0.5%。S&amp;P500の3分の2が上昇<br>資金はハイテクから他へ移っただけ</p></div>
+   <div><h3 class="u">12/3 半導体が反発</h3><p>AMD +7%、MU +6%（Goldmanが買いに引き上げ）<br>資金がNVDAから他の半導体へ</p></div>
+   <div><h3 class="d">指数は横ばい</h3><p>暗号の安全性の警告で、朝に先物 −1.4%<br>ビットコイン −11%。S&amp;P +0.06%で引け</p></div>
   </div>
-  <p class="note">枠＝シナリオCで立てた目安　緑の点＝12/1の高値　オレンジ＝今（SOXLは推定）</p>
+  <p class="note">枠＝シナリオCで立てた目安　緑の点＝12/1の高値　オレンジ＝今（終値からの推定）</p>
  </section>
 
  <section class="card" style="--o:2">
-  <p class="k">ここからの分かれ道</p>
+  <h2>半導体の強さ</h2>
+  <div class="semi">
+   <div><b class="u">+3.9%</b><span>12/3 半導体指数。前日の −2.6%を取り戻した</span></div>
+   <div><b class="u">+9.4%</b><span>半導体ETFの5日（SPYは +3.2%）</span></div>
+   <div><b class="d">−31.7%</b><span>6月の高値からの距離。戻りはまだ途中</span></div>
+  </div>
+  <div class="lead" id="lead"></div>
+  <p class="note">12/3の上昇率。NVDAだけが下げ、ほかは上げ＝主役の交代</p>
+ </section>
+
+ <section class="card" style="--o:3">
+  <p class="k">雇用統計からの分かれ道（予想 +9万人前後・失業率4.1%）</p>
   <div class="seg" role="group" aria-label="シナリオ" style="margin-top:8px"><i id="ind"></i>
-   <button type="button" data-s="0" aria-pressed="true">① 戻して利確<small>本命の筋</small></button>
-   <button type="button" data-s="1" aria-pressed="false">② レンジ戻り<small>新しい悪材料</small></button>
-   <button type="button" data-s="2" aria-pressed="false">③ 深押し<small>＋雇用が強すぎ</small></button>
+   <button type="button" data-s="0" aria-pressed="true">① 予想並み<small>小さく利確</small></button>
+   <button type="button" data-s="1" aria-pressed="false">② 強すぎ<small>0.5%利上げ観測</small></button>
+   <button type="button" data-s="2" aria-pressed="false">③ 復活<small>上に抜ける</small></button>
   </div>
   <div class="sc" id="sc"></div>
  </section>
 
- <section class="card" style="--o:3">
+ <section class="card" style="--o:4">
   <div class="lad" id="lad"></div>
   <p class="note">赤＝上の壁　緑＝支え　オレンジの点線＝今　赤い線＝割れたらレンジ戻り</p>
  </section>
 
- <section class="card" style="--o:4">
+ <section class="card" style="--o:5">
   <h2>動き方</h2>
   <div class="rules">
-   <div class="rule" style="--i:0"><b>1</b><p>公聴会は冒頭の上げで判断しない<small>下院は上げた翌日に議員の発言で −3%。上院は公開なので同じ日に起きうる</small></p></div>
-   <div class="rule" style="--i:1"><b>2</b><p>判断は5分足の終値で<small>ヒゲで割るのはよくある。終値で割ったら本物</small></p></div>
-   <div class="rule" style="--i:2"><b>3</b><p>赤い線を割ったら追加を止める<small>SPY 734・QQQ 661・SOXL 41.2。次は②の帯まで待つ</small></p></div>
-   <div class="rule" style="--i:3"><b>4</b><p>雇用統計は取引開始の1時間前<small>12/4 22:30。利確が入るのは公聴会の日の午後と夜間だけ</small></p></div>
+   <div class="rule" style="--i:0"><b>1</b><p>雇用統計は取引開始の1時間前<small>22:30発表、23:30開始。最初の30分のヒゲで判断しない</small></p></div>
+   <div class="rule" style="--i:1"><b>2</b><p>SOXLは前日 +12%前後<small>週末の前で利確が出やすい。抜けた壁（44〜46.4）で止まるかを見る</small></p></div>
+   <div class="rule" style="--i:2"><b>3</b><p>「復活」はQQQ 671を終値で超えてから<small>12/1も671で止まった。抜けたら次は676.5</small></p></div>
+   <div class="rule" style="--i:3"><b>4</b><p>赤い線を割ったら追加を止める<small>SPY 734・QQQ 661・SOXL 44</small></p></div>
    <div class="rule" style="--i:4"><b>5</b><p>FOMCの前に入れきらない<small>0.25%利上げは織り込み済み。0.5%や先の見通しで動く</small></p></div>
   </div>
  </section>
 
- <section class="card" style="--o:5">
+ <section class="card" style="--o:6">
   <h2>日程（日本時間）</h2>
   <div class="tl" id="tl"></div>
  </section>
@@ -189,15 +241,15 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 <div class="pane" id="p1" hidden>
  <section class="card hero" style="--o:0">
-  <div><p class="k">公聴会で守るライン</p><h1><em>149.4〜150.0</em></h1></div>
-  <div class="sub"><span class="pill">今 150.43（時間外）</span><span class="pill hot">最後の支えの真上</span></div>
+  <div><p class="k">守るライン</p><h1><em>147.5〜150.0</em></h1></div>
+  <div class="sub"><span class="pill">終値 150.57</span><span class="pill ok">割れて戻った（だまし）</span></div>
  </section>
 
  <section class="card" style="--o:1">
-  <p class="k">公聴会の結果</p>
+  <p class="k">ここから</p>
   <div class="seg seg2" role="group" aria-label="NVDAの分かれ道" style="margin-top:8px"><i id="nind"></i>
-   <button type="button" data-n="0" aria-pressed="true">守れた<small>152.0〜152.6を回復</small></button>
-   <button type="button" data-n="1" aria-pressed="false">割れた<small>149.4を終値で割る</small></button>
+   <button type="button" data-n="0" aria-pressed="true">戻す<small>152.0〜152.6を回復</small></button>
+   <button type="button" data-n="1" aria-pressed="false">崩れる<small>147.5を終値で割る</small></button>
   </div>
   <div class="sc" id="nsc"></div>
   <div class="nv"><div class="scale big1" id="nlad"></div></div>
@@ -205,63 +257,115 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
  </section>
 
  <section class="card" style="--o:2">
-  <h2>1時間足の形</h2>
+  <h2>公聴会で分かったこと</h2>
   <div class="facts">
-   <div><b>160.75→</b><span>12/1の高値から高値を切り下げ</span></div>
-   <div><b>7&lt;21&lt;75&lt;50</b><span>移動平均の並びは下向き</span></div>
-   <div><b>150.67</b><span>200本線。ここに乗っているだけ</span></div>
+   <div><b>密輸を認めた</b><span>自社のチップが中国に流れていると初めて認めた</span></div>
+   <div><b>調査は始まり</b><span>議員は「入り口」と示した。商務長官も公開の場で証言へ</span></div>
+   <div><b>−0.8%</b><span>それでも株価の反応は小さかった。悪材料はかなり織り込み済み</span></div>
   </div>
  </section>
 
  <section class="card" style="--o:3">
   <h2>入るタイミングの候補</h2>
   <div class="ent" id="ent"></div>
-  <p class="note">1日の平均値幅 約9.5%。12/2は議員の発言で一時 −5%近く。判断は自分で</p>
+  <p class="note">1日の平均値幅 約9.5%。NVDAには調査という重しが残る。判断は自分で</p>
  </section>
 </div>
- <p class="foot">価格はLINESの地図（12/2 13:17）とmoomooの1時間足（12/3 8:32）、ニュースの終値。起こりうる筋書きで、売買の判断は自分で</p>
+
+<div class="pane" id="p2" hidden>
+ <section class="card hero" style="--o:0">
+  <div><p class="k">下げの種類</p><h1>どの下げかで、動き方が変わる</h1></div>
+ </section>
+
+ <section class="card" style="--o:1">
+  <h2>見分け方（LINESの温度計で順に見る）</h2>
+  <div class="flow">
+   <div class="fq" style="--i:0"><b>1</b><p><em>VIXが急に上がり、社債（HYG）も下げた</em> → ①全面安</p></div>
+   <div class="fq" style="--i:1"><b>2</b><p><em>長期金利とドルが急に上がった</em> → ②金利ショック</p></div>
+   <div class="fq" style="--i:2"><b>3</b><p><em>半導体ETFだけ大きく下げ、ヘルスケアや債券が上げた</em> → ③テーマ崩れ</p></div>
+   <div class="fq" style="--i:3"><b>4</b><p><em>NVDAなど1銘柄だけ下げ、同業は上げ</em> → ④主役だけのショック</p></div>
+   <div class="fq" style="--i:4"><b>5</b><p><em>ハイテクは下げ、ダウや小型株は上げ</em> → ⑤乗り換え</p></div>
+   <div class="fq" style="--i:5"><b>6</b><p><em>理由が見つからず、満期日や月末</em> → ⑧需給だけ</p></div>
+  </div>
+ </section>
+
+ <section class="card" style="--o:2" id="types"></section>
+
+ <section class="card" style="--o:3">
+  <h2>銘柄のくくり</h2>
+  <div class="grp" id="grp"></div>
+ </section>
+
+ <section class="card" style="--o:4">
+  <h2>下げの種類 × くくり</h2>
+  <div class="mx" id="mx"></div>
+  <p class="note">色が濃いほど大きく下げやすい。緑は逆に上げることもある</p>
+ </section>
+ <p class="note" style="text-align:center">LINESの地図（全体）でも、温度計から自動で見分けて表示</p>
+</div>
+ <p class="foot">価格はニュースの終値（12/3）と、LINESの地図（12/3 12:51）。SOXL・SPY・QQQの今は推定。起こりうる筋書きで、売買の判断は自分で</p>
 </main>
 <a class="back" href="../index.html">← ライブラリ</a>
 <script>
 {
 const C=[
- {k:"SPY",lo:730,hi:744,z:[738,742],h:740.2,n:738.9},
- {k:"QQQ",lo:655,hi:675,z:[665,671],h:671.0,n:666.3},
- {k:"SOXL",lo:39,hi:48,z:[41.8,43],h:46.4,n:42.0}
+ {k:"SPY",lo:730,hi:744,z:[738,742],h:740.2,n:739.3},
+ {k:"QQQ",lo:655,hi:675,z:[665,671],h:671.0,n:668.5},
+ {k:"SOXL",lo:39,hi:49,z:[41.8,43],h:46.4,n:47.0}
 ];
+const LEAD=[["AMD",7.1],["MU",5.8],["LRCX",5.9],["KLAC",5.0],["INTC",4.2],["AVGO",1.1],["NVDA",-0.8]];
 const S=[
- {if:"上院で新しい事実が出ない。流出を認めた件はもう株価に入っている",mv:"公聴会の前半で戻す → 雇用統計の前に午後と夜間で利確の押し",do:"冒頭の上げは追わない。押しが今の支えで止まるか見て一部",to:"up"},
- {if:"規制強化・制裁・司法省の調査など新しい悪材料",mv:"半導体からもう一段下げ。前のレンジの下側へ",do:"追加は止める。②の帯で止まるかを見てから",to:"s1"},
- {if:"②に加えて雇用統計が強すぎ（予想は民間8.6万人）",mv:"0.5%利上げの観測でハイテク全体が下げる",do:"一番下の帯まで待つ。FOMCの前に入れきらない",to:"s2"}
+ {if:"+7.5万〜11万人・時給+0.3%前後",mv:"大きな材料にならず様子見。前日に上げた半導体から小さく利確。QQQは665〜671の中",do:"抜けた壁（今の支え）まで押して止まるかを見て一部",to:"s0"},
+ {if:"+13万人超、または時給+0.4%以上",mv:"0.5%利上げの観測でハイテクが下げる。前日 +12%前後のSOXLが一番押される",do:"追加は止める。②の帯で止まるかを見てから",to:"s1"},
+ {if:"予想並み〜やや弱め、かつ統計の前から半導体が強い",mv:"QQQが671を終値で超え、SOXLが46.4の上を保つ。「半導体の復活」の見方が広がる",do:"671・46.4を終値で超えた後の押しで。追いかけない",to:"up"}
 ];
 const T=[
- {k:"SPY",now:738.9,lo:712,hi:748,up:[740,745],s0:[735.7,736.5],s1:[728,731],s2:[717,720],bad:734},
- {k:"QQQ",now:666.3,lo:628,hi:680,up:[671,676.5],s0:[661.3,663.8],s1:[653,656],s2:[634,641],bad:661},
- {k:"SOXL",now:42.0,lo:31,hi:48,up:[44,46.4],s0:[41.2,41.4],s1:[38.1,39.8],s2:[33,35],bad:41.2}
+ {k:"SPY",now:739.3,lo:712,hi:748,up:[740,745],s0:[735.7,736.5],s1:[728,731],s2:[717,720],bad:734},
+ {k:"QQQ",now:668.5,lo:628,hi:682,up:[671,676.5],s0:[661.3,663.8],s1:[653,656],s2:[634,641],bad:661},
+ {k:"SOXL",now:47.0,lo:36,hi:52,up:[48,50],s0:[44,46.4],s1:[41.2,42.6],s2:[38.1,39.8],bad:44}
 ];
 const E=[
- ["12/1 火","23:00","下院 フアン氏","流出を認めたと翌日に議員が発表","m","2026-12-01T23:00:00+09:00"],
  ["12/2 水","6:30","MRVL・CRDO 決算","好決算でも下落","m","2026-12-02T06:30:00+09:00"],
- ["12/2 水","22:15","ADP・法務責任者の聴取","ADP 7.6万人。ほぼ予想どおり","m","2026-12-02T22:15:00+09:00"],
- ["12/3 木","6:05","CRM・SNOW 決算","CRM −10%、SNOW +9%（時間外）","m","2026-12-03T06:05:00+09:00"],
- ["12/4 金","0:00","上院 公聴会","公開。取引開始の30分後","h","2026-12-04T00:00:00+09:00"],
- ["12/4 金","22:30","米雇用統計","取引開始の1時間前","h","2026-12-04T22:30:00+09:00"],
+ ["12/3 木","6:05","CRM・SNOW 決算","CRM −10%、SNOW +9%","m","2026-12-03T06:05:00+09:00"],
+ ["12/4 金","0:00","上院 公聴会","密輸を認めた。NVDA −0.8%、半導体 +3.9%","h","2026-12-04T00:00:00+09:00"],
+ ["12/4 金","22:30","米雇用統計","予想 +9万人前後・失業率4.1%","h","2026-12-04T22:30:00+09:00"],
+ ["12/5 土","0:00","ミシガン大の消費者心理","","m","2026-12-05T00:00:00+09:00"],
  ["12/10 木","4:00","FOMC","0.25%利上げは織り込み","h","2026-12-10T04:00:00+09:00"],
- ["12/10 木","7:00","AVGO 決算","","h","2026-12-10T07:00:00+09:00"]
+ ["12/10 木","7:00","AVGO 決算","","h","2026-12-10T07:00:00+09:00"],
+ ["12/17 木","—","商務長官の上院証言","予定。NVDAの重し","m","2026-12-17T23:00:00+09:00"]
 ];
-const NV={now:150.43,lo:145.5,hi:156.5,bands:[
+const NV={now:150.57,lo:145.5,hi:156.5,bands:[
  {r:[155,155.8],c:'w',t:'壁',k:'w2'},{r:[153.8,154],c:'w',t:'壁',k:'w1'},
  {r:[152,152.6],c:'g',t:'戻りの合図',k:'sig'},
  {r:[149.4,150],c:'s',t:'守るライン',k:'hold'},
- {r:[148.2,148.8],c:'s',t:'次の支え',k:'s1'},{r:[146.3,146.9],c:'s',t:'11/30の安値',k:'s2'}]};
+ {r:[147.5,148],c:'s',t:'12/3の安値',k:'s1'},{r:[146.3,146.9],c:'s',t:'11/30の安値',k:'s2'}]};
 const NS=[
- {if:"149.4を5分足の終値で割らず、152.0〜152.6を取り戻す",mv:"1時間足の21本線・75本線を回復。次は153.8〜154、155〜155.8",to:'sig',go:154},
- {if:"149.4を5分足の終値で割る",mv:"148.2〜148.8まで一気に。悪い発言が続けば146台も",to:'s1',go:147.6}
+ {if:"150の上を保ち、152.0〜152.6を取り戻す",mv:"他の半導体に遅れて戻り始める。次は153.8〜154、155〜155.8",to:'sig',go:154},
+ {if:"147.5（12/3の安値）を5分足の終値で割る",mv:"だましが本物の下げに変わる。146台まで",to:'s1',go:146.6}
 ];
 const EN=[
- {t:"A 慎重",pk:1,p:"公聴会を1時間見て、152.0〜152.6を回復したあとの押しで",cut:"150割れ",l:1.0,g:2.0},
- {t:"B 支えで拾う",pk:0,p:"149.4〜150.5で少量。公聴会の前か最中",cut:"149.4を終値で割ったら",l:0.7,g:1.5,g2:3.0},
- {t:"見送り",pk:0,p:"今の時間外（150.43）は商いが薄く、イベントの直前。入る利点は小さい",cut:"—"}
+ {t:"A 慎重",pk:1,p:"152.0〜152.6を回復したあとの押しで",cut:"150割れ",l:1.5,g:1.8},
+ {t:"B 支えで拾う",pk:0,p:"148〜150で少量",cut:"147.5を終値で割ったら",l:1.0,g:2.0,g2:3.9},
+ {t:"見送り",pk:0,p:"資金は今、NVDA以外の半導体に向いている。急ぐ理由は小さい",cut:"—"}
+];
+const GRP=[
+ ["大手テック","AAPL・MSFT・GOOGL・AMZN・META・NVDA・TSLA","利益と現金が豊富。QQQの動きの大半を決める。全面安でも比較的持ちこたえる"],
+ ["ハイテク","大手＋半導体（AMD・MU・AVGO）・ソフト（CRM・SNOW）・光通信（CIEN・LITE・COHR・CRDO・AAOI）","IT業種全体。中の分野ごとに動きがかなり違う"],
+ ["成長株","ハイテクの多く＋BE・VRT・TSLA","売上が速く伸びる会社。業種は問わない。将来の利益で評価されるので金利に弱い"],
+ ["AIインフラの新興組","NBIS・CRWV（WULFも近い）","GPUを借金や増資で買い、計算力を貸す。期待が増えても減っても一番大きく振れる"]
+];
+const MXH=["大手","半導体","ソフト","新興組"];
+const MX=[["①全面安",[2,3,2,4]],["②金利ショック",[2,3,3,4]],["③テーマ崩れ",[2,3,1,4]],["④主役だけ",[1,0,1,1]],["⑤乗り換え",[2,2,2,2]],["⑨投機の巻き戻し",[1,1,1,3]]];
+const TY=[
+ ["①","全面安（リスクオフ）","株がほぼ全部売られる",[["VIX↑","d"],["社債↓","d"],["小型株↓","d"],["ビットコイン↓","d"]],"一番大きく下げる。値動きの大きい株ほど下げる","11月後半の下げ","温度計が全部赤なら、支えで拾わない。VIXが下がり始めてから"],
+ ["②","金利ショック","金利が急に上がり、成長株が売られる",[["長期金利↑","d"],["ドル↑","d"],["銀行・割安株は耐える","u"]],"大きく下げる。将来の利益で評価される株ほど弱い","雇用統計やCPIが強すぎた日","金利が落ち着くまで待つ。数字の発表直後の動きは荒い"],
+ ["③","テーマ崩れ","AI・半導体だけ売られ、安全な所へ",[["半導体ETF↓↓","d"],["SPYは小幅","u"],["ヘルスケア・生活必需品↑","u"],["債券・金↑","u"]],"一番きつい。戻りに時間がかかる","AIの循環取引への不安（11月）","半導体の中の強い銘柄も一緒に下げる。底を急がない"],
+ ["④","主役だけのショック","1社の悪材料。資金は同業へ移る",[["NVDA↓","d"],["AMD・MU↑","u"],["半導体ETFは上げ","u"]],"むしろ上げることもある","12/3（公聴会でNVDA −0.8%、半導体 +3.9%）","下げた1社を急いで拾わない。同業の強さを使う"],
+ ["⑤","乗り換え","ハイテクから他の株へ移る",[["ハイテク↓","d"],["ダウ・小型株↑","u"],["VIXは落ち着き","u"]],"下げるが、全面安より浅い","12/2（ダウ +0.6%、ハイテク −0.9%）","市場から逃げていない。数日で戻ることが多い"],
+ ["⑥","出尽くし売り","好決算でも売られる",[["決算銘柄↓","d"],["同じ業種に波及","d"]],"関連の半導体が一緒に下げる","MRVL・CRDO（12/2）","期待の高さの表れ。決算前に上げすぎた銘柄ほど起きる"],
+ ["⑦","政策・地政学","輸出規制・関税・台湾",[["中国売上の多い株↓","d"],["製造装置↓","d"],["アジアの半導体↓","d"]],"大きく下げる。夜間に先に動く","輸出規制の強化の報道","内容が具体的になるまで値動きが荒い。続報を待つ"],
+ ["⑧","需給だけ","材料がないのに下げる",[["満期日・月末","d"],["レバETFの調整","d"],["翌日に戻る","u"]],"下げても戻りが早い","12/18 メジャーSQの前後","理由を探しても見つからない時はこれ。慌てない"],
+ ["⑨","投機の巻き戻し","値動きの大きい株から先に売られる",[["ビットコイン↓","d"],["MSTR・赤字のグロース株↓","d"]],"半導体への影響は小さめ","12/3（ビットコイン −11%、MSTR −15%）","半導体まで広がるかを温度計で確かめる"]
 ];
 const $=id=>document.getElementById(id),f=v=>v>=100?v.toFixed(1):v.toFixed(2).replace(/\.?0+$/,'');
 const f2=v=>v.toFixed(2).replace(/0$/,'');
@@ -285,7 +389,7 @@ function pick(n,first){
  sc.innerHTML=`<div class="sr"><span>条件</span><p>${s.if}</p></div><div class="sr"><span>動き</span><p>${s.mv}</p></div><div class="sr do"><span>自分は</span><p>${s.do}</p></div>`;
  if(!first&&!calm){sc.classList.remove('swap');void sc.offsetWidth;sc.classList.add('swap')}
  T.forEach((t,i)=>{
-  const r=t[s.to],keep=n==0?['up','s0']:[s.to];
+  const r=t[s.to],keep=s.to=='up'?['up','s0']:[s.to];
   document.querySelectorAll(`#sc${i} .band`).forEach(b=>{const on=b.dataset.b==s.to;b.classList.toggle('on',on);b.classList.toggle('dim',!keep.includes(b.dataset.b))});
   const go=()=>{$('d'+i).style.top=pos(t,(r[0]+r[1])/2)+'%'};
   if(first&&!calm){setTimeout(go,650+i*120)}else go();
@@ -308,21 +412,25 @@ function npick(n){
  if(nfirst&&!calm){setTimeout(go,500)}else go();nfirst=false;
 }
 nb.forEach((b,i)=>b.addEventListener('click',()=>npick(i)));
-$('ent').innerHTML=EN.map((e,i)=>{const mx=3.2,w=v=>`${v/mx*100}%`;
+$('ent').innerHTML=EN.map((e,i)=>{const mx=4,w=v=>`${v/mx*100}%`;
  const bars=e.l?`<div class="rr2"><span>損</span><div><div class="b l" style="width:${w(e.l)}"></div></div><span>−${e.l}%</span></div><div class="rr2"><span>得</span><div><div class="b g" style="width:${w(e.g)}"></div></div><span>+${e.g}%</span></div>`+(e.g2?`<div class="rr2"><span>得(155)</span><div><div class="b g" style="width:${w(e.g2)}"></div></div><span>+${e.g2}%</span></div>`:''):'';
  return `<div class="en${e.pk?' pick':''}" style="--i:${i}"><h3>${e.t}${e.pk?'<span class="pill ok">基本</span>':''}</h3><p>${e.p}</p>${e.cut!='—'?`<p>損切り：${e.cut}</p>`:''}${bars}</div>`}).join('');
+$('lead').innerHTML=LEAD.map(([k,v],i)=>`<div class="lr"><span>${k}</span><span class="b"><i class="${v>=0?'u':'d'}" style="width:${Math.min(50,Math.abs(v)/8*50)}%;transition-delay:${i*70+200}ms"></i></span><span style="color:var(--${v>=0?'up':'dn'})">${v>0?'+':''}${v}%</span></div>`).join('');
+$('types').innerHTML=TY.map((t,i)=>`<details class="ty" style="--i:${i}"${i==3?' open':''}><summary><b>${t[0]}</b><span>${t[1]}<small>${t[2]}</small></span></summary><div class="bd"><div class="sig">${t[3].map(x=>`<span class="${x[1]}">${x[0]}</span>`).join('')}</div><p><span class="lb">SOXLは</span>${t[4]}</p><p><span class="lb">例</span>${t[5]}</p><p><span class="lb">動き方</span>${t[6]}</p></div></details>`).join('');
+$('grp').innerHTML=GRP.map((g,i)=>`<div class="gc" style="--i:${i}"><b>${g[0]}</b><span class="ex">${g[1]}</span><p>${g[2]}</p></div>`).join('');
+{let i=0;const L=['上げも','小','中','大','最大'];$('mx').innerHTML=`<span class="h"></span>`+MXH.map(h=>`<span class="h">${h}</span>`).join('')+MX.map(r=>`<span class="r" style="--i:${i++}">${r[0]}</span>`+r[1].map(v=>`<span class="l${v}" style="--i:${i++}">${L[v]}</span>`).join('')).join('')}
 /* tabs */
 const tb=[...document.querySelectorAll('[data-t]')];
 function tab(n){
  tb.forEach((b,i)=>b.setAttribute('aria-pressed',String(i==n)));
  $('tind').style.transform=`translateX(${n*100}%)`;
- [0,1].forEach(i=>{const p=$('p'+i);p.hidden=i!=n;p.classList.toggle('in',i==n)});
+ [0,1,2].forEach(i=>{const p=$('p'+i);p.hidden=i!=n;p.classList.toggle('in',i==n)});
  if(n==1&&nfirst)npick(0);
- try{history.replaceState(null,'',n?'#nvda':'#')}catch(e){}
+ try{history.replaceState(null,'',['#','#nvda','#down'][n])}catch(e){}
  scrollTo({top:0,behavior:calm?'auto':'smooth'});
 }
 tb.forEach((b,i)=>b.addEventListener('click',()=>tab(i)));
-if(location.hash=='#nvda')tab(1);
+if(location.hash=='#nvda')tab(1);if(location.hash=='#down')tab(2);
 }
 </script>
 </body>
