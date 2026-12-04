@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雇用統計のきほん（12/4）</title>
+<style>
+/* VOICE: LINESの画面と同じ。短い言葉と数字だけ
+   IDEA: 雇用統計 → 利上げ → 株、を一本の流れで見せ、最後は数字を動かすと株の反応が変わる
+   PICTURE: 3つの数字のタイル、つながりの矢印、スライダーと反応バー
+   COLOUR and TYPE: LINES基準。薄いグレー地・白カード・オレンジ1色・上げ下げは緑と赤 / システムフォント＋等幅の数字 */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2F3F7,#06070B);--card:light-dark(#FFFFFF,#12141B);--ink:light-dark(#0B0E14,#EEF0F6);--ink2:light-dark(#3A4150,#C3C8D4);--mut:light-dark(#5B6270,#8A91A0);
+--line:light-dark(#E4E6EC,#232733);--rule:light-dark(#ECEEF2,#1B1E27);--acc:#F26B00;--acct:light-dark(#B84F00,#FF8A1F);
+--up:light-dark(#0F8A55,#2BD48A);--dn:light-dark(#D2263B,#FF5C6E);--upbg:light-dark(rgba(15,138,85,.13),rgba(43,212,138,.16));--dnbg:light-dark(rgba(210,38,59,.12),rgba(255,92,110,.16));
+--mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;--spring:cubic-bezier(.3,1.5,.5,1);--ios:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:11px max(14px,4vw);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--acc)}
+.bar b{font-weight:900;letter-spacing:.08em;color:var(--acct)}.bar span{font-size:12.5px;color:var(--mut)}
+.bar .st{margin-left:auto;font:700 13px var(--mono);color:var(--ink);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:14px max(14px,4vw) 60px;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 1px rgba(11,14,20,.04),0 10px 30px -10px rgba(11,14,20,.12);animation:rise .55s var(--spring) both;animation-delay:calc(var(--o,0)*80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.k{font-size:12.5px;font-weight:700;color:var(--acct);margin:0 0 4px}
+h1{margin:0;font-size:clamp(22px,5.6vw,28px);line-height:1.25}
+h2{margin:0 0 12px;font-size:17px}
+.note{font-size:12.5px;color:var(--mut);margin:10px 0 0}
+.mono{font-family:var(--mono)}
+/* 1 */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border-radius:12px;background:var(--rule);padding:10px;display:grid;gap:2px;animation:rise .5s var(--spring) both;animation-delay:calc(var(--i)*90ms + 200ms)}
+.tile small{font-size:12px;color:var(--mut);font-weight:700}
+.tile b{font:800 clamp(18px,5vw,24px) var(--mono)}
+.tile span{font-size:11.5px;color:var(--ink2)}
+.tile .pv{font:600 11px var(--mono);color:var(--mut)}
+.when{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--rule);color:var(--ink2);white-space:nowrap}
+.pill.o{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acct)}
+/* 2 */
+.chain{display:grid;gap:0}
+.lk{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;animation:rise .5s var(--spring) both;animation-delay:calc(var(--i)*110ms + 250ms)}
+.lk i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--rule);font:800 15px var(--mono)}
+.lk i.u{background:var(--dnbg);color:var(--dn)}.lk i.d{background:var(--dnbg);color:var(--dn)}
+.lk b{font-size:15px}.lk span{font-size:12.5px;color:var(--mut);display:block}
+.ar{width:34px;height:16px;display:grid;place-items:center}
+.ar::before{content:"";width:2px;height:100%;background:linear-gradient(var(--line),var(--acc));animation:flow 1.4s var(--ios) infinite;animation-delay:calc(var(--i)*.2s)}
+@keyframes flow{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1)}100%{transform:scaleY(.2);transform-origin:bottom}}
+.why2{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.why2>div{border-radius:12px;background:var(--rule);padding:9px 10px;font-size:12.5px;color:var(--ink2)}
+.why2 b{display:block;font-size:13.5px;color:var(--ink)}
+.now{margin-top:10px;display:flex;gap:10px;align-items:center;border-radius:12px;padding:9px 12px;background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.now b{font:800 22px var(--mono);color:var(--acct);flex-shrink:0}.now span{font-size:12.5px;color:var(--ink2)}
+/* 3 slider */
+.sim{display:grid;gap:12px}
+.read{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.read b{font:800 34px var(--mono);transition:color .3s}
+.read .z{font-size:14px;font-weight:800;padding:3px 12px;border-radius:999px;transition:background .3s,color .3s}
+.z.w{background:var(--upbg);color:var(--up)}.z.n{background:var(--rule);color:var(--ink2)}.z.s{background:var(--dnbg);color:var(--dn)}.z.x{background:var(--dnbg);color:var(--dn)}
+.trk{position:relative;height:34px;margin-top:16px}
+.zones{position:absolute;inset:10px 0;border-radius:8px;overflow:hidden;display:flex}
+.zones span{height:100%}
+.mk{position:absolute;top:0;bottom:0;width:0;border-left:1.5px dashed var(--mut)}
+.mk.lo em{bottom:auto;top:100%}
+.mk em{position:absolute;bottom:100%;left:0;transform:translateX(-50%);font:700 10.5px var(--mono);font-style:normal;color:var(--mut);white-space:nowrap}
+input[type=range]{position:absolute;inset:0;width:100%;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:34px;background:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:4px;border-radius:50%;background:var(--acc);border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .2s var(--spring)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--acc);border:3px solid var(--card)}
+input[type=range]::-moz-range-track{background:none}
+.ax{display:flex;justify-content:space-between;font:600 10.5px var(--mono);color:var(--mut);margin-top:16px}
+.seg{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg small{font-size:12px;color:var(--mut);font-weight:700;margin-right:2px}
+.seg button{font:700 13px var(--mono);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;transition:transform .15s var(--spring),background .2s}
+.seg button:active{transform:scale(.92)}
+.seg button.on{background:var(--acc);color:#0B0E14;border-color:var(--acc)}
+.mac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mac>div{border-radius:12px;background:var(--rule);padding:8px 10px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.mac b{font:800 15px var(--mono);transition:color .3s}
+.rx{display:grid;gap:7px}
+.rr{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:13px}
+.rr>span:first-child{font-weight:700}
+.rb{position:relative;height:14px;border-radius:7px;background:var(--rule)}
+.rb::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:var(--line)}
+.rb i{position:absolute;top:0;bottom:0;border-radius:7px;transition:left .6s var(--spring),width .6s var(--spring),background .3s}
+.rr em{font-style:normal;font-weight:800;font-size:12.5px;text-align:right;transition:color .3s}
+.say{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--acc) 9%,transparent);font-size:13.5px;font-weight:600;min-height:3em;transition:opacity .25s}
+/* 4 */
+.sc{display:grid;gap:8px}
+.sc details{border:1px solid var(--line);border-radius:12px;overflow:hidden;animation:rise .5s var(--spring) both;animation-delay:calc(var(--i)*90ms + 200ms)}
+.sc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px}
+.sc summary::-webkit-details-marker{display:none}
+.sc summary b{font-size:15px}.sc summary small{display:block;font:600 11.5px var(--mono);color:var(--mut)}
+.sc summary .t{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px}
+.t.dn{background:var(--dnbg);color:var(--dn)}.t.up{background:var(--upbg);color:var(--up)}.t.nt{background:var(--rule);color:var(--ink2)}
+.sc .bd{padding:0 12px 12px;display:grid;gap:6px;font-size:13.5px}
+.sc .bd div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px}
+.sc .bd div>span:first-child{color:var(--mut);font-weight:700;font-size:12.5px}
+.sc details[open]{border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.sc details[open] .bd{animation:rise .4s var(--spring)}
+.n{font-size:11.5px;font-weight:800;color:var(--acct);font-family:var(--mono)}
+.warn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;border-radius:12px;padding:10px 12px;background:var(--dnbg)}
+.warn b{font:800 20px var(--mono);color:var(--dn)}
+.warn span{font-size:13px}
+.look{display:grid;gap:6px;counter-reset:c}
+.look div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px}
+.look div::before{counter-increment:c;content:counter(c);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rule);font:800 12px var(--mono)}
+.src{font-size:11px;color:var(--mut);line-height:1.6}
+.src a{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><b>LINES</b><span>雇用統計のきほん</span><span class="st" id="cd">12/4 22:30</span></div>
+<main>
+
+<section class="card" style="--o:0">
+ <p class="k">01 雇用統計って？</p>
+ <h1>アメリカの景気の<br>「体温計」</h1>
+ <div class="when"><span class="pill o">毎月 第1金曜</span><span class="pill">今夜 22:30</span><span class="pill">株が一番動く指標</span></div>
+ <div class="tiles" style="margin-top:12px">
+  <div class="tile" style="--i:0"><small>雇用者数</small><b>+9万</b><span>先月ふえた働く人</span><span class="pv">前回 +16.5万</span></div>
+  <div class="tile" style="--i:1"><small>失業率</small><b>4.1%</b><span>仕事がない人の割合</span><span class="pv">前回 4.1%</span></div>
+  <div class="tile" style="--i:2"><small>時給</small><b>+0.3%</b><span>給料の伸び（前月比）</span><span class="pv">前回 +0.4%</span></div>
+ </div>
+ <p class="note">大きい数字＝今夜の予想</p>
+</section>
+
+<section class="card" style="--o:1">
+ <p class="k">02 利上げと株のつながり</p>
+ <h2>景気が強すぎると、株が下がる</h2>
+ <div class="chain">
+  <div class="lk" style="--i:0"><i>1</i><div><b>雇用が強い</b><span>人手不足で給料が上がる</span></div></div>
+  <div class="ar" style="--i:0"></div>
+  <div class="lk" style="--i:1"><i>2</i><div><b>物価が上がりやすい</b><span>給料↑ → 値上げしやすい</span></div></div>
+  <div class="ar" style="--i:1"></div>
+  <div class="lk" style="--i:2"><i class="u">↑</i><div><b>FRBが利上げ</b><span>お金を借りにくくして景気を冷ます</span></div></div>
+  <div class="ar" style="--i:2"></div>
+  <div class="lk" style="--i:3"><i class="u">↑</i><div><b>金利・ドルが上がる</b><span>預金や国債でも稼げる</span></div></div>
+  <div class="ar" style="--i:3"></div>
+  <div class="lk" style="--i:4"><i class="d">↓</i><div><b>株が下がる</b><span>特に「将来の利益」で買われる株</span></div></div>
+ </div>
+ <div class="why2">
+  <div><b>下げに弱い</b>新興組・半導体・ソフト</div>
+  <div><b>下げに強い</b>ダウ・銀行・大手の一部</div>
+ </div>
+ <div class="now"><b>93%</b><span>12/9の利上げはほぼ確実と市場は見ている → 焦点は「1月以降も続くか」</span></div>
+</section>
+
+<section class="card" style="--o:2">
+ <p class="k">03 数字を動かして見る</p>
+ <div class="sim">
+  <div class="read"><b id="v">+9万</b><span class="z n" id="z">普通</span></div>
+  <div class="trk">
+   <div class="zones" id="zones"></div>
+   <div class="mk" id="m1"><em>予想 9万</em></div>
+   <div class="mk lo" id="m2"><em>ささやき 12万</em></div>
+   <input type="range" id="r" min="-5" max="25" step="1" value="9" aria-label="雇用者数（万人）">
+  </div>
+  <div class="ax"><span>-5万</span><span>+5万</span><span>+15万</span><span>+25万</span></div>
+  <div class="seg"><small>時給</small><button data-w="0.2">+0.2%</button><button data-w="0.3" class="on">+0.3%</button><button data-w="0.4">+0.4%</button></div>
+  <div class="mac"><div>金利<b id="ir">→</b></div><div>ドル<b id="usd">→</b></div></div>
+  <div class="rx" id="rx"></div>
+  <div class="say" id="say"></div>
+ </div>
+ <p class="note">バーは方向と大きさの目安（何%かは表さない）</p>
+</section>
+
+<section class="card" style="--o:3">
+ <p class="k">04 予想される株の動き</p>
+ <div class="warn" style="margin-bottom:10px"><b>-2.6%</b><span>発表前からナスダック先物が下落。OpenAIの売上が社内目標に届かないとの報道で、AI株が売られている</span></div>
+ <div class="sc">
+  <details style="--i:0" open><summary><span class="t nt">普通</span><div><b>6〜12万人</b><small>失業率4.1% 時給+0.3%</small></div><span class="n">本命</span></summary>
+   <div class="bd"><div><span>金利</span><span>ほぼ動かず</span></div><div><span>株</span><span>雇用統計の影響は小さい。<b>AI不安</b>の続きで動く</span></div><div><span>注目</span><span>AI株が下げ止まるか</span></div></div></details>
+  <details style="--i:1"><summary><span class="t dn">強い</span><div><b>15万人超</b><small>失業率4.0%↓ 時給+0.4%↑</small></div><span class="n">トランプ示唆</span></summary>
+   <div class="bd"><div><span>金利</span><span>大きく上がる（0.5%利上げの話も）</span></div><div><span>株</span><span>ハイテク・新興組が下げ拡大。AI不安と<b>ダブルパンチ</b></span></div><div><span>強め</span><span>ダウ・銀行</span></div></div></details>
+  <details style="--i:2"><summary><span class="t up">弱い</span><div><b>5万人未満</b><small>失業率4.2%↑</small></div><span class="n">反発候補</span></summary>
+   <div class="bd"><div><span>金利</span><span>下がる（1月の追加利上げが遠のく）</span></div><div><span>株</span><span>ハイテクに買い戻し。ただしAI不安で戻りは鈍いかも</span></div><div><span>注意</span><span>マイナスなら「景気が心配」で全面安に</span></div></div></details>
+ </div>
+</section>
+
+<section class="card" style="--o:4">
+ <p class="k">05 発表後に見る3つ</p>
+ <div class="look">
+  <div>先月分（+16.5万）が上下に直されたか</div>
+  <div>2年債の金利が1時間たっても戻らないか</div>
+  <div>LINESの地図の「下げの種類」</div>
+ </div>
+ <p class="note">最初の動きは一部戻ることが多い。直後の値動きだけで決めない</p>
+</section>
+
+<p class="src">出典：<a href="https://www.newsquawk.com/headlines/preview-us-november-2026-jobs-data-is-due-on-4th-december-at-1330gmt0830est">Newsquawk</a> ・ <a href="https://www.fxbrokertrust.com/insights/us-nonfarm-payrolls-preview-estimates-range-50k210k-consensus-90k">予想の幅</a> ・ <a href="https://www.fxbrokertrust.com/insights/us-yields-lift-dollar-index-as-markets-bet-on-faster-fed-tightening">ING／ささやき値</a> ・ <a href="https://globaleye24.com/news/trump-says-warsh-expects-high-jobs-numbers-fed-hike-priced-at-93-5-pct-4210">利上げ確率</a> ・ <a href="https://premarketdaily.com/2026/12/04/openai-revenue-miss-drags-nasdaq-futures-down-2-6-while-jobs-data-looms/">先物</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const MIN=-5,MAX=25,pos=v=>(v-MIN)/(MAX-MIN)*100;
+// zones
+$('zones').innerHTML=[[MIN,0,'var(--dn)',.28],[0,5,'var(--up)',.25],[5,12,'var(--line)',1],[12,15,'var(--acc)',.25],[15,MAX,'var(--dn)',.28]].map(([a,b,c,o])=>`<span style="width:${pos(b)-pos(a)}%;background:color-mix(in srgb,${c} ${o*100}%,transparent)"></span>`).join('');
+$('m1').style.left=pos(9)+'%';$('m2').style.left=pos(12)+'%';
+const G=[["ダウ",.35],["大手テック",.7],["半導体",1],["ソフト",.95],["新興組",1.5]];
+let W=0.3;
+function lvl(x){const a=Math.abs(x);return a<.15?'横ばい':(x>0?'上げ':'下げ')+(a<.45?'小':a<.9?'中':'大')}
+function draw(){
+ const k=+$('r').value;
+ $('v').textContent=(k>0?'+':'')+k+'万';
+ let zone,zc,say;
+ if(k<0){zone='マイナス';zc='x';say='雇用が減った → 「景気が心配」が勝ち、全面安になりやすい'}
+ else if(k<5){zone='弱い';zc='w';say='利上げが遠のく → 金利↓。ハイテクに買い戻し（AI不安で戻りは鈍いかも）'}
+ else if(k<12){zone='普通';zc='n';say='予想どおり → 雇用統計の影響は小さい。AI不安の流れがそのまま続く'}
+ else if(k<15){zone='やや強い';zc='s';say='ささやき値どおり → 金利じわり↑。ハイテクは重め'}
+ else{zone='強い';zc='s';say='0.5%利上げの話が出る → 金利・ドル急上昇。新興組・半導体が大きく下げ'}
+ if(W===0.4&&k>=5)say+='。時給も強く、利上げ不安が上乗せ';
+ if(W===0.2&&k>=12)say+='。ただ時給が弱いので、強さは割り引かれる';
+ $('z').textContent=zone;$('z').className='z '+zc;
+ // rate pressure: + = 金利上げ圧力
+ let p=Math.max(-1.2,Math.min(1.3,(k-9)/8))+(W-0.3)*4;
+ const panic=k<0?Math.min(1,(-k+1)/5):0;
+ const arrow=x=>x>.6?'↑↑':x>.2?'↑':x<-.6?'↓↓':x<-.2?'↓':'→';
+ const ir=p-panic*.8;$('ir').textContent=arrow(ir);$('ir').style.color=ir>.2?'var(--dn)':ir<-.2?'var(--up)':'';
+ $('usd').textContent=arrow(p*.8);
+ $('rx').innerHTML=G.map(([n,s])=>{let x=-p*s*.55-panic*(.5+s*.3);x=Math.max(-1.2,Math.min(1.2,x));
+  const w=Math.abs(x)/1.2*50,l=x<0?50-w:50,c=x<0?'var(--dn)':'var(--up)';
+  return `<div class="rr"><span>${n}</span><div class="rb"><i style="left:${l}%;width:${Math.max(w,1)}%;background:${Math.abs(x)<.15?'var(--mut)':c}"></i></div><em style="color:${Math.abs(x)<.15?'var(--mut)':c}">${lvl(x)}</em></div>`}).join('');
+ $('say').textContent=say;
+}
+$('r').addEventListener('input',draw);
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));W=+b.dataset.w;draw()});
+draw();
+// countdown
+(function tick(){const t=Date.UTC(2026,11,4,13,30)-Date.now();
+ if(t>0){const m=Math.floor(t/6e4),s=Math.floor(t/1e3)%60;$('cd').textContent='発表まで '+m+':'+String(s).padStart(2,'0');setTimeout(tick,1000)}
+ else $('cd').textContent=t>-36e5*6?'発表済み':'12/4 22:30';})();
+</script>
+</body>
+</html>
