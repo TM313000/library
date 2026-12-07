@@ -103,7 +103,7 @@ button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 <button data-f="a" aria-pressed="false"><i style="background:var(--a)"></i>学会</button>
 </div>
 <div class="cal first" id="cal"></div>
-<section class="rev" id="rev"><h2>ここまで</h2><p class="sub">12/1（米国）の結果</p><div class="rg" id="rg"></div><p class="take" id="take"></p></section>
+<section class="rev" id="rev"><h2>ここまで</h2><p class="sub">12/3–12/4（米国）の結果</p><div class="rg" id="rg"></div><p class="take" id="take"></p></section>
 <div class="hls" id="hls"></div>
 <p class="foot">時刻は日本時間　ピンク枠＝山場　薄い色＝開催期間中</p>
 </main>
@@ -128,30 +128,36 @@ const E=[
 {d:"12-01",k:"s",n:"ISM・求人",t:"ISM製造業・JOLTS求人",jst:"12/2 0:00",p:"景気の強さ",r:"ISM 55.4、求人774万件。景気は強い→利上げ観測を支える"},
 {d:"12-02",k:"s",n:"下院聴取2",t:"NVIDIA法務責任者 下院聴取",p:"ティーター氏。同じ委員会"},
 {d:"12-02",k:"s",n:"ADP",t:"ADP 民間雇用",jst:"22:15",p:"金曜の雇用統計の前哨戦"},
-{d:"12-03",k:"s",n:"上院公聴会",t:"フアン氏 上院公聴会",jst:"12/4 0:00〜",p:"公開。中国への流出と輸出規制"},
+{d:"12-03",k:"s",n:"上院公聴会",t:"フアン氏 上院公聴会",jst:"12/4 0:00〜",p:"公開。中国への流出と輸出規制",r:"中国スパイ疑惑の人物との関係を両党から追及。下院情報委の非公開聴取（12/10）へ"},
 {d:"12-01",k:"c",n:"UBS",t:"UBS Tech & AI Conference",p:"投資家向け。AMDなど登壇"},
 {d:"12-02",k:"s",n:"CRM・SNOW",t:"Salesforce・Snowflake 決算",jst:"12/3 7:00",p:"AIソフト需要"},
-{d:"12-04",k:"s",n:"雇用統計",t:"米雇用統計",jst:"22:30",p:"FOMC前の最後の雇用データ"},
+{d:"12-04",k:"s",n:"雇用統計",t:"米雇用統計",jst:"22:30",p:"FOMC前の最後の雇用データ",r:"−6千人（予想+9万）、失業率4.0%、時給+0.2%。金利↓",up:1},
+{d:"12-04",k:"s",n:"OpenAI報道",t:"OpenAI 売上が社内目標に届かず（WSJ）",p:"AIへの投資が減る不安",r:"SOX −6.4%、Nasdaq −2.4%",dn:1},
+{d:"12-04",k:"s",n:"NVDA遅延",t:"NVDA 10-Q 提出遅れ",jst:"12/5 朝",p:"内部統制に重大な欠陥と開示",r:"NVDA −7.8%（138.81ドル）。延長期限は12/9",dn:1},
 {d:"12-06",e:"12-12",k:"a",n:"NeurIPS",t:"NeurIPS 2026",p:"AI最大の学会。本会議 12/8–10"},
+{d:"12-08",k:"s",n:"SNPS決算",t:"Synopsys 決算",jst:"12/9 6:00〜",p:"半導体の設計ソフト"},
 {d:"12-08",k:"c",n:"WF TMT",t:"Wells Fargo TMT Summit",p:"投資家向け"},
 {d:"12-08",e:"12-09",k:"c",n:"Nasdaq London",t:"Nasdaq London Investor Conf.",q:"推定",p:"投資家向け"},
 {d:"12-08",e:"12-10",k:"c",n:"Q2B 量子",t:"Q2B × Chicago Quantum Summit",p:"量子コンピュータ"},
-{d:"12-09",k:"s",n:"FOMC",t:"FOMC 結果",jst:"12/10 4:00",p:"0.25%利上げはほぼ織り込み。0.5%や先の見通しに注目"},
-{d:"12-09",k:"s",n:"AVGO決算",t:"Broadcom 決算",jst:"12/10 7:00",p:"AIチップ・ネットワーク"},
-{d:"12-09",k:"s",n:"ADBE決算",t:"Adobe 決算",q:"予定",jst:"12/10 朝",p:"生成AIの収益化"},
+{d:"12-09",k:"s",n:"FOMC",t:"FOMC 結果",jst:"12/10 4:00",p:"0.25%利上げはほぼ織り込み。点図（先の見通し）と4:30の会見に注目"},
+{d:"12-09",k:"s",n:"NVDA 10-Q",t:"NVDA 10-Q 延長期限",jst:"12/10 朝まで",p:"出れば不安が一つ減る。出なければ悪材料"},
+{d:"12-09",k:"s",n:"AVGO決算",t:"Broadcom 決算",jst:"12/10 6時台（会見7:00）",p:"確定。AIチップ売上の見通しが今週一番の材料"},
+{d:"12-09",k:"s",n:"ADBE決算",t:"Adobe 決算",jst:"12/10 6時台（会見7:00）",p:"確定。生成AIの収益化"},
 {d:"12-09",k:"c",n:"Barclays",t:"Barclays Tech Conference",jst:"AMD 12/10 2:55",p:"投資家向け"},
 {d:"12-09",e:"12-11",k:"c",n:"SEMICON JP",t:"SEMICON Japan",p:"東京ビッグサイト。第50回"},
-{d:"12-10",k:"s",n:"CIEN決算",t:"Ciena 決算",jst:"22:30",p:"光伝送。寄り前発表"},
-{d:"12-10",k:"s",n:"米CPI",t:"米CPI",jst:"22:30",p:"FOMCの翌日"},
-{d:"12-11",k:"s",n:"NDX入替",t:"Nasdaq-100 入れ替え発表",q:"推定",jst:"12/12 朝",p:"採用銘柄に指数買い"},
+{d:"12-10",k:"s",n:"CIEN決算",t:"Ciena 決算",jst:"21:00（会見22:30）",p:"確定。光伝送。寄り前発表"},
+{d:"12-10",k:"s",n:"米CPI",t:"米CPI",jst:"22:30",p:"FOMCの翌日。予想は前年比3.7%前後"},
+{d:"12-10",k:"s",n:"下院情報委",t:"フアン氏 下院情報委員会",jst:"12/11 4:00",p:"非公開・機密扱い。中身は漏れ伝わる形"},
+{d:"12-11",k:"s",n:"日本SQ",t:"日本のメジャーSQ",jst:"12/11 朝",p:"日経の値が飛びやすい"},
+{d:"12-11",k:"s",n:"NDX入替",t:"Nasdaq-100 入れ替え発表",jst:"12/12 6:00〜",p:"確定。Anthropic採用は決定済み。CRWV除外の観測。反映は12/21"},
 {d:"12-12",e:"12-16",k:"a",n:"IEDM",t:"IEEE IEDM",p:"半導体デバイス学会"},
-{d:"12-14",k:"s",n:"ORCL決算",t:"Oracle 決算",q:"予定",jst:"12/15 朝",p:"12/9–10説もあり"},
+{d:"12-14",k:"s",n:"ORCL決算",t:"Oracle 決算",q:"予定",jst:"12/15 朝",p:"12/14が有力（会社の正式発表はまだ）"},
 {d:"12-15",k:"s",n:"米PPI",t:"米PPI",jst:"22:30",p:"生産者物価"},
-{d:"12-16",k:"s",n:"MU決算",t:"Micron 決算",q:"推定",jst:"12/17 朝",p:"AI向けメモリ"},
-{d:"12-17",e:"12-18",k:"s",n:"日銀会合",t:"日銀 金融政策決定会合",jst:"結果 12/18 昼",p:"円相場に影響"},
+{d:"12-17",k:"s",n:"MU決算",t:"Micron 決算",jst:"12/18 6:00（会見6:30）",p:"確定（12/16から変更）。AI向けメモリ"},
+{d:"12-17",e:"12-18",k:"s",n:"日銀会合",t:"日銀 金融政策決定会合",jst:"結果 12/18 昼",p:"1.5%へ利上げの方針と報道。円相場に影響"},
 {d:"12-18",k:"s",n:"SQ",t:"米メジャーSQ",p:"出来高増。NDX入替も反映"}
 ];
-const HOT=["12-03","12-09","12-10"],TODAY="12-02",WD="日月火水木金土";
+const HOT=["12-09","12-10","12-17"],TODAY="12-07",WD="日月火水木金土";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=x=>String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
 const toD=s=>{const[m,d]=s.split("-").map(Number);return new Date(2026,m-1,d)};
@@ -212,11 +218,11 @@ card.addEventListener("touchstart",ev=>{tx=ev.touches[0].clientX},{passive:true}
 card.addEventListener("touchend",ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)step(dx<0?1:-1)},{passive:true});
 document.querySelectorAll(".bar button").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".bar button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cal.classList.remove("first");drawCal()}));
 drawCal();
-const RV=[["下院聴取","輸出規制違反を否定","NVDA +2.7%","u","↑"],["米国株","Nasdaq +1.3%、S&P +0.8%","VIX −12%。AI株が主役","u","↑"],["GTC D.C.","宇宙向けVera Rubin・Cerebras提携","材料としては小さめ","f","→"],["MRVL・CRDO","どちらも予想超えの決算","時間外 −4%、−6%","d","↓"],["金利","10年債 5.05%","利上げ観測が上げの重し","d","↓"]];
+const RV=[["上院公聴会","スパイ疑惑で両党から追及","次は12/10の非公開聴取","f","→"],["雇用統計","−6千人・失業率4.0%","金利↓。利上げ観測やや後退","u","↑"],["OpenAI報道","売上が社内目標を約2割下回る","AI・半導体が全面安","d","↓"],["NVDA","10-Q遅れ・内部統制の欠陥","−7.8%（138.81ドル）","d","↓"],["指数","SOX −6.4%、Nasdaq −2.4%","S&Pは週間でほぼ横ばい","d","↓"]];
 $("rg").innerHTML=RV.map((r,i)=>`<div class="ri" style="--i:${i}"><b>${esc(r[0])}</b><span class="ar ${r[3]}" style="--i:${i}">${r[4]}</span><p>${esc(r[1])}<br>${esc(r[2])}</p></div>`).join("");
-$("take").textContent="聴取は無難に通過。ただ好決算でも売られる＝期待が先に織り込まれている";
+$("take").textContent="雇用の弱さで金利は下がったが、AI不安とNVDA固有の問題が上回った。売られたのは半導体中心";
 const rv=$("rev");if("IntersectionObserver" in window){const io2=new IntersectionObserver(en=>{if(en.some(e=>e.isIntersecting)){rv.classList.add("in");io2.disconnect()}},{threshold:.15});io2.observe(rv)}else rv.classList.add("in");
-const HL=[{k:"12-02",d:"12/2",w:"水 夜",it:[["22:15","ADP 民間雇用"],["—","法務責任者の下院聴取"]]},{k:"12-03",d:"12/4",w:"金",it:[["0:00","上院公聴会"],["22:30","米雇用統計"]]},{k:"12-09",d:"12/10",w:"木 朝",it:[["4:00","FOMC"],["7:00","AVGO 決算"]]},{k:"12-10",d:"12/10",w:"木 夜",it:[["22:30","米CPI"],["22:30","CIEN 決算"]]}];
+const HL=[{k:"12-09",d:"12/10",w:"木 朝",it:[["4:00","FOMC"],["6時台","AVGO・ADBE 決算"],["朝まで","NVDA 10-Q 期限"]]},{k:"12-10",d:"12/10",w:"木 夜",it:[["21:00","CIEN 決算"],["22:30","米CPI"]]},{k:"12-11",d:"12/11〜12",w:"金・土 朝",it:[["4:00","フアン氏 下院情報委"],["6:00〜","NDX 入れ替え発表"]]},{k:"12-17",d:"12/18",w:"金",it:[["6:00","MU 決算"],["昼","日銀"],["23:30","米メジャーSQ"]]}];
 const hls=$("hls");
 hls.innerHTML=HL.map((x,i)=>`<button class="hl" style="--i:${i}" data-k="${x.k}"><span class="hd">${x.d}<small>${x.w}</small></span>${x.it.map((t,j)=>`<span class="hi" style="--j:${j}"><b>${t[0]}</b><span>${esc(t[1])}</span></span>`).join("")}</button>`).join("");
 hls.addEventListener("click",ev=>{const b=ev.target.closest(".hl");if(b)openCard(b.dataset.k,b)});
