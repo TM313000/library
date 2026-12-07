@@ -1,8 +1,8 @@
-/* 私生活ページ共通の鍵。window.libUnlock(url) → 復号した文字列を返す（パスワードは端末に保存） */
+/* 鍵のかかったページ共通。window.libUnlock(url) → 復号した文字列を返す（パスワードは端末に保存。タブごとに違うパスワードも複数覚える） */
 (function(){
-  var KEY='lib_pw';
-  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
-  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  var KEY='lib_pw',KEYS='lib_pws';
+  function all(){var a=[];try{a=JSON.parse(localStorage.getItem(KEYS)||'[]')}catch(e){}try{var o=localStorage.getItem(KEY);if(o&&a.indexOf(o)<0)a.push(o)}catch(e){}return a}
+  function set(v){try{var a=all().filter(function(x){return x!==v});a.unshift(v);localStorage.setItem(KEYS,JSON.stringify(a.slice(0,5)));localStorage.setItem(KEY,v)}catch(e){}}
   function dec(buf,pw){
     var u=new Uint8Array(buf),te=new TextEncoder();
     return crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']).then(function(k){
@@ -19,11 +19,12 @@
   }
   window.libUnlock=function(url,box){
     return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('load');return r.arrayBuffer()}).then(function(buf){
-      function attempt(pw,bad){
-        var p=pw?Promise.resolve(pw):ask(box,bad);
-        return p.then(function(v){return dec(buf,v).then(function(t){set(v);return t},function(){return attempt(null,!pw)})});
+      var saved=all();
+      function attempt(bad){
+        var auto=saved.length>0,p=auto?Promise.resolve(saved.shift()):ask(box,bad);
+        return p.then(function(v){return dec(buf,v).then(function(t){set(v);return t},function(){return attempt(!auto)})});
       }
-      return attempt(get(),false);
+      return attempt(false);
     });
   };
 })();
