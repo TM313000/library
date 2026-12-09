@@ -1,6 +1,13 @@
 [
  {
   "category": "stocks",
+  "title": "FOMCの夜（12/10）",
+  "note": "FOMCの結果（点図はタカ派・来年あと2回）と、AVGO・NVDA 10-Qへの分かれ道。地図の壁と支え、過去のFOMCの日の動きの深掘り付き",
+  "file": "stocks/fomc-1210.html",
+  "date": "2026-12-10"
+ },
+ {
+  "category": "stocks",
   "title": "雇用統計のきほん（12/4）",
   "note": "雇用統計とは・利上げと株のつながり・数字ごとの株の動き。スライダーで数字を動かして見られる",
   "file": "stocks/nfp-1204.html",
