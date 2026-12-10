@@ -1,6 +1,13 @@
 [
  {
   "category": "stocks",
+  "title": "今夜のシナリオ（12/10 CPI後）",
+  "note": "CPI後の分かれ目はSPY 715。崩れ・拾われる・もみ合いの3択と、過去の似た日（12月のタカ派FOMC翌日、CPIの日の下げ始まり）、壁と支え",
+  "file": "stocks/tonight-1210.html",
+  "date": "2026-12-10"
+ },
+ {
+  "category": "stocks",
   "title": "FOMCの夜（12/10）",
   "note": "FOMCの結果（点図はタカ派・来年あと2回）とCPI（コア+0.245%）。AVGO・NVDA 10-Q、地図の壁と支え、過去のFOMCの日の深掘り付き",
   "file": "stocks/fomc-1210.html",
