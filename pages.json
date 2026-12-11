@@ -1,6 +1,13 @@
 [
  {
   "category": "stocks",
+  "title": "SPY・QQQ・SOXXとは",
+  "note": "3本のETFの中身と違い。ハイテク・成長株・半導体という言葉の違い、上位銘柄、経費率、値動きの大きさ、似たETF。下のタブで切り替え",
+  "file": "stocks/etf-basics.html",
+  "date": "2026-12-11"
+ },
+ {
+  "category": "stocks",
   "title": "今夜のシナリオ（12/10 CPI後）",
   "note": "CPI後の分かれ目はSPY 715。崩れ・拾われる・もみ合いの3択と、過去の似た日（12月のタカ派FOMC翌日、CPIの日の下げ始まり）、壁と支え",
   "file": "stocks/tonight-1210.html",

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPY・QQQ・SOXXとは</title>
+<style>
+/* VOICE: 落ち着いた情報アプリ。短い言葉、数字が主役
+   IDEA: LINES風の株アプリの画面。タブで3本を切り替える
+   PICTURE: 入れ子の図（SPY⊃QQQ⊃SOXX）と上位銘柄の棒
+   COLOUR/TYPE: #F2F3F7地に白カード、差し色オレンジ1色。数字は等幅
+   LAYOUT: 上バー → 入れ子図 → 比較表 → 各ETFカード → 下のガラスタブ */
+:root{color-scheme:light dark;--bg:light-dark(#F2F3F7,#111215);--card:light-dark(#fff,#1B1C20);--line:light-dark(#E4E6EC,#2A2C32);--ink:light-dark(#15171C,#ECEDF0);--sub:light-dark(#6B7080,#9A9FAC);--or:#F26B00;--ort:light-dark(#B84F00,#FF9A4D);--up:#1E9E5A;--dn:#D93B3B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;padding-bottom:110px}
+.m{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(20,22,30,.04),0 6px 20px rgba(20,22,30,.05);padding:18px}
+.k{font-size:13px;font-weight:600;color:var(--ort);margin:0 0 8px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.pop{opacity:0;transform:translateY(14px) scale(.98)}
+.pop.in{animation:sp .6s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes sp{to{opacity:1;transform:none}}
+button{font:inherit;cursor:pointer;transition:transform .12s}button:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pop{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--or)}
+.top .wrap{display:flex;align-items:baseline;justify-content:space-between;padding-block:12px;gap:12px}
+.top h1{font-size:19px;margin:0;line-height:1.2}
+.top span{font-size:13px;color:var(--sub)}
+</style>
+<header class="top"><div class="wrap"><h1>SPY・QQQ・SOXXとは</h1><span class="m">2026年12月時点</span></div></header>
+
+<style>
+.hero{margin-top:18px}
+.hero h2{font-size:clamp(24px,5vw,32px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
+.hero p{margin:0 0 14px;color:var(--sub);font-size:15px}
+.nest{display:block;width:100%;height:auto}
+.nest text{font-family:-apple-system,"Hiragino Sans",sans-serif}
+</style>
+<section class="wrap hero">
+  <h2>どれも株の詰め合わせ。違いは範囲</h2>
+  <div class="card pop">
+    <p class="k">ざっくりの関係</p>
+    <svg class="nest" viewBox="0 0 680 300" role="img" aria-label="SPYの中にQQQ、その中にSOXXが入る入れ子の図">
+      <rect x="4" y="4" width="672" height="292" rx="18" fill="light-dark(#F7F8FA,#16171B)" stroke="var(--line)"/>
+      <text x="26" y="40" font-size="20" font-weight="700" fill="var(--ink)">SPY</text>
+      <text x="26" y="64" font-size="14" fill="var(--sub)">米国の大企業 約500社</text>
+      <rect x="200" y="56" width="456" height="220" rx="16" fill="var(--card)" stroke="var(--line)"/>
+      <text x="222" y="90" font-size="20" font-weight="700" fill="var(--ink)">QQQ</text>
+      <text x="222" y="114" font-size="14" fill="var(--sub)">ナスダック上場の大型 約100社</text>
+      <rect x="400" y="116" width="236" height="140" rx="14" fill="color-mix(in srgb,#F26B00 9%,var(--card))" stroke="#F26B00" stroke-opacity=".45"/>
+      <text x="420" y="152" font-size="20" font-weight="700" fill="var(--ink)">SOXX</text>
+      <text x="420" y="176" font-size="14" fill="var(--sub)">半導体だけ 約30社</text>
+      <text x="420" y="236" font-size="12" fill="var(--sub)">狭いほど値動きが大きい</text>
+    </svg>
+  </div>
+</section>
+
+<style>
+.ax{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.ax div{border:1px solid var(--line);border-radius:12px;padding:12px;background:light-dark(#FAFBFC,#16171B)}
+.ax b{display:block;font-size:16px}.ax span{font-size:14px;color:var(--sub)}
+.mx{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+.mx th,.mx td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx td.y{color:var(--up);font-weight:700}.mx td.x{color:var(--sub)}
+</style>
+<section class="wrap sec">
+  <h3>ハイテク・成長・半導体の違い</h3>
+  <div class="card pop">
+    <p class="k">見ている軸が違う</p>
+    <div class="ax">
+      <div><b>ハイテク</b><span>業種。ITの会社</span></div>
+      <div><b>半導体</b><span>ハイテクの中の一分野。チップの会社</span></div>
+      <div><b>成長株</b><span>性格。利益が速く伸びる会社。業種は問わない</span></div>
+      <div><b>大型株</b><span>大きさ。時価総額が大きい会社</span></div>
+    </div>
+    <table class="mx">
+      <thead><tr><th>例</th><th>ハイテク</th><th>半導体</th><th>成長株</th></tr></thead>
+      <tbody id="mx"></tbody>
+    </table>
+    <p class="note">成長株かどうかは時期で変わる。</p>
+  </div>
+</section>
+
+<style>
+.sec{margin-top:22px}
+.sec h3{font-size:18px;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.dots{white-space:nowrap;letter-spacing:2px}
+.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--or)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--sub);font-size:12px}.stack tr:last-child{border-bottom:0}}
+</style>
+<section class="wrap sec">
+  <h3>3本を並べると</h3>
+  <div class="card pop">
+    <table class="stack">
+      <thead><tr><th></th><th>SPY</th><th>QQQ</th><th>SOXX</th></tr></thead>
+      <tbody id="cmp"></tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+.views{margin-top:22px}
+.view{display:none}.view.on{display:block}
+.vh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.vh b{font-size:28px;line-height:1}
+.vh span{color:var(--sub);font-size:14px}
+.one{font-size:16px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.bar{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3.6em;align-items:center;gap:8px;font-size:14px;margin:7px 0}
+.bar .t{height:10px;border-radius:6px;background:light-dark(#EEF0F4,#24262C);overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;border-radius:6px;background:var(--ink);opacity:.82;transition:width .9s cubic-bezier(.2,1.2,.4,1)}
+.bar .v{text-align:right}
+.note{font-size:12px;color:var(--sub);margin:8px 0 0}
+ul.pc{margin:0;padding-left:1.1em}ul.pc li{margin:4px 0;font-size:15px}
+.pc.g li::marker{color:var(--up)}.pc.b li::marker{color:var(--dn)}
+.kin{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;background:light-dark(#FAFBFC,#16171B)}
+.chip b{display:block;font-size:14px}
+</style>
+<section class="wrap views" id="views"></section>
+
+<style>
+.use{margin-top:22px}
+.use ol{margin:0;padding-left:1.2em}.use li{margin:6px 0}
+.src{font-size:12px;color:var(--sub);margin:18px 0 0}
+</style>
+<section class="wrap use">
+  <h3 style="font-size:18px;margin:0 0 10px">相場の温度計としての見方</h3>
+  <div class="card pop">
+    <ol>
+      <li><b>SPY</b>＝市場全体の地合い</li>
+      <li><b>QQQ</b>＝ハイテク・成長株への資金の向き</li>
+      <li><b>SOXX</b>＝半導体の熱さ。AIインフラ銘柄の先行役</li>
+    </ol>
+  </div>
+  <p class="src">2026年10〜12月時点の公表値。比率は日々変わる。</p>
+</section>
+
+<style>
+.tabs{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;display:flex;gap:4px;padding:5px;border-radius:18px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 28px rgba(20,22,30,.14)}
+.tabs button{border:0;background:none;color:var(--sub);min-width:76px;min-height:44px;border-radius:13px;font-weight:600;font-size:15px}
+.tabs button.on{background:var(--or);color:#000}
+.tabs button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+</style>
+<nav class="tabs" id="tabs" aria-label="ETFの切り替え"></nav>
+
+<script>
+{
+const E=[
+ {id:'SPY',name:'SPDR S&P 500 ETF',one:'米国の大企業約500社。米国株全体とほぼ同じ動き。',
+  facts:[['指数','S&P 500'],['銘柄数','約503'],['経費率','0.0945%'],['純資産','約7,970億ドル'],['上場','1993年']],
+  how:'時価総額が大きいほど多く入る。全11業種。',
+  top:null,
+  good:['米国初のETF。売買・オプションの量が最大','業種が分散'],
+  bad:['長期保有ならVOO・IVVが安い','巨大テック数社の影響は受ける'],
+  kin:[['VOO / IVV','同じ指数・経費率約0.03%'],['^GSPC','指数そのもの']],vol:1},
+ {id:'QQQ',name:'Invesco QQQ Trust',one:'ナスダックの大型約100社。ハイテク・成長株寄り。',
+  facts:[['指数','NASDAQ-100'],['銘柄数','約101〜104'],['経費率','0.18%'],['純資産','約4,640億ドル'],['上場','1999年']],
+  how:'金融以外の大型100社を時価総額で。テック約3分の2。',
+  top:[['NVDA',8.75],['AAPL',7.33],['GOOGL',6.07],['MSFT',5.95],['MU',4.62]],topNote:'上位10社で約46%',
+  good:['AI・クラウドなど成長テーマにまとめて乗れる','流動性が高い'],
+  bad:['金利上昇・ハイテク売りでSPYより下げやすい','金融株は入らない'],
+  kin:[['QQQM','同じ指数・少し安い'],['TQQQ','3倍レバ'],['^NDX','指数そのもの']],vol:2},
+ {id:'SOXX',name:'iShares Semiconductor ETF',one:'半導体約30社だけ。値動きは一番荒い。',
+  facts:[['指数','NYSE半導体指数'],['銘柄数','約34'],['経費率','0.34%'],['純資産','約430億ドル'],['上場','2001年']],
+  how:'上位5社は各8%、残り各4%が上限。四半期ごとに調整。',
+  top:[['AMD',9.32],['INTC',8.25],['NVDA',8.11],['MU',7.77],['AVGO',7.37]],topNote:'10/23時点。上位10社で約62%',
+  good:['半導体の追い風を素直に受ける','上限ルールでNVDA一強になりにくい'],
+  bad:['1業種なので調整局面で大きく下げる','SOX指数連動ではない（それはSOXQ）'],
+  kin:[['SMH','NVDA比率が約2割'],['SOXQ','SOX指数連動・0.19%'],['SOXL','3倍レバ'],['^SOX','SOX指数']],vol:3,
+  extra:'2026年に株式分割。古いチャートと価格を比べるときは注意。'}
+];
+const MX=[['NVDA',1,1,1],['MSFT',1,0,1],['INTC',1,1,0],['TSLA',0,0,1],['AMZN',0,0,1]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dots=n=>'<span class="dots" aria-label="'+n+'/3">'+[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span>';
+const rows=[['中身',['米国全体','ハイテク・成長','半導体だけ']],['銘柄数',E.map(e=>e.facts[1][1]),1],['経費率',E.map(e=>e.facts[2][1]),1],['値動き',E.map(e=>dots(e.vol)),2]];
+$('#cmp').innerHTML=rows.map(([h,v,t])=>'<tr><td style="color:var(--sub);font-size:13px">'+h+'</td>'+v.map((x,i)=>'<td data-l="'+E[i].id+'" class="'+(t===1?'m':'')+'">'+(t===2?x:esc(x))+'</td>').join('')+'</tr>').join('');
+$('#mx').innerHTML=MX.map(r=>'<tr><td class="m">'+r[0]+'</td>'+r.slice(1).map(v=>'<td class="'+(v?'y':'x')+'">'+(v?'○':'–')+'</td>').join('')+'</tr>').join('');
+$('#views').innerHTML=E.map(e=>'<div class="view" id="v-'+e.id+'"><div class="card pop">'+
+ '<div class="vh"><b>'+e.id+'</b><span>'+esc(e.name)+'</span></div><p class="one">'+esc(e.one)+'</p>'+
+ '<table><tbody>'+e.facts.map(f=>'<tr><td style="color:var(--sub);font-size:13px">'+f[0]+'</td><td class="n m">'+esc(f[1])+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<div class="grid">'+
+ '<div class="card pop"><p class="k">中身の決め方</p><p style="margin:0;font-size:15px">'+esc(e.how)+'</p>'+
+ (e.top?'<p class="k" style="margin-top:14px">上位5銘柄</p>'+e.top.map(t=>'<div class="bar"><span class="m">'+t[0]+'</span><span class="t"><i data-w="'+(t[1]/10*100)+'"></i></span><span class="v m">'+t[1].toFixed(2)+'%</span></div>').join('')+'<p class="note">'+esc(e.topNote)+'</p>':'<p class="note" style="margin-top:12px">上位はNVDA・AAPL・MSFTなど。最大でも1割未満。</p>')+'</div>'+
+ '<div class="card pop"><p class="k">良い点</p><ul class="pc g">'+e.good.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="k" style="margin-top:12px">気をつける点</p><ul class="pc b">'+e.bad.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(e.extra?'<p class="note">'+esc(e.extra)+'</p>':'')+'</div>'+
+ '</div><div class="card pop" style="margin-top:12px"><p class="k">似た仲間・関連ティッカー</p><div class="kin">'+e.kin.map(k=>'<div class="chip"><b class="m">'+esc(k[0])+'</b>'+esc(k[1])+'</div>').join('')+'</div></div></div>').join('');
+$('#tabs').innerHTML=E.map(e=>'<button data-id="'+e.id+'">'+e.id+'</button>').join('');
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+function show(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+ const v=$('#v-'+id);
+ v.querySelectorAll('.pop').forEach((p,i)=>{p.classList.remove('in');void p.offsetWidth;p.style.animationDelay=(i*70)+'ms';p.classList.add('in')});
+ v.querySelectorAll('.bar i').forEach(b=>{b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=Math.min(100,+b.dataset.w)+'%'))});
+ try{localStorage.setItem('etf-tab',id)}catch(e){}
+}
+$('#tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){show(b.dataset.id);$('#views').scrollIntoView({behavior:'smooth',block:'start'})}});
+document.querySelectorAll('.hero .pop,.sec .pop,.use .pop').forEach(p=>io.observe(p));
+let first='SPY';try{first=localStorage.getItem('etf-tab')||'SPY'}catch(e){}
+show(E.some(e=>e.id===first)?first:'SPY');
+}
+</script>
+</body>
+</html>
