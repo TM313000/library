@@ -1,6 +1,13 @@
 [
  {
   "category": "stocks",
+  "title": "2018年12月と今（SPY・SOXX・ダウ）",
+  "note": "2018年12月の日ごとの動き（出来事つき）と、今年をFOMCの日で揃えて重ねた線。似てる・違うの比較と、2018年の底で出たサイン",
+  "file": "stocks/dec2018-vs-2026.html",
+  "date": "2026-12-11"
+ },
+ {
+  "category": "stocks",
   "title": "SPY・QQQ・SOXXとは",
   "note": "3本のETFの中身と違い。ハイテク・成長株・半導体という言葉の違い、上位銘柄、経費率、値動きの大きさ、似たETF。下のタブで切り替え",
   "file": "stocks/etf-basics.html",

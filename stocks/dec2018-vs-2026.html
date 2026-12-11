@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2018年12月と今（SPY・SOXX・ダウ）</title>
+<style>
+/* VOICE: LINESの画面と同じ。数字とひとことだけ
+   IDEA: 2018年12月は「FOMCの翌日から4日で−8%、クリスマスイブが底」。今年をFOMCの日で揃えて重ねる
+   PICTURE: 4本の線＋出来事の印、2018と2026の重ね線、似てる/違うの2列
+   COLOUR and TYPE: LINES基準 */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2F3F7,#06070B);--card:light-dark(#FFFFFF,#12141B);--ink:light-dark(#0B0E14,#EEF0F6);--ink2:light-dark(#3A4150,#C3C8D4);--mut:light-dark(#5B6270,#8A91A0);
+--line:light-dark(#E4E6EC,#232733);--rule:light-dark(#ECEEF2,#1B1E27);--acc:#F26B00;--acct:light-dark(#B84F00,#FF8A1F);
+--up:light-dark(#0F8A55,#2BD48A);--dn:light-dark(#D2263B,#FF5C6E);--upbg:light-dark(rgba(15,138,85,.13),rgba(43,212,138,.16));--dnbg:light-dark(rgba(210,38,59,.12),rgba(255,92,110,.16));
+--mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;--spring:cubic-bezier(.3,1.5,.5,1);--ios:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--acc)}
+.bt{display:flex;align-items:center;gap:10px;padding:10px max(14px,4vw) 6px}
+.bt b{font-weight:900;letter-spacing:.08em;color:var(--acct)}.bt span{font-size:12.5px;color:var(--mut)}.bt .cd{margin-left:auto;font:700 12.5px var(--mono);color:var(--ink);white-space:nowrap}
+.tabs{display:flex;gap:4px;margin:0 max(14px,4vw) 8px;padding:4px;border-radius:12px;background:var(--rule);max-width:760px}
+@media(min-width:800px){.tabs{margin-inline:auto}}
+.tabs button{flex:1;font:800 14px -apple-system,system-ui,sans-serif;padding:7px 0;border:0;border-radius:9px;background:none;color:var(--mut);cursor:pointer;transition:transform .15s var(--spring),background .25s,color .25s}
+.tabs button:active{transform:scale(.94)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+main{max-width:760px;margin:0 auto;padding:14px max(14px,4vw) 60px}
+.pane{display:none;gap:14px}.pane.on{display:grid}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 1px rgba(11,14,20,.04),0 10px 30px -10px rgba(11,14,20,.12);animation:rise .55s var(--spring) both;animation-delay:calc(var(--o,0)*80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.k{font-size:12.5px;font-weight:700;color:var(--acct);margin:0 0 6px}
+h1{margin:0;font-size:clamp(21px,5.4vw,27px);line-height:1.3}
+.note{font-size:12px;color:var(--mut);margin:8px 0 0}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--rule);color:var(--ink2);white-space:nowrap}
+.pill.g{background:var(--upbg);color:var(--up)}.pill.r{background:var(--dnbg);color:var(--dn)}.pill.o{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acct)}
+/* timeline strip */
+.ts{display:grid;gap:0}
+.tr{display:grid;grid-template-columns:4.2em 10px minmax(0,1fr);gap:10px;align-items:start;padding:6px 0;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*60ms + 150ms)}
+.tr b{font:800 14px var(--mono);text-align:right}
+.tr i{width:10px;height:10px;border-radius:50%;background:var(--line);margin-top:5px;position:relative}
+.tr i::after{content:"";position:absolute;left:4px;top:12px;width:2px;height:30px;background:var(--rule)}
+.tr:last-child i::after{display:none}
+.tr.hot i{background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tr div{font-size:14px;font-weight:700}.tr small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+/* scenario */
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sw button{display:grid;gap:1px;padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;text-align:center;transition:transform .15s var(--spring),background .25s,border-color .25s}
+.sw button:active{transform:scale(.94)}
+.sw button b{font-size:14.5px}.sw button span{font:700 11px var(--mono);color:var(--mut)}
+.sw button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--ink)}
+.cond{margin-top:12px;border-radius:12px;padding:10px 12px;background:var(--rule);font-size:13.5px;display:grid;gap:4px}
+.cond b{font-size:12px;color:var(--mut)}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.tg div{border-radius:12px;background:var(--rule);padding:8px 10px;display:grid;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*60ms)}
+.tg small{font-size:12px;font-weight:700;color:var(--mut)}
+.tg b{font:800 16px var(--mono)}
+.tg span{font:600 11px -apple-system,system-ui,sans-serif;color:var(--mut)}
+.rate{display:flex;gap:8px;margin-top:10px}
+.rate div{flex:1;border-radius:10px;padding:6px 10px;background:var(--rule);display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.rate em{font-style:normal;font:800 15px var(--mono)}
+/* matrix */
+.mx{display:grid;grid-template-columns:5.6em repeat(2,minmax(0,1fr));gap:5px;font-size:12.5px}
+.mx>span{padding:9px 6px;border-radius:9px;text-align:center;font-weight:800;animation:rise .4s var(--spring) both;animation-delay:calc(var(--i)*40ms + 150ms)}
+.mx .h{background:none;color:var(--mut);font-weight:700;font-size:11.5px;padding:2px}
+.mx .rl{background:none;text-align:left;color:var(--ink)}
+.mx .rl small{display:block;color:var(--mut);font-weight:600;font-size:10.5px;font-family:var(--mono)}
+.A{background:var(--upbg);color:var(--up)}.B{background:var(--rule);color:var(--ink2)}.C{background:var(--dnbg);color:var(--dn)}
+.mx span em{display:block;font-style:normal;font-size:10.5px;font-weight:600;opacity:.85}
+/* ladder */
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--rule);margin-bottom:10px}
+.seg button{flex:1;font:800 13px var(--mono);padding:7px 0;border:0;border-radius:9px;background:none;color:var(--mut);cursor:pointer;transition:background .25s,color .25s,transform .15s var(--spring)}
+.seg button:active{transform:scale(.94)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.ld{display:grid;gap:4px}
+.lr{display:grid;grid-template-columns:2.8em 7.4em minmax(0,1fr) 3.2em;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--rule);font-size:12.5px;animation:rise .4s var(--spring) both;animation-delay:calc(var(--i)*35ms)}
+.lr em{font-style:normal;font-size:11px;font-weight:800;padding:2px 0;border-radius:999px;text-align:center}
+.lr em.w{background:var(--dnbg);color:var(--dn)}.lr em.s{background:var(--upbg);color:var(--up)}
+.lr b{font:800 13px var(--mono);white-space:nowrap}
+.lr .st{font:700 11px var(--mono);color:var(--acct);text-align:right;letter-spacing:-.05em}
+.lr span{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:800}
+.now b{font:900 16px var(--mono)}
+.now span{font-size:12.5px;color:var(--acct)}
+/* week */
+.wk{display:grid;grid-template-columns:4em repeat(3,minmax(0,1fr));gap:4px;font-size:12.5px}
+.wk span{padding:7px 4px;border-radius:8px;text-align:center;font:700 12.5px var(--mono);background:var(--rule)}
+.wk .h{background:none;color:var(--mut);font:700 11.5px -apple-system,system-ui,sans-serif}
+.wk .n{background:none;text-align:left;font:800 13px var(--mono)}
+.wk .u{background:var(--upbg);color:var(--up)}.wk .d{background:var(--dnbg);color:var(--dn)}
+.th{display:grid;gap:6px}
+.th div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.th div::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.src{font-size:11px;color:var(--mut);line-height:1.6}
+
+/* deep */
+.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.big b{font:900 30px var(--mono);color:var(--acct)}.big span{font-size:13px;color:var(--ink2);font-weight:700}
+.fm{display:grid;gap:6px}
+.fr{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;font-size:12px}
+.fr>span:first-child{font:700 12px var(--mono);color:var(--mut)}
+.fb{position:relative;height:16px;border-radius:6px;background:var(--rule)}
+.fb::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;background:var(--line)}
+.fb i{position:absolute;top:0;bottom:0;border-radius:6px;width:0;transition:width .8s var(--spring),left .8s var(--spring)}
+.fb em{position:absolute;top:50%;transform:translateY(-50%);font:700 10.5px var(--mono);font-style:normal;z-index:1}
+.fh{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:11.5px;color:var(--mut);font-weight:700;text-align:center}
+.fr.w{background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:8px;padding:3px 0}
+.og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.og div{border-radius:12px;background:var(--rule);padding:8px 10px;display:grid;gap:2px}
+.og small{font-size:12px;color:var(--mut);font-weight:700}.og b{font:800 15px var(--mono)}.og span{font-size:11.5px;color:var(--ink2)}
+.rg{position:relative;height:56px;margin:14px 4px 4px}
+.rg .ax{position:absolute;left:0;right:0;top:26px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--dnbg),var(--rule) 50%,var(--upbg))}
+.rg .mk{position:absolute;top:18px;width:2px;height:22px;background:var(--mut);transform:translateX(-50%)}
+.rg .mk.now{background:var(--acc);width:3px}
+.rg .mk em{position:absolute;left:50%;transform:translateX(-50%);font:700 10.5px var(--mono);font-style:normal;white-space:nowrap}
+.rg .mk em.t{bottom:100%;margin-bottom:2px}.rg .mk em.b{top:100%;margin-top:2px;color:var(--mut)}
+.tb{display:grid;grid-template-columns:5.4em repeat(3,minmax(0,1fr));gap:3px;font:600 12px var(--mono)}
+.tb span{padding:6px 3px;border-radius:7px;text-align:center;background:var(--rule)}
+.tb .h{background:none;color:var(--mut);font:700 11px -apple-system,system-ui,sans-serif}
+.tb .u{background:var(--upbg);color:var(--up)}.tb .d{background:var(--dnbg);color:var(--dn)}
+.dots{display:grid;grid-template-columns:4.6em minmax(0,1fr) 1.6em;gap:6px;align-items:center;font:700 12px var(--mono)}
+.dots .bx{display:flex;gap:3px}
+.dots .bx i{width:12px;height:12px;border-radius:50%;background:var(--mut);opacity:.35;transform:scale(0);transition:transform .4s var(--spring)}
+.dots .bx i.m{background:var(--acc);opacity:1}
+.chk{display:grid;gap:6px}
+.chk div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13.5px;align-items:start}
+.chk div::before{content:attr(data-n);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rule);font:800 12px var(--mono)}
+.odds{display:grid;gap:8px}
+.od{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.od .t{height:18px;border-radius:9px;background:var(--rule);overflow:hidden}
+.od .t i{display:block;height:100%;width:0;border-radius:9px;transition:width .9s var(--spring)}
+.od em{font-style:normal;font:800 14px var(--mono);text-align:right}
+
+.res{border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
+.rt{display:grid;gap:6px;margin-top:10px}
+.rw{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--rule);font-size:13px;animation:rise .5s var(--spring) both;animation-delay:calc(var(--i)*80ms + 150ms)}
+.rw>span:first-child{font-size:12px;font-weight:700;color:var(--mut)}
+.rw b{font:800 15px var(--mono)}.rw small{font:600 11px var(--mono);color:var(--mut);margin-left:6px}
+.rw em{font-style:normal;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.rw em.h{background:var(--dnbg);color:var(--dn)}.rw em.n{background:var(--rule);color:var(--ink2);border:1px solid var(--line)}
+.dotr{display:grid;grid-template-columns:4.6em minmax(0,1fr) 1.6em;gap:6px;align-items:center;font:700 12px var(--mono);margin-top:4px}
+.dotr .bx{display:flex;gap:3px}.dotr .bx i{width:12px;height:12px;border-radius:50%;background:var(--dn);opacity:.8;animation:pop .4s var(--spring) both;animation-delay:calc(var(--k)*35ms + 300ms)}
+.dotr .bx i.c{background:var(--up)}
+@keyframes pop{from{transform:scale(0)}}
+.live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.live div{border-radius:12px;background:var(--rule);padding:8px 10px;display:grid}
+.live small{font-size:12px;font-weight:700;color:var(--mut)}.live b{font:800 16px var(--mono)}.live span{font:600 11px var(--mono)}
+.sw button .tag{font-size:10.5px;color:var(--dn);font-weight:800}
+.mx .hit{outline:2px solid var(--acc);outline-offset:1px}
+.tr.done{opacity:.55}.tr.done i{background:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chips button{font:800 12.5px var(--mono);padding:5px 11px;border-radius:999px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);cursor:pointer;transition:transform .15s var(--spring),opacity .2s}
+.chips button.off{opacity:.35;background:none}.chips button:active{transform:scale(.92)}
+.ch{position:relative}
+.ch svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
+.ch .ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;transition:opacity .3s}
+.ch .gl{stroke:var(--rule);stroke-width:1}
+.ch .z{stroke:var(--line);stroke-width:1.2}
+.ch text{font:600 10px var(--mono);fill:var(--mut)}
+.ch .ev line{stroke:var(--acc);stroke-width:1;stroke-dasharray:3 3;opacity:.7}
+.ch .ev circle{fill:var(--acc)}
+.ch .ev text{fill:var(--acct);font:800 10px var(--mono)}
+.ch .cur{stroke:var(--ink2);stroke-width:1;opacity:0}
+.rd{display:flex;gap:10px;flex-wrap:wrap;min-height:22px;font:700 12px var(--mono);margin-top:6px;color:var(--ink2)}
+.rd b{color:var(--ink)}
+.evl{display:grid;gap:5px}
+.evr{display:grid;grid-template-columns:22px 3.4em minmax(0,1fr) 4em;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--rule);font-size:13px;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*50ms + 100ms);cursor:pointer;transition:background .2s}
+.evr.on{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.evr i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font:800 11px var(--mono);font-style:normal}
+.evr b{font:800 12.5px var(--mono)}
+.evr em{font:800 13px var(--mono);font-style:normal;text-align:right}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.vs{display:grid;gap:6px}
+.vs div{display:grid;grid-template-columns:4.6em minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:12.5px;align-items:center;animation:rise .4s var(--spring) both;animation-delay:calc(var(--i)*50ms + 100ms)}
+.vs span{padding:6px 8px;border-radius:8px;background:var(--rule)}
+.vs .h{background:none;color:var(--mut);font-weight:700;font-size:11.5px;padding:0 8px}
+.vs .t{background:none;font-weight:800;padding:0}
+.vs .s{background:var(--dnbg);color:var(--dn);font-weight:700}
+.vs .d{background:var(--upbg);color:var(--up);font-weight:700}
+.vs .x{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acct);font-weight:700}
+</style>
+</head>
+<body>
+<div class="bar">
+ <div class="bt"><b>LINES</b><span>2018年12月と今</span><span class="cd">12/11</span></div>
+ <div class="tabs" id="tabs"><button data-p="a" class="on">2018年12月</button><button data-p="b">重ねる</button><button data-p="c">似てる・違う</button></div>
+</div>
+<main>
+<div class="pane on" id="a">
+ <section class="card res" style="--o:0">
+  <p class="k">2018年12月（11/30を0%）</p>
+  <h1>FOMCの翌日から4日で −8%<br>底はクリスマスイブ</h1>
+  <div class="chips" id="c1" style="margin-top:10px"></div>
+  <div class="ch" id="g1"></div>
+  <div class="rd" id="r1">線をなぞると日ごとの値</div>
+ </section>
+ <section class="card" style="--o:1">
+  <p class="k">何が起きたか（SPYの1日の動き）</p>
+  <div class="evl" id="evl"></div>
+ </section>
+ <section class="card" style="--o:2">
+  <p class="k">数字で</p>
+  <div class="og">
+   <div><small>SPY 12月</small><b style="color:var(--dn)">−9.3%</b><span>高値から最大 −20.2%</span></div>
+   <div><small>SOXX 12月</small><b style="color:var(--dn)">−6.7%</b><span>高値から最大 −24.4%</span></div>
+   <div><small>VIX 最高</small><b style="color:var(--dn)">36.1</b><span>12/24・底の日</span></div>
+   <div><small>底→1月末</small><b style="color:var(--up)">+15.2%</b><span>SPY・SOXXは+19.1%</span></div>
+  </div>
+ </section>
+</div>
+
+<div class="pane" id="b">
+ <section class="card res" style="--o:0">
+  <p class="k">2018（灰） と 2026（橙）</p>
+  <h1 id="bh">FOMCの翌日までは<br>ほぼ同じ形</h1>
+  <div class="seg" id="sa" style="margin-top:10px"><button data-a="f" class="on">FOMCで揃える</button><button data-a="m">月初で揃える</button></div>
+  <div class="seg" id="ss"><button data-s="spy" class="on">SPY</button><button data-s="qqq">QQQ</button><button data-s="soxx">SOXX</button><button data-s="dji">ダウ</button></div>
+  <div class="ch" id="g2"></div>
+  <div class="rd" id="r2"></div>
+  <p class="note" id="bn"></p>
+ </section>
+ <section class="card" style="--o:1">
+  <p class="k">FOMCの前日 → 翌日</p>
+  <div class="og">
+   <div><small>2018 SPY</small><b style="color:var(--dn)">−3.1%</b><span>その後さらに3日で −5%</span></div>
+   <div><small>2026 SPY</small><b style="color:var(--dn)">−2.9%</b><span>12/10 703.5で終了</span></div>
+   <div><small>2018 VIX</small><b>28.4</b><span>翌日</span></div>
+   <div><small>2026 VIX</small><b>26.2</b><span>翌日</span></div>
+  </div>
+  <p class="note">2018年はFOMCが19日と遅く、下げがクリスマス直前に重なった。今年は9日なので、同じ形ならクリスマス前に一巡する計算</p>
+ </section>
+</div>
+
+<div class="pane" id="c">
+ <section class="card res" style="--o:0">
+  <p class="k">似てる・違う</p>
+  <div class="vs" id="vs"></div>
+ </section>
+ <section class="card" style="--o:1">
+  <p class="k">一番大事な違い</p>
+  <h1>2018年は物価2%で<br>FRBがすぐ引き返せた</h1>
+  <p class="note">1/4にパウエル議長が「忍耐強く」と言い、そこから戻った。今は物価3.7%・コアPCE 3.3%前後。同じ早さで引き返すのは難しい ＝ 戻りの燃料が弱い</p>
+ </section>
+ <section class="card" style="--o:2">
+  <p class="k">2018年の底で出たサイン</p>
+  <div class="chk">
+   <div data-n="1">VIXが36まで跳ねて、その日が底</div>
+   <div data-n="2">政府が動いた（財務長官が銀行に電話）＝パニックの頂点</div>
+   <div data-n="3">FRBが言い方を変えた（1/4）。これで戻りが続いた</div>
+  </div>
+  <p class="note">クリスマスラリー（12/24〜1/3の7日間）自体は2018年も +1.5%。崩れたのはその前の2週間</p>
+ </section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));scrollTo({top:0,behavior:'smooth'});if(b.dataset.p==='b')draw2();if(b.dataset.p==='a')draw1()});
+const S={"spy18": [["11-30", 0.0], ["12-03", 1.32], ["12-04", -1.96], ["12-06", -2.11], ["12-07", -4.38], ["12-10", -4.2], ["12-11", -4.18], ["12-12", -3.7], ["12-13", -3.73], ["12-14", -5.51], ["12-17", -7.36], ["12-18", -7.46], ["12-19", -8.85], ["12-20", -10.33], ["12-21", -12.68], ["12-24", -14.99], ["12-26", -10.69], ["12-27", -10.01], ["12-28", -10.12], ["12-31", -9.33], ["01-02", -9.24], ["01-03", -11.41], ["01-04", -8.44], ["01-07", -7.72], ["01-08", -6.85], ["01-09", -6.41], ["01-10", -6.08], ["01-11", -6.05], ["01-14", -6.62], ["01-15", -5.55], ["01-16", -5.32], ["01-17", -4.6], ["01-18", -3.33], ["01-22", -4.64], ["01-23", -4.44], ["01-24", -4.39], ["01-25", -3.58], ["01-28", -4.31], ["01-29", -4.44], ["01-30", -2.93], ["01-31", -2.08]], "spy26": [["11-30", 0.0], ["12-01", 0.84], ["12-02", 0.81], ["12-03", 0.85], ["12-04", -0.66], ["12-07", -1.61], ["12-08", -1.17], ["12-09", -1.11], ["12-10", -4.01]], "spy18f": [[-12, 8.06], [-11, 9.5], [-10, 5.95], [-9, 5.79], [-8, 3.33], [-7, 3.52], [-6, 3.55], [-5, 4.07], [-4, 4.03], [-3, 2.11], [-2, 0.11], [-1, 0.0], [0, -1.5], [1, -3.1], [2, -5.64], [3, -8.13], [4, -3.49], [5, -2.75], [6, -2.87], [7, -2.02], [8, -1.92], [9, -4.26], [10, -1.05], [11, -0.27], [12, 0.66], [13, 1.13], [14, 1.49], [15, 1.53], [16, 0.91], [17, 2.07], [18, 2.31], [19, 3.09], [20, 4.46], [21, 3.05], [22, 3.27], [23, 3.32], [24, 4.19], [25, 3.4], [26, 3.27], [27, 4.9]], "spy26f": [[-12, -4.77], [-11, -0.29], [-10, -0.77], [-9, -1.06], [-8, 0.55], [-7, 1.18], [-6, 2.03], [-5, 2.0], [-4, 2.05], [-3, 0.51], [-2, -0.44], [-1, 0.0], [0, 0.05], [1, -2.88]], "soxx18": [["11-30", 0.0], ["12-03", 2.68], ["12-04", -2.25], ["12-06", -2.78], ["12-07", -6.37], ["12-10", -5.19], ["12-11", -4.6], ["12-12", -3.21], ["12-13", -3.42], ["12-14", -4.82], ["12-17", -6.21], ["12-18", -4.98], ["12-19", -9.04], ["12-20", -9.68], ["12-21", -11.18], ["12-24", -13.8], ["12-26", -8.61], ["12-27", -8.03], ["12-28", -7.38], ["12-31", -6.74], ["01-02", -6.1], ["01-03", -11.61], ["01-04", -7.6], ["01-07", -5.89], ["01-08", -6.31], ["01-09", -3.91], ["01-10", -3.05], ["01-11", -2.03], ["01-14", -3.58], ["01-15", -3.32], ["01-16", -4.23], ["01-17", -3.32], ["01-18", -0.8], ["01-22", -3.64], ["01-23", -4.33], ["01-24", 1.23], ["01-25", 3.32], ["01-28", 1.28], ["01-29", -0.16], ["01-30", 2.73], ["01-31", 2.68]], "soxx26": [["11-30", 0.0], ["12-01", 5.04], ["12-02", 2.36], ["12-03", 6.81], ["12-04", -0.22], ["12-07", -4.39], ["12-08", -5.05], ["12-09", -1.71], ["12-10", -6.65]], "soxx18f": [[-12, 5.24], [-11, 8.05], [-10, 2.87], [-9, 2.31], [-8, -1.46], [-7, -0.23], [-6, 0.39], [-5, 1.86], [-4, 1.63], [-3, 0.17], [-2, -1.3], [-1, 0.0], [0, -4.28], [1, -4.95], [2, -6.53], [3, -9.29], [4, -3.83], [5, -3.21], [6, -2.53], [7, -1.86], [8, -1.18], [9, -6.98], [10, -2.76], [11, -0.96], [12, -1.41], [13, 1.13], [14, 2.03], [15, 3.1], [16, 1.46], [17, 1.75], [18, 0.79], [19, 1.75], [20, 4.39], [21, 1.41], [22, 0.68], [23, 6.53], [24, 8.73], [25, 6.59], [26, 5.07], [27, 8.11]], "soxx26f": [[-12, -5.77], [-11, 7.08], [-10, -1.78], [-9, -2.27], [-8, 2.38], [-7, 5.32], [-6, 10.62], [-5, 7.8], [-4, 12.49], [-3, 5.08], [-2, 0.69], [-1, 0.0], [0, 3.51], [1, -1.69]], "dji18": [["11-30", 0.0], ["12-03", 1.13], ["12-04", -2.0], ["12-06", -2.31], ["12-07", -4.5], ["12-10", -4.37], ["12-11", -4.57], ["12-12", -3.96], ["12-13", -3.68], ["12-14", -5.63], ["12-17", -7.62], ["12-18", -7.29], ["12-19", -8.67], ["12-20", -10.49], ["12-21", -12.11], ["12-24", -14.67], ["12-26", -10.42], ["12-27", -9.4], ["12-28", -9.7], ["12-31", -8.66], ["01-02", -8.58], ["01-03", -11.17], ["01-04", -8.24], ["01-07", -7.86], ["01-08", -6.86], ["01-09", -6.5], ["01-10", -6.02], ["01-11", -6.04], ["01-14", -6.38], ["01-15", -5.77], ["01-16", -5.21], ["01-17", -4.57], ["01-18", -3.26], ["01-22", -4.44], ["01-23", -3.77], ["01-24", -3.86], ["01-25", -3.14], ["01-28", -3.96], ["01-29", -3.75], ["01-30", -2.05], ["01-31", -2.11]], "dji26": [["11-30", 0.0], ["12-01", 0.22], ["12-02", 0.85], ["12-03", 0.66], ["12-04", -0.12], ["12-07", -0.79], ["12-08", -0.17], ["12-09", -0.17], ["12-10", -3.3]], "dji18f": [[-12, 7.87], [-11, 9.08], [-10, 5.71], [-9, 5.37], [-8, 3.01], [-7, 3.16], [-6, 2.93], [-5, 3.6], [-4, 3.89], [-3, 1.79], [-2, -0.35], [-1, 0.0], [0, -1.49], [1, -3.45], [2, -5.2], [3, -7.96], [4, -3.37], [5, -2.27], [6, -2.59], [7, -1.47], [8, -1.39], [9, -4.18], [10, -1.02], [11, -0.61], [12, 0.47], [13, 0.86], [14, 1.38], [15, 1.35], [16, 0.99], [17, 1.65], [18, 2.25], [19, 2.93], [20, 4.35], [21, 3.08], [22, 3.8], [23, 3.71], [24, 4.48], [25, 3.6], [26, 3.82], [27, 5.66]], "dji26f": [[-12, -5.11], [-11, -2.25], [-10, -1.42], [-9, -1.1], [-8, 0.07], [-7, 0.17], [-6, 0.39], [-5, 1.02], [-4, 0.82], [-3, 0.04], [-2, -0.63], [-1, 0.0], [0, -0.01], [1, -3.13]], "qqq18": [["11-30", 0.0], ["12-03", 1.75], ["12-04", -2.16], ["12-06", -1.46], ["12-07", -4.72], ["12-10", -3.72], ["12-11", -3.4], ["12-12", -2.55], ["12-13", -2.52], ["12-14", -4.89], ["12-17", -7.05], ["12-18", -6.47], ["12-19", -8.76], ["12-20", -10.08], ["12-21", -12.87], ["12-24", -15.27], ["12-26", -9.98], ["12-27", -9.64], ["12-28", -9.68], ["12-31", -8.92], ["01-02", -8.56], ["01-03", -11.54], ["01-04", -7.76], ["01-07", -6.66], ["01-08", -5.82], ["01-09", -5.05], ["01-10", -4.78], ["01-11", -5.12], ["01-14", -5.96], ["01-15", -4.13], ["01-16", -4.14], ["01-17", -3.39], ["01-18", -2.43], ["01-22", -4.39], ["01-23", -4.26], ["01-24", -3.64], ["01-25", -2.49], ["01-28", -3.7], ["01-29", -4.61], ["01-30", -2.18], ["01-31", -0.71]], "qqq26": [["11-30", 0.0], ["12-01", 1.8], ["12-02", 1.23], ["12-03", 2.13], ["12-04", -0.57], ["12-07", -2.13], ["12-08", -1.28], ["12-09", -0.68], ["12-10", -3.88]], "qqq18f": [[-12, 6.91], [-11, 8.78], [-10, 4.61], [-9, 5.35], [-8, 1.87], [-7, 2.94], [-6, 3.28], [-5, 4.19], [-4, 4.22], [-3, 1.68], [-2, -0.62], [-1, 0.0], [0, -2.46], [1, -3.87], [2, -6.85], [3, -9.42], [4, -3.76], [5, -3.39], [6, -3.44], [7, -2.63], [8, -2.23], [9, -5.43], [10, -1.38], [11, -0.21], [12, 0.69], [13, 1.51], [14, 1.81], [15, 1.43], [16, 0.54], [17, 2.5], [18, 2.48], [19, 3.29], [20, 4.31], [21, 2.22], [22, 2.35], [23, 3.02], [24, 4.25], [25, 2.96], [26, 1.99], [27, 4.58]], "qqq26f": [[-12, -6.35], [-11, 0.2], [-10, -1.79], [-9, -2.43], [-8, 0.19], [-7, 1.3], [-6, 3.12], [-5, 2.54], [-4, 3.45], [-3, 0.72], [-2, -0.86], [-1, 0.0], [0, 0.61], [1, -2.64]], "vix18": [["11-30", 18.07], ["12-03", 16.44], ["12-04", 20.74], ["12-06", 21.19], ["12-07", 23.23], ["12-10", 22.64], ["12-11", 21.76], ["12-12", 21.46], ["12-13", 20.65], ["12-14", 21.63], ["12-17", 24.52], ["12-18", 25.58], ["12-19", 25.58], ["12-20", 28.38], ["12-21", 30.11], ["12-24", 36.07], ["12-26", 30.41], ["12-27", 29.96], ["12-28", 28.34], ["12-31", 25.42], ["01-02", 23.22], ["01-03", 25.45], ["01-04", 21.38], ["01-07", 21.4], ["01-08", 20.47], ["01-09", 19.98], ["01-10", 19.5], ["01-11", 18.19], ["01-14", 19.07], ["01-15", 18.6], ["01-16", 19.04], ["01-17", 18.06], ["01-18", 17.8], ["01-22", 20.8], ["01-23", 19.52], ["01-24", 18.89], ["01-25", 17.42], ["01-28", 18.87], ["01-29", 19.13], ["01-30", 17.66], ["01-31", 16.57]], "vix26": [["11-30", 21.96], ["12-01", 19.26], ["12-02", 18.38], ["12-03", 18.46], ["12-04", 21.67], ["12-07", 23.26], ["12-08", 21.83], ["12-09", 20.73], ["12-10", 26.23]], "vix18f": [[-12, -29.36], [-11, -35.73], [-10, -18.92], [-9, -17.16], [-8, -9.19], [-7, -11.49], [-6, -14.93], [-5, -16.11], [-4, -19.27], [-3, -15.44], [-2, -4.14], [-1, 0.0], [0, 0.0], [1, 10.95], [2, 17.71], [3, 41.01], [4, 18.88], [5, 17.12], [6, 10.79], [7, -0.63], [8, -9.23], [9, -0.51], [10, -16.42], [11, -16.34], [12, -19.98], [13, -21.89], [14, -23.77], [15, -28.89], [16, -25.45], [17, -27.29], [18, -25.57], [19, -29.4], [20, -30.41], [21, -18.69], [22, -23.69], [23, -26.15], [24, -31.9], [25, -26.23], [26, -25.22], [27, -30.96]], "vix26f": [[-12, 21.94], [-11, 20.75], [-10, 29.59], [-9, 22.77], [-8, 9.07], [-7, 0.6], [-6, -11.77], [-5, -15.8], [-4, -15.44], [-3, -0.73], [-2, 6.55], [-1, 0.0], [0, -5.04], [1, 20.16]]},EV=[["12-04", "関税男ツイート・長短金利が一部逆転", -3.24], ["12-07", "雇用統計が弱め", -2.32], ["12-19", "FOMC利上げ・来年2回・資産縮小は自動操縦", -1.5], ["12-21", "政府閉鎖が目前・大型満期日", -2.62], ["12-24", "財務長官が銀行に電話・大統領がFRB批判＝底", -2.64], ["12-26", "大反発", 5.05], ["01-04", "パウエル「忍耐強く」＝方向転換", 3.35]];
+const NS='http://www.w3.org/2000/svg';
+const COL={spy:'var(--acc)',qqq:'#3B82F6',soxx:'var(--dn)',dji:'var(--up)'};
+const NM={spy:'SPY',qqq:'QQQ',soxx:'SOXX',dji:'ダウ'};
+function chart(el,{xs,lines,ev,mark,fmt}){
+ const W=360,H=220,L=34,R=8,T=14,B=22;
+ const all=lines.flatMap(l=>l.v.filter(v=>v!=null));let lo=Math.min(...all,0),hi=Math.max(...all,0);const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+ const X=i=>L+(W-L-R)*i/(xs.length-1),Y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+ let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}">`;
+ const step=(hi-lo)>30?10:(hi-lo)>12?5:2;
+ for(let g=Math.ceil(lo/step)*step;g<=hi;g+=step)s+=`<line class="${g===0?'z':'gl'}" x1="${L}" x2="${W-R}" y1="${Y(g)}" y2="${Y(g)}"/><text x="${L-4}" y="${Y(g)+3}" text-anchor="end">${g>0?'+':''}${g}%</text>`;
+ const lab=xs.map((x,i)=>[x,i]).filter((_,i)=>i%Math.ceil(xs.length/6)===0);
+ lab.forEach(([x,i])=>s+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle">${x}</text>`);
+ (ev||[]).forEach(([i,n])=>{s+=`<g class="ev"><line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H-B}"/><circle cx="${X(i)}" cy="${T-4}" r="7"/><text x="${X(i)}" y="${T-1}" text-anchor="middle" style="fill:#fff">${n}</text></g>`});
+ if(mark!=null)s+=`<g class="ev"><line x1="${X(mark[0])}" x2="${X(mark[0])}" y1="${T}" y2="${H-B}" style="stroke:var(--ink2)"/><text x="${X(mark[0])+3}" y="${H-B-4}" style="fill:var(--ink2)">${mark[1]}</text></g>`;
+ lines.forEach(l=>{const pts=l.v.map((v,i)=>v==null?null:`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean);
+  s+=`<polyline class="ln" points="${pts.join(' ')}" style="stroke:${l.c};${l.dash?'stroke-dasharray:4 3;':''}${l.w?'stroke-width:'+l.w:''}"/>`;
+  const li=l.v.length-1-[...l.v].reverse().findIndex(v=>v!=null);if(l.end)s+=`<circle cx="${X(li)}" cy="${Y(l.v[li])}" r="4" style="fill:${l.c}"/>`});
+ s+=`<line class="cur" x1="0" x2="0" y1="${T}" y2="${H-B}"/></svg>`;el.innerHTML=s;
+ el.querySelectorAll('.ln').forEach(p=>{if(p.style.strokeDasharray)return;const n=p.getTotalLength();p.style.strokeDasharray=n;p.style.strokeDashoffset=n;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.2s cubic-bezier(.32,.72,0,1)';p.style.strokeDashoffset=0});
+ const svg=el.querySelector('svg'),cur=el.querySelector('.cur');
+ svg.onpointermove=svg.onpointerdown=e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(xs.length-1,Math.round((x-L)/(W-L-R)*(xs.length-1))));cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.style.opacity=1;fmt(i)};
+}
+const on={spy:1,soxx:1,dji:1,qqq:0};
+$('c1').innerHTML=Object.keys(NM).map(k=>`<button data-k="${k}" style="--c:${COL[k]}" class="${on[k]?'':'off'}">${NM[k]}</button>`).join('');
+document.querySelectorAll('#c1 button').forEach(b=>b.onclick=()=>{on[b.dataset.k]^=1;b.classList.toggle('off',!on[b.dataset.k]);draw1()});
+const xs1=S.spy18.map(r=>r[0].replace(/^(\d\d)-(\d\d)$/,(m,a,b)=>(+a)+'/'+(+b)));
+const evi=EV.map((e,j)=>[S.spy18.findIndex(r=>r[0]===e[0]),j+1]);
+function draw1(){const ks=Object.keys(NM).filter(k=>on[k]);
+ chart($('g1'),{xs:xs1,ev:evi,lines:ks.map(k=>({c:COL[k],v:S[k+'18'].map(r=>r[1])})),fmt:i=>{$('r1').innerHTML=`<b>${xs1[i]}</b>`+ks.map(k=>`<span style="color:${COL[k]}">${NM[k]} ${S[k+'18'][i][1]>0?'+':''}${S[k+'18'][i][1]}%</span>`).join('')+`<span>VIX ${S.vix18[i][1]}</span>`}});}
+$('evl').innerHTML=EV.map((e,j)=>`<div class="evr" style="--i:${j}" data-j="${j}"><i>${j+1}</i><b>${(+e[0].slice(0,2))+'/'+(+e[0].slice(3))}</b><span>${e[1]}</span><em style="color:${e[2]>=0?'var(--up)':'var(--dn)'}">${e[2]>0?'+':''}${e[2].toFixed(1)}%</em></div>`).join('');
+document.querySelectorAll('.evr').forEach(r=>r.onclick=()=>{document.querySelectorAll('.evr').forEach(x=>x.classList.toggle('on',x===r));const i=evi[+r.dataset.j][0];const svg=$('g1').querySelector('svg');const c=svg.querySelector('.cur');const W=360,L=34,R=8;const X=L+(W-L-R)*i/(xs1.length-1);c.setAttribute('x1',X);c.setAttribute('x2',X);c.style.opacity=1;scrollTo({top:0,behavior:'smooth'});
+ const ks=Object.keys(NM).filter(k=>on[k]);$('r1').innerHTML=`<b>${xs1[i]}</b>`+ks.map(k=>`<span style="color:${COL[k]}">${NM[k]} ${S[k+'18'][i][1]>0?'+':''}${S[k+'18'][i][1]}%</span>`).join('')+`<span>VIX ${S.vix18[i][1]}</span>`});
+let al='f',sy='spy';
+document.querySelectorAll('#sa button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sa button').forEach(x=>x.classList.toggle('on',x===b));al=b.dataset.a;draw2()});
+document.querySelectorAll('#ss button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#ss button').forEach(x=>x.classList.toggle('on',x===b));sy=b.dataset.s;draw2()});
+function draw2(){let xs,a,b,ev,mark,note;
+ if(al==='f'){const a18=S[sy+'18f'],a26=S[sy+'26f'];const d0=Math.min(a18[0][0],a26[0][0]),d1=a18[a18.length-1][0];xs=[];for(let d=d0;d<=d1;d++)xs.push(d===0?'FOMC':(d>0?'+':'')+d);
+  const m=arr=>xs.map((_,i)=>{const f=arr.find(r=>r[0]===d0+i);return f?f[1]:null});a=m(a18);b=m(a26);
+  ev=[[ -d0+3,'']].slice(0,0);mark=[-d0+3,'12/24の底'];note='0% = FOMC前日の終値。2018年はFOMCから3日後（12/24）が底、その後1か月で戻した';}
+ else{xs=S[sy+'18'].map(r=>r[0].replace(/^(\d\d)-(\d\d)$/,(m,p,q)=>(+p)+'/'+(+q)));a=S[sy+'18'].map(r=>r[1]);b=xs.map((_,i)=>S[sy+'26'][i]?S[sy+'26'][i][1]:null);mark=null;note='0% = 11/30の終値。日数は取引日で揃えている（今年はまだ8日目）';}
+ $('bn').textContent=note;
+ chart($('g2'),{xs,mark,lines:[{c:'var(--mut)',v:a,w:2},{c:'var(--acc)',v:b,w:3,end:1}],fmt:i=>{$('r2').innerHTML=`<b>${xs[i]}</b><span style="color:var(--mut)">2018 ${a[i]==null?'—':(a[i]>0?'+':'')+a[i]+'%'}</span><span style="color:var(--acct)">2026 ${b[i]==null?'—':(b[i]>0?'+':'')+b[i]+'%'}</span>`}});
+ const last=b.reduce((p,v,i)=>v==null?p:i,0);$('r2').innerHTML=`<b>今</b><span style="color:var(--acct)">2026 ${b[last]>0?'+':''}${b[last]}%</span><span style="color:var(--mut)">同じ日の2018 ${a[last]>0?'+':''}${a[last]}%</span>`;}
+const VS=[['FRB','12月に利上げ・来年2回','12月に利上げ・来年2回','s'],['大統領','FRBを批判','FRBを批判','s'],['政府閉鎖','12/22に始まる','12/12（土）が期限','s'],['主役の下げ','テック・半導体','AI・半導体','s'],['物価','約2%','3.7%（コア2.9%）','x'],['10年金利','下がっていた（3.2→2.7%）','5%近くで高止まり','x'],['半導体の高値から','12月初めで −12%','すでに −41%','x'],['FOMCの日','12/19（遅い）','12/9（早い）','d'],['議長','パウエル','ウォーシュ（2018年の急落時は利上げ停止を主張）','d']];
+$('vs').innerHTML='<div><span class="h"></span><span class="h">2018</span><span class="h">2026</span></div>'+VS.map(([t,a,b,k],i)=>`<div style="--i:${i}"><span class="t">${t}</span><span>${a}</span><span class="${k}">${b}</span></div>`).join('')+'<p class="note">赤＝同じ　橙＝違う（今の方が重い）　緑＝違う（今の方が軽い）</p>';
+draw1();
+</script>
+</body>
+</html>
