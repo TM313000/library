@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12月第3週のシナリオ（12/14〜12/18）</title>
+<style>
+/* VOICE: LINESの画面と同じ。数字と短い文
+   IDEA: 今週の分かれ目はSPY 700。金曜にそこで止まった理由と、ORCL・MUでどちらに動くか
+   PICTURE: 3択と行き先、先週の答え合わせ、金曜の5分足、縦はしご
+   COLOUR and TYPE: LINES基準 */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2F3F7,#06070B);--card:light-dark(#FFFFFF,#12141B);--ink:light-dark(#0B0E14,#EEF0F6);--ink2:light-dark(#3A4150,#C3C8D4);--mut:light-dark(#5B6270,#8A91A0);
+--line:light-dark(#E4E6EC,#232733);--rule:light-dark(#ECEEF2,#1B1E27);--acc:#F26B00;--acct:light-dark(#B84F00,#FF8A1F);
+--up:light-dark(#0F8A55,#2BD48A);--dn:light-dark(#D2263B,#FF5C6E);--upbg:light-dark(rgba(15,138,85,.13),rgba(43,212,138,.16));--dnbg:light-dark(rgba(210,38,59,.12),rgba(255,92,110,.16));
+--mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;--spring:cubic-bezier(.3,1.5,.5,1);--ios:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--acc)}
+.bt{display:flex;align-items:center;gap:10px;padding:10px max(14px,4vw) 6px}
+.bt b{font-weight:900;letter-spacing:.08em;color:var(--acct)}.bt span{font-size:12.5px;color:var(--mut)}.bt .cd{margin-left:auto;font:700 12.5px var(--mono);color:var(--ink);white-space:nowrap}
+.tabs{display:flex;gap:4px;margin:0 max(14px,4vw) 8px;padding:4px;border-radius:12px;background:var(--rule);max-width:760px}
+@media(min-width:800px){.tabs{margin-inline:auto}}
+.tabs button{flex:1;font:800 14px -apple-system,system-ui,sans-serif;padding:7px 0;border:0;border-radius:9px;background:none;color:var(--mut);cursor:pointer;transition:transform .15s var(--spring),background .25s,color .25s}
+.tabs button:active{transform:scale(.94)}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+main{max-width:760px;margin:0 auto;padding:14px max(14px,4vw) 60px}
+.pane{display:none;gap:14px}.pane.on{display:grid}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 1px rgba(11,14,20,.04),0 10px 30px -10px rgba(11,14,20,.12);animation:rise .55s var(--spring) both;animation-delay:calc(var(--o,0)*80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.k{font-size:12.5px;font-weight:700;color:var(--acct);margin:0 0 6px}
+h1{margin:0;font-size:clamp(21px,5.4vw,27px);line-height:1.3}
+.note{font-size:12px;color:var(--mut);margin:8px 0 0}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pill{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--rule);color:var(--ink2);white-space:nowrap}
+.pill.g{background:var(--upbg);color:var(--up)}.pill.r{background:var(--dnbg);color:var(--dn)}.pill.o{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acct)}
+/* timeline strip */
+.ts{display:grid;gap:0}
+.tr{display:grid;grid-template-columns:4.2em 10px minmax(0,1fr);gap:10px;align-items:start;padding:6px 0;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*60ms + 150ms)}
+.tr b{font:800 14px var(--mono);text-align:right}
+.tr i{width:10px;height:10px;border-radius:50%;background:var(--line);margin-top:5px;position:relative}
+.tr i::after{content:"";position:absolute;left:4px;top:12px;width:2px;height:30px;background:var(--rule)}
+.tr:last-child i::after{display:none}
+.tr.hot i{background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tr div{font-size:14px;font-weight:700}.tr small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+/* scenario */
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sw button{display:grid;gap:1px;padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;text-align:center;transition:transform .15s var(--spring),background .25s,border-color .25s}
+.sw button:active{transform:scale(.94)}
+.sw button b{font-size:14.5px}.sw button span{font:700 11px var(--mono);color:var(--mut)}
+.sw button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--ink)}
+.cond{margin-top:12px;border-radius:12px;padding:10px 12px;background:var(--rule);font-size:13.5px;display:grid;gap:4px}
+.cond b{font-size:12px;color:var(--mut)}
+.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.tg div{border-radius:12px;background:var(--rule);padding:8px 10px;display:grid;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*60ms)}
+.tg small{font-size:12px;font-weight:700;color:var(--mut)}
+.tg b{font:800 16px var(--mono)}
+.tg span{font:600 11px -apple-system,system-ui,sans-serif;color:var(--mut)}
+.rate{display:flex;gap:8px;margin-top:10px}
+.rate div{flex:1;border-radius:10px;padding:6px 10px;background:var(--rule);display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.rate em{font-style:normal;font:800 15px var(--mono)}
+/* matrix */
+.mx{display:grid;grid-template-columns:5.6em repeat(2,minmax(0,1fr));gap:5px;font-size:12.5px}
+.mx>span{padding:9px 6px;border-radius:9px;text-align:center;font-weight:800;animation:rise .4s var(--spring) both;animation-delay:calc(var(--i)*40ms + 150ms)}
+.mx .h{background:none;color:var(--mut);font-weight:700;font-size:11.5px;padding:2px}
+.mx .rl{background:none;text-align:left;color:var(--ink)}
+.mx .rl small{display:block;color:var(--mut);font-weight:600;font-size:10.5px;font-family:var(--mono)}
+.A{background:var(--upbg);color:var(--up)}.B{background:var(--rule);color:var(--ink2)}.C{background:var(--dnbg);color:var(--dn)}
+.mx span em{display:block;font-style:normal;font-size:10.5px;font-weight:600;opacity:.85}
+/* ladder */
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--rule);margin-bottom:10px}
+.seg button{flex:1;font:800 13px var(--mono);padding:7px 0;border:0;border-radius:9px;background:none;color:var(--mut);cursor:pointer;transition:background .25s,color .25s,transform .15s var(--spring)}
+.seg button:active{transform:scale(.94)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.ld{display:grid;gap:4px}
+.lr{display:grid;grid-template-columns:2.8em 7.4em minmax(0,1fr) 3.2em;gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--rule);font-size:12.5px;animation:rise .4s var(--spring) both;animation-delay:calc(var(--i)*35ms)}
+.lr em{font-style:normal;font-size:11px;font-weight:800;padding:2px 0;border-radius:999px;text-align:center}
+.lr em.w{background:var(--dnbg);color:var(--dn)}.lr em.s{background:var(--upbg);color:var(--up)}
+.lr b{font:800 13px var(--mono);white-space:nowrap}
+.lr .st{font:700 11px var(--mono);color:var(--acct);text-align:right;letter-spacing:-.05em}
+.lr span{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,transparent);font-weight:800}
+.now b{font:900 16px var(--mono)}
+.now span{font-size:12.5px;color:var(--acct)}
+/* week */
+.wk{display:grid;grid-template-columns:4em repeat(3,minmax(0,1fr));gap:4px;font-size:12.5px}
+.wk span{padding:7px 4px;border-radius:8px;text-align:center;font:700 12.5px var(--mono);background:var(--rule)}
+.wk .h{background:none;color:var(--mut);font:700 11.5px -apple-system,system-ui,sans-serif}
+.wk .n{background:none;text-align:left;font:800 13px var(--mono)}
+.wk .u{background:var(--upbg);color:var(--up)}.wk .d{background:var(--dnbg);color:var(--dn)}
+.th{display:grid;gap:6px}
+.th div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;font-size:13px}
+.th div::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.src{font-size:11px;color:var(--mut);line-height:1.6}
+
+/* deep */
+.big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.big b{font:900 30px var(--mono);color:var(--acct)}.big span{font-size:13px;color:var(--ink2);font-weight:700}
+.fm{display:grid;gap:6px}
+.fr{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center;font-size:12px}
+.fr>span:first-child{font:700 12px var(--mono);color:var(--mut)}
+.fb{position:relative;height:16px;border-radius:6px;background:var(--rule)}
+.fb::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;background:var(--line)}
+.fb i{position:absolute;top:0;bottom:0;border-radius:6px;width:0;transition:width .8s var(--spring),left .8s var(--spring)}
+.fb em{position:absolute;top:50%;transform:translateY(-50%);font:700 10.5px var(--mono);font-style:normal;z-index:1}
+.fh{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:11.5px;color:var(--mut);font-weight:700;text-align:center}
+.fr.w{background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:8px;padding:3px 0}
+.og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.og div{border-radius:12px;background:var(--rule);padding:8px 10px;display:grid;gap:2px}
+.og small{font-size:12px;color:var(--mut);font-weight:700}.og b{font:800 15px var(--mono)}.og span{font-size:11.5px;color:var(--ink2)}
+.rg{position:relative;height:56px;margin:14px 4px 4px}
+.rg .ax{position:absolute;left:0;right:0;top:26px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--dnbg),var(--rule) 50%,var(--upbg))}
+.rg .mk{position:absolute;top:18px;width:2px;height:22px;background:var(--mut);transform:translateX(-50%)}
+.rg .mk.now{background:var(--acc);width:3px}
+.rg .mk em{position:absolute;left:50%;transform:translateX(-50%);font:700 10.5px var(--mono);font-style:normal;white-space:nowrap}
+.rg .mk em.t{bottom:100%;margin-bottom:2px}.rg .mk em.b{top:100%;margin-top:2px;color:var(--mut)}
+.tb{display:grid;grid-template-columns:5.4em repeat(3,minmax(0,1fr));gap:3px;font:600 12px var(--mono)}
+.tb span{padding:6px 3px;border-radius:7px;text-align:center;background:var(--rule)}
+.tb .h{background:none;color:var(--mut);font:700 11px -apple-system,system-ui,sans-serif}
+.tb .u{background:var(--upbg);color:var(--up)}.tb .d{background:var(--dnbg);color:var(--dn)}
+.dots{display:grid;grid-template-columns:4.6em minmax(0,1fr) 1.6em;gap:6px;align-items:center;font:700 12px var(--mono)}
+.dots .bx{display:flex;gap:3px}
+.dots .bx i{width:12px;height:12px;border-radius:50%;background:var(--mut);opacity:.35;transform:scale(0);transition:transform .4s var(--spring)}
+.dots .bx i.m{background:var(--acc);opacity:1}
+.chk{display:grid;gap:6px}
+.chk div{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13.5px;align-items:start}
+.chk div::before{content:attr(data-n);display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--rule);font:800 12px var(--mono)}
+.odds{display:grid;gap:8px}
+.od{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:13px;font-weight:700}
+.od .t{height:18px;border-radius:9px;background:var(--rule);overflow:hidden}
+.od .t i{display:block;height:100%;width:0;border-radius:9px;transition:width .9s var(--spring)}
+.od em{font-style:normal;font:800 14px var(--mono);text-align:right}
+
+.res{border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line))}
+.rt{display:grid;gap:6px;margin-top:10px}
+.rw{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--rule);font-size:13px;animation:rise .5s var(--spring) both;animation-delay:calc(var(--i)*80ms + 150ms)}
+.rw>span:first-child{font-size:12px;font-weight:700;color:var(--mut)}
+.rw b{font:800 15px var(--mono)}.rw small{font:600 11px var(--mono);color:var(--mut);margin-left:6px}
+.rw em{font-style:normal;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.rw em.h{background:var(--dnbg);color:var(--dn)}.rw em.n{background:var(--rule);color:var(--ink2);border:1px solid var(--line)}
+.dotr{display:grid;grid-template-columns:4.6em minmax(0,1fr) 1.6em;gap:6px;align-items:center;font:700 12px var(--mono);margin-top:4px}
+.dotr .bx{display:flex;gap:3px}.dotr .bx i{width:12px;height:12px;border-radius:50%;background:var(--dn);opacity:.8;animation:pop .4s var(--spring) both;animation-delay:calc(var(--k)*35ms + 300ms)}
+.dotr .bx i.c{background:var(--up)}
+@keyframes pop{from{transform:scale(0)}}
+.live{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.live div{border-radius:12px;background:var(--rule);padding:8px 10px;display:grid}
+.live small{font-size:12px;font-weight:700;color:var(--mut)}.live b{font:800 16px var(--mono)}.live span{font:600 11px var(--mono)}
+.sw button .tag{font-size:10.5px;color:var(--dn);font-weight:800}
+.mx .hit{outline:2px solid var(--acc);outline-offset:1px}
+.tr.done{opacity:.55}.tr.done i{background:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hb{display:grid;gap:6px}
+.hr{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.4em;gap:8px;align-items:center;font-size:12px;animation:rise .4s var(--spring) both;animation-delay:calc(var(--i)*50ms + 100ms)}
+.hr>span:first-child{font:700 12px var(--mono);color:var(--mut)}
+.hr .bb{position:relative;height:18px;border-radius:6px;background:var(--rule)}
+.hr .bb::after{content:"";position:absolute;left:60%;top:-2px;bottom:-2px;width:1.5px;background:var(--line)}
+.hr .bb i{position:absolute;top:2px;bottom:2px;border-radius:5px;width:0;transition:width .9s var(--spring),left .9s var(--spring)}
+.hr .bb i.g{opacity:.45}
+.hr em{font:800 12.5px var(--mono);font-style:normal;text-align:right}
+.hr small{display:block;font:600 10.5px -apple-system,system-ui,sans-serif;color:var(--mut)}
+.lg{display:flex;gap:12px;font-size:11.5px;color:var(--mut);font-weight:700;margin-top:8px}
+.lg span::before{content:"";display:inline-block;width:10px;height:8px;border-radius:3px;margin-right:4px;background:var(--c);opacity:var(--a,1)}
+.sig{display:grid;gap:5px;margin-top:10px}
+.sig div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;font-size:13px;font-weight:600}
+.sig div::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+.sum{font-size:14.5px;line-height:1.65;margin:6px 0 0;color:var(--ink2);font-weight:600}
+.why{display:grid;gap:8px;margin-top:4px}
+.why div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;align-items:start;padding:9px 11px;border-radius:12px;background:var(--rule);animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*70ms + 120ms)}
+.why b{font:800 15px var(--mono)}.why span{font-size:13px}.why small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.ch{position:relative}.ch svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
+.ch .ln{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linejoin:round}
+.ch .gl{stroke:var(--rule);stroke-width:1}.ch text{font:600 10px var(--mono);fill:var(--mut)}
+.ch .lv{stroke-width:1.3;stroke-dasharray:4 3}
+.ch .cur{stroke:var(--ink2);stroke-width:1;opacity:0}
+.rd{display:flex;gap:10px;flex-wrap:wrap;min-height:20px;font:700 12px var(--mono);margin-top:6px;color:var(--ink2)}
+.ans{display:grid;gap:6px}
+.ans div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 11px;border-radius:10px;background:var(--rule);font-size:13px;animation:rise .45s var(--spring) both;animation-delay:calc(var(--i)*60ms + 120ms)}
+.ans small{display:block;color:var(--mut);font-size:11.5px}
+.ans em{font-style:normal;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.ans em.o{background:var(--upbg);color:var(--up)}.ans em.x{background:var(--dnbg);color:var(--dn)}.ans em.m{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acct)}
+.lr>span:not(.st){white-space:normal;overflow:visible;line-height:1.35}
+.term{margin-top:10px;border-radius:12px;padding:9px 12px;background:color-mix(in srgb,var(--acc) 8%,transparent);font-size:12.5px;color:var(--ink2)}
+.term b{color:var(--acct)}
+</style>
+</head>
+<body>
+<div class="bar">
+ <div class="bt"><b>LINES</b><span>12月第3週のシナリオ</span><span class="cd" id="cd"></span></div>
+ <div class="tabs" id="tabs"><button data-p="t" class="on">今週</button><button data-p="f">金曜</button><button data-p="p">先週</button><button data-p="l">線</button></div>
+</div>
+<main>
+<div class="pane on" id="t">
+ <section class="card res" style="--o:0">
+  <p class="k">12/14〜12/18 の見通し（12/14 1:00 作成）</p>
+  <h1>12月第3週のシナリオ</h1>
+  <p class="sum">先週はS&P500が−3.2%。金曜はSPY 700の手前で下げ止まった。今週は15日朝のORCL決算と18日朝のMU決算で、戻すか二番底を試すかが決まりやすい。</p>
+ </section>
+
+ <section class="card" style="--o:1">
+  <p class="k">SPY 700 を大事な線として見る理由</p>
+  <div class="why">
+   <div style="--i:0"><b>701.8</b><span>金曜の安値<small>寄り付き30分後にここで止まり、711まで戻した</small></span></div>
+   <div style="--i:1"><b>700</b><span>プットの建玉が一番多い価格（45万枚）<small>プット＝下がったときの保険。たくさん買われた価格の近くは、保険を売った業者の売買で値段が止まりやすい</small></span></div>
+   <div style="--i:2"><b>702.3</b><span>S&P500が「調整入り」になる線<small>調整入り＝高値（10/6）から−10%。金曜は−9.6%で、あと29ポイントだった</small></span></div>
+  </div>
+  <p class="note">3つが同じ場所に重なっている。終値で割れたら下の道（C）に寄ったと見る</p>
+ </section>
+
+ <section class="card" style="--o:2">
+  <p class="k">3つの道（確率は目安）</p>
+  <div class="sw" id="sw">
+   <button data-s="0"><b>A 戻りが続く</b><span>30%</span></button>
+   <button data-s="1"><b>B 行き来</b><span>40%</span></button>
+   <button data-s="2"><b>C 二番底</b><span>30%</span></button>
+  </div>
+  <div class="cond" id="cond"></div>
+  <div class="tg" id="tg"></div>
+  <div class="sig" id="sig"></div>
+ </section>
+
+ <section class="card" style="--o:3">
+  <p class="k">確率の割り振り</p>
+  <div class="odds" id="odds"></div>
+  <p class="note">A寄りの材料：金曜に700を守った、社債が落ち着いている、AVGO・MUが強い。C寄りの材料：上げたのは半導体だけ、ヘッジファンドが半導体の空売りを増やしている、ORCLは資金不安の中心</p>
+ </section>
+
+ <section class="card" style="--o:4">
+  <p class="k">日ごとの確認（日本時間）</p>
+  <div class="ts">
+   <div class="tr hot" style="--i:0"><b>15 火<br>6:05</b><i></i><div>ORCL 決算（会見7:00）<small>見込まれる値動きは±14%。設備投資のお金をどう集めるか。不安が和らげばAI株全体の追い風</small></div></div>
+   <div class="tr" style="--i:1"><b>15 火<br>22:30</b><i></i><div>米PPI（卸売の物価）<small>強いと1月の利上げ観測が強まる</small></div></div>
+   <div class="tr" style="--i:2"><b>16 水<br>22:30</b><i></i><div>米小売売上高<small>予想 前月比0.0%・コア−0.1%。23:15 鉱工業生産</small></div></div>
+   <div class="tr" style="--i:3"><b>17 木<br>21:00</b><i></i><div>英国・ユーロ圏の金利発表<small>どちらも利上げ予想（ユーロ圏は22:15）</small></div></div>
+   <div class="tr" style="--i:4"><b>17 木<br>23:00</b><i></i><div>ラトニック商務長官 上院公聴会<small>AI半導体の輸出規制。公開。NVDAに関係</small></div></div>
+   <div class="tr hot" style="--i:5"><b>18 金<br>6:00</b><i></i><div>MU 決算（会見6:30）<small>粗利益率86.25%を保てるか。会社は「来年度の底」と説明</small></div></div>
+   <div class="tr" style="--i:6"><b>18 金<br>昼</b><i></i><div>日銀<small>1.25%→1.5%の利上げ予想。円高なら日本株に重し</small></div></div>
+   <div class="tr hot" style="--i:7"><b>18 金<br>夜</b><i></i><div>米メジャーSQ<small>3か月ごとのオプション・先物の満期が重なる日。建玉の多い価格に値段が寄りやすく、引けにNasdaq-100入れ替えの売買も集中</small></div></div>
+  </div>
+ </section>
+</div>
+
+<div class="pane" id="f">
+ <section class="card res" style="--o:0">
+  <p class="k">金曜 12/11 の SPY（5分足・米国時間）</p>
+  <div class="ch" id="g1"></div>
+  <div class="rd" id="r1">線をなぞると時刻と値段</div>
+  <div class="live">
+   <div><small>安値</small><b>701.8</b><span>10:00・700を割らず</span></div>
+   <div><small>高値</small><b>711.4</b><span>11:30</span></div>
+   <div><small>終値</small><b>705.3</b><span class="up">+0.3%・戻りの6割を返す</span></div>
+   <div><small>S&P500</small><b>−9.6%</b><span>高値から。調整入りまで29ポイント</span></div>
+  </div>
+ </section>
+ <section class="card" style="--o:1">
+  <p class="k">良かった点</p>
+  <div class="th">
+   <div style="--c:var(--up)">SPY 700（プット最多・調整入りの線）で止まった</div>
+   <div style="--c:var(--up)">AVGO +8.7%、MU +6.6%、SOXL +10.4%。半導体が引っ張った</div>
+   <div style="--c:var(--up)">VIX 27.9 → 23.3（−11%）</div>
+   <div style="--c:var(--up)">社債（HYG）+0.2%。10年金利は4.88%に低下</div>
+   <div style="--c:var(--up)">土曜に予算が成立し、政府閉鎖は回避（次の期限は3/19）</div>
+  </div>
+ </section>
+ <section class="card" style="--o:2">
+  <p class="k">割り引いて見る点</p>
+  <div class="th">
+   <div style="--c:var(--dn)">上げた銘柄234、下げた銘柄265。ダウ・小型株・等金額のS&P500はマイナス</div>
+   <div style="--c:var(--dn)">711から705へ。戻した分の6割を引けまでに返した</div>
+   <div style="--c:var(--dn)">ヘッジファンドは半導体の空売りを、買いより速く積み増した（JPモルガン調べ）</div>
+   <div style="--c:var(--dn)">VIXは30台に届かず。パニックで底を打つ形はまだ出ていない</div>
+  </div>
+ </section>
+ <section class="card" style="--o:3">
+  <p class="k">VIX と VIX3M の比</p>
+  <div class="og">
+   <div><small>木曜</small><b style="color:var(--dn)">1.02</b><span>26.2 ÷ 25.8</span></div>
+   <div><small>金曜</small><b style="color:var(--up)">0.96</b><span>23.3 ÷ 24.2</span></div>
+   <div><small>2018/12/24 の底</small><b>1.25</b><span>36.1 ÷ 28.9</span></div>
+   <div><small>急落型の底の目安</small><b>1.1〜</b><span>2018・2020・2024・2025年</span></div>
+  </div>
+  <div class="term"><b>VIX3M</b>＝3か月先までの不安の大きさ。VIX（1か月先まで）がVIX3Mを上回る＝目先の不安が強い状態。1を下回ったので、金曜は目先の不安が和らいだ</div>
+ </section>
+ <section class="card" style="--o:4">
+  <p class="k">2018年との比較（FOMCの2日後）</p>
+  <div class="og">
+   <div><small>2018/12/21</small><b style="color:var(--dn)">−2.6%</b><span>そのまま12/24の底へ</span></div>
+   <div><small>2026/12/11</small><b style="color:var(--up)">+0.3%</b><span>ここで道が分かれた</span></div>
+  </div>
+ </section>
+</div>
+
+<div class="pane" id="p">
+ <section class="card res" style="--o:0">
+  <p class="k">先週の値動き（12/4終値 → 12/11終値）</p>
+  <div class="hb" id="wk"></div>
+  <p class="note">指数は−2〜3%。AVGOとMUだけ上げ、NVDAとSOXLは大きく下げた</p>
+ </section>
+ <section class="card" style="--o:1">
+  <p class="k">SPY の日ごとの動きと理由</p>
+  <div class="hb" id="dy"></div>
+ </section>
+ <section class="card" style="--o:2">
+  <p class="k">先週のシナリオの答え合わせ</p>
+  <div class="ans" id="ans"></div>
+  <p class="note">一番の下げのきっかけは、想定に入れていなかった「AIの資金不安」。NVIDIAが出資するNscaleが、資金のめどが立つまでデータセンター工事を止めると発表した</p>
+ </section>
+</div>
+
+<div class="pane" id="l">
+ <section class="card" style="--o:0">
+  <p class="k">壁と支え（金曜の終値と比べて）</p>
+  <div class="seg" id="seg"><button data-s="SPY" class="on">SPY</button><button data-s="QQQ">QQQ</button><button data-s="SOXL">SOXL</button><button data-s="NVDA">NVDA</button></div>
+  <div class="ld" id="ld"></div>
+  <div class="term"><b>ガンマの分岐点</b>＝この値段より上では値動きが小さく、下では大きくなりやすい線。オプションを売った業者のヘッジの売買の向きが、ここを境に逆になる。今はSPY・QQQ・NVDAとも分岐点の下、SOXLだけ上</div>
+  <p class="note">オプションの数字は12/10昼（米国）の地図。LINESで更新すると最新になる</p>
+ </section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));scrollTo({top:0,behavior:'smooth'});if(window.onTab)onTab(b.dataset.p)});
+const S=[
+ {c:'ORCLが資金面の不安を和らげ、MUの粗利益率も強い。PPI・小売は無難',t:[['SPY','715 → 724','マイナスガンマ → FOMC前の値段'],['QQQ','650 → 665','プットの壁 → ガンマの分岐点'],['SOXL','36 → 40','FOMC前 → コール最多'],['NVDA','130 → 133','プットの壁 → FOMC前']],g:[['var(--up)','VIX 20割れ'],['var(--up)','等金額のS&P500や小型株も上げる'],['var(--up)','SPYが715を終値で超える']]},
+ {c:'材料が良し悪し混ざる。金曜のメジャーSQまで建玉の多い価格の近くで行き来',t:[['SPY','700〜724','金曜の安値 〜 FOMC前'],['QQQ','630〜655',''],['SOXL','30〜38',''],['NVDA','123〜133','']],g:[['var(--mut)','VIX 20〜25'],['var(--mut)','ORCL・MUの後も一方向に続かない']]},
+ {c:'ORCLで資金不安が再燃、PPIが強い、MUが期待に届かない',t:[['SPY','700割れ → 685〜680 → 650','今週満期プット → プット28万枚'],['QQQ','631割れ → 620〜610',''],['SOXL','30割れ → 26','プット最多を割る'],['NVDA','123割れ → 120','プット46万枚']],g:[['var(--dn)','S&P500が終値で調整入り（−10%）'],['var(--dn)','VIX 30超え。VIX÷VIX3Mが1.1を超えたら投げ売りの底が近い合図'],['var(--dn)','社債（HYG）が下げ始める']]}];
+function sc(k){const s=S[k];$('cond').innerHTML='<b>条件</b>'+s.c;
+ $('tg').innerHTML=s.t.map(([n,v,d],i)=>`<div style="--i:${i}"><small>${n}</small><b>${v}</b><span>${d}</span></div>`).join('');
+ $('sig').innerHTML='<p class="k" style="margin:4px 0 0">確かめるもの</p>'+s.g.map(([c,t])=>`<div style="--c:${c}">${t}</div>`).join('');}
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x===b));sc(+b.dataset.s)});
+document.querySelectorAll('#sw button')[1].classList.add('on');sc(1);
+const OD=[['A 戻り',30,'var(--up)'],['B 行き来',40,'var(--mut)'],['C 二番底',30,'var(--dn)']];
+$('odds').innerHTML=OD.map(([n,v,c])=>`<div class="od"><span>${n}</span><div class="t"><i data-w="${v}" style="background:${c}"></i></div><em>${v}%</em></div>`).join('');
+requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('#odds i').forEach(i=>i.style.width=i.dataset.w+'%'),300));
+const F=[["09:30", 704.87], ["09:35", 703.93], ["09:40", 703.41], ["09:45", 703.35], ["09:50", 704.05], ["09:55", 702.4], ["10:00", 703.33], ["10:05", 703.85], ["10:10", 703.83], ["10:15", 703.33], ["10:20", 705.43], ["10:25", 705.33], ["10:30", 706.77], ["10:35", 706.48], ["10:40", 706.49], ["10:45", 706.77], ["10:50", 707.76], ["10:55", 707.96], ["11:00", 706.88], ["11:05", 708.1], ["11:10", 707.63], ["11:15", 708.74], ["11:20", 709.73], ["11:25", 709.99], ["11:30", 710.85], ["11:35", 710.08], ["11:40", 709.56], ["11:45", 708.76], ["11:50", 708.97], ["11:55", 709.31], ["12:00", 709.59], ["12:05", 710.15], ["12:10", 709.67], ["12:15", 709.18], ["12:20", 708.48], ["12:25", 708.7], ["12:30", 708.91], ["12:35", 708.79], ["12:40", 709.41], ["12:45", 709.17], ["12:50", 709.75], ["12:55", 709.72], ["13:00", 709.47], ["13:05", 709.71], ["13:10", 709.98], ["13:15", 709.37], ["13:20", 709.51], ["13:25", 709.41], ["13:30", 709.85], ["13:35", 709.77], ["13:40", 710.09], ["13:45", 710.04], ["13:50", 709.46], ["13:55", 709.38], ["14:00", 708.76], ["14:05", 708.3], ["14:10", 708.39], ["14:15", 708.21], ["14:20", 707.52], ["14:25", 708.1], ["14:30", 708.37], ["14:35", 708.08], ["14:40", 707.93], ["14:45", 707.7], ["14:50", 707.41], ["14:55", 707.3], ["15:00", 706.63], ["15:05", 706.51], ["15:10", 705.53], ["15:15", 706.03], ["15:20", 705.73], ["15:25", 705.49], ["15:30", 706.42], ["15:35", 706.99], ["15:40", 707.12], ["15:45", 706.56], ["15:50", 705.73], ["15:55", 705.37], ["16:00", 705.29]];
+function chart(){const el=$('g1'),xs=F.map(r=>r[0]),v=F.map(r=>r[1]),W=360,H=210,L=34,R=8,T=10,B=20,lo=698,hi=713;
+ const X=i=>L+(W-L-R)*i/(xs.length-1),Y=p=>T+(H-T-B)*(hi-p)/(hi-lo);
+ let s=`<svg viewBox="0 0 ${W} ${H}">`;
+ for(let g=700;g<=712;g+=4)s+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(g)}" y2="${Y(g)}"/><text x="${L-4}" y="${Y(g)+3}" text-anchor="end">${g}</text>`;
+ [['700','var(--dn)',700,'プット最多'],['702.3','var(--acct)',702.3,'調整入りの線']].forEach(([n,c,p,t])=>s+=`<line class="lv" x1="${L}" x2="${W-R}" y1="${Y(p)}" y2="${Y(p)}" style="stroke:${c}"/><text x="${W-R}" y="${Y(p)-3}" text-anchor="end" style="fill:${c}">${t} ${n}</text>`);
+ xs.forEach((x,i)=>{if(i%12===0)s+=`<text x="${X(i)}" y="${H-5}" text-anchor="middle">${x}</text>`});
+ s+=`<polyline class="ln" points="${v.map((p,i)=>X(i).toFixed(1)+','+Y(p).toFixed(1)).join(' ')}"/>`;
+ const li=v.indexOf(Math.min(...v)),hi2=v.indexOf(Math.max(...v));
+ s+=`<circle cx="${X(li)}" cy="${Y(v[li])}" r="4" fill="var(--dn)"/><circle cx="${X(hi2)}" cy="${Y(v[hi2])}" r="4" fill="var(--up)"/><circle cx="${X(v.length-1)}" cy="${Y(v[v.length-1])}" r="4" fill="var(--acc)"/>`;
+ s+=`<line class="cur" x1="0" x2="0" y1="${T}" y2="${H-B}"/></svg>`;el.innerHTML=s;
+ const p=el.querySelector('.ln'),n=p.getTotalLength();p.style.strokeDasharray=n;p.style.strokeDashoffset=n;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 1.4s cubic-bezier(.32,.72,0,1)';p.style.strokeDashoffset=0;
+ const svg=el.querySelector('svg'),cur=el.querySelector('.cur');
+ svg.onpointermove=svg.onpointerdown=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(xs.length-1,Math.round((x-L)/(W-L-R)*(xs.length-1))));cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.style.opacity=1;$('r1').innerHTML=`<b>${xs[i]}</b><span>SPY ${v[i].toFixed(2)}</span>`};}
+const WK=[['SPY','',-3.13],['QQQ','',-2.11],['SOXL','',-11.7],['NVDA','',-8.13],['AVGO','',10.6],['MU','',4.08],['IWM','小型株',-4.55]];
+const DY=[['12/7 月','NVDA届け出の中身',-0.95],['12/8 火','小動き',0.45],['12/9 水','FOMC前・引けで買い',0.05],['12/10 木','点図タカ派＋Nscale',-2.93],['12/11 金','700で止まる',0.25]];
+const bar=(v,sc)=>`<div class="bb"><i data-l="${v>=0?60:Math.max(0,60-Math.abs(v)*sc)}" data-w="${Math.min(40,Math.abs(v)*sc)}" style="background:${v>=0?'var(--up)':'var(--dn)'}"></i></div>`;
+const row=sc=>(r,i)=>`<div class="hr" style="--i:${i}"><span>${r[0]}${r[1]?`<small>${r[1]}</small>`:''}</span>${bar(r[2],sc)}<em style="color:${r[2]>=0?'var(--up)':'var(--dn)'}">${r[2]>0?'+':''}${r[2].toFixed(1)}%</em></div>`;
+$('wk').innerHTML=WK.map(row(4.5)).join('');$('dy').innerHTML=DY.map(row(15)).join('');
+const AN=[['本命は「もみ合い」','木曜は二番底側まで下げ、金曜にSOXL・QQQはもみ合いの範囲へ戻った','m','半分'],['SPYの行き先','二番底側の 690〜713 に入ったまま（金曜 705）','x','下振れ'],['守りたい線 SOXL 37・NVDA 135・QQQ 644','3つとも割れた','x','割れ'],['AVGOの見通し','強かった（A側の条件）。それでも指数は下げた','o','当たり'],['点図とCPI','点図はタカ派、CPIは予想どおりだが強め（C側の条件）','x','C側']];
+$('ans').innerHTML=AN.map(([a,b,k,t],i)=>`<div style="--i:${i}"><span>${a}<small>${b}</small></span><em class="${k}">${t}</em></div>`).join('');
+const LD={"SPY": {"now": 705.29, "up": [[733.81, 733.81, 4, "ガンマの分岐点"], [724.4, 724.75, 4, "FOMC前日の終値"], [720, 720, 3, "マイナスガンマの集まる価格"], [715, 715, 3, "マイナスガンマの集まる価格"], [711.43, 711.43, 3, "金曜の高値"]], "dn": [[702.3, 702.3, 4, "S&P500 調整入り（−10%）の線"], [700, 701.8, 5, "プット最多45万枚 / 金曜の安値"], [680, 685, 3, "今週満期のプット 4〜5万枚"], [650, 650, 3, "プット28万枚"]]}, "QQQ": {"now": 640.57, "up": [[665.13, 665.13, 4, "ガンマの分岐点"], [653.69, 653.69, 3, "FOMC前日の終値"], [650, 650, 5, "プット34万枚 / マイナスガンマ"], [645.28, 645.28, 2, "金曜の高値"]], "dn": [[640, 640, 4, "今週満期のプット5.6万枚"], [631.68, 631.68, 4, "金曜の安値"], [620, 620, 3, "プット24万枚"], [600, 600, 4, "プット33万枚"]]}, "SOXL": {"now": 33.73, "up": [[40, 40, 5, "コール最多9万枚"], [36.05, 36.05, 3, "FOMC前日の終値"], [35, 35, 3, "プット3.4万枚"], [34.76, 34.76, 2, "金曜の高値"]], "dn": [[32.45, 32.45, 4, "ガンマの分岐点"], [30.54, 30.54, 4, "金曜の安値"], [30, 30, 5, "プット最多5.3万枚"], [26, 26, 3, "プット2万枚"]]}, "NVDA": {"now": 127.53, "up": [[138.46, 138.46, 4, "ガンマの分岐点"], [132.82, 132.82, 3, "FOMC前日の終値"], [130, 130, 4, "プット41万枚"], [128.92, 128.92, 2, "金曜の高値"]], "dn": [[125, 125, 4, "プット28万枚"], [123.88, 123.88, 3, "金曜の安値"], [120, 120, 5, "プット46万枚"], [100, 100, 4, "プット48万枚"]]}};
+function lad(s){const d=LD[s];let i=0;const f=v=>(+v).toFixed(s==='SOXL'?2:1);
+ const r=(k,c)=>`<div class="lr" style="--i:${i++}"><em class="${k}">${k==='w'?'壁':'支え'}</em><b>${f(c[0])===f(c[1])?f(c[0]):f(c[0])+'〜'+f(c[1])}</b><span>${c[3]}</span><span class="st">${'★'.repeat(c[2])}</span></div>`;
+ $('ld').innerHTML=d.up.map(c=>r('w',c)).join('')+`<div class="now"><span>金曜</span><b>${d.now}</b><span></span></div>`+d.dn.map(c=>r('s',c)).join('');}
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));lad(b.dataset.s)});lad('SPY');
+window.onTab=p=>{if(p==='f')chart();if(p==='p')requestAnimationFrame(()=>document.querySelectorAll('#p .bb i').forEach(i=>{i.style.left=i.dataset.l+'%';i.style.width=i.dataset.w+'%'}))};
+(function tick(){const t=Date.UTC(2026,11,14,21,5)-Date.now();
+ if(t>0){const h=Math.floor(t/36e5),m=Math.floor(t/6e4)%60;$('cd').textContent='ORCL決算まで '+h+':'+String(m).padStart(2,'0');setTimeout(tick,30000)}
+ else{const u=Date.UTC(2026,11,17,21,0)-Date.now();$('cd').textContent=u>0?'MU決算まで '+Math.floor(u/36e5)+'時間':'MU決算 発表済み'}})();
+</script>
+</body>
+</html>
