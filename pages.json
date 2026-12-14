@@ -34,7 +34,7 @@
  {
   "category": "stocks",
   "group": "シナリオ",
-  "title": "当日のシナリオ 12/10 CPI後",
+  "title": "当日のシナリオ CPI後 12/10",
   "note": "CPI後の分かれ目はSPY 715。崩れ・拾われる・もみ合いの3択と、過去の似た日（12月のタカ派FOMC翌日、CPIの日の下げ始まり）、壁と支え",
   "file": "stocks/tonight-1210.html",
   "date": "2026-12-10"
@@ -42,7 +42,7 @@
  {
   "category": "stocks",
   "group": "イベント",
-  "title": "結果まとめ 12/10 FOMCとCPI",
+  "title": "結果まとめ FOMC・CPI 12/10",
   "note": "FOMCの結果（点図はタカ派・来年あと2回）とCPI（コア+0.245%）。AVGO・NVDA 10-Q、地図の壁と支え、過去のFOMCの日の深掘り付き",
   "file": "stocks/fomc-1210.html",
   "date": "2026-12-10"
@@ -58,7 +58,7 @@
  {
   "category": "stocks",
   "group": "シナリオ",
-  "title": "週のシナリオ 12/1〜12/4",
+  "title": "週のシナリオ 12/1〜12/5",
   "note": "今週のシナリオ・NVDA・下げの種類をタブで切り替え。雇用統計の分かれ道と、下げの見分け方・くくり別の下げやすさ",
   "file": "stocks/scenario-1201.html",
   "date": "2026-12-04"

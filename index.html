@@ -26,7 +26,12 @@ h1{font-size:1.5rem;margin:0;font-weight:800}
 .chips button[aria-pressed="true"]{background:var(--surface);color:var(--accent);border-color:var(--accent)}
 .chips .n{font-family:var(--mono);font-size:.74rem;margin-left:5px;opacity:.75}
 .item .top{display:flex;align-items:center;gap:8px}
-.item .g{font-size:.72rem;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 6px;line-height:1.6}
+a.item.gi{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.item .body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.icb{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);font-size:21px;line-height:1}
+.chips svg,.chips .ie{vertical-align:-3px;margin-right:4px}
+.chips .ie{font-size:.95rem}
+.item .g{font-size:.72rem;font-weight:700;color:var(--c,var(--muted));border:1px solid color-mix(in srgb,var(--c,#888) 35%,transparent);border-radius:6px;padding:0 6px;line-height:1.6}
 .tabs button{font:inherit;font-weight:700;font-size:.95rem;padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
 .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 .tabs button:focus-visible,.chips button:focus-visible,a.item:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -59,7 +64,15 @@ a.item:active{transform:scale(.99)}
 (function(){
   var cats = [['stocks','株'],['research','研究'],['life','私生活']];
   var tabs = document.getElementById('tabs'), list = document.getElementById('list'), chips = document.getElementById('chips'), pages = [], cur = 'stocks';
-  var ORDER = ['銘柄分析','シナリオ','イベント','解説・比較'], ALL = 'すべて', grp = ALL;
+  var ORDER = ['銘柄分析','シナリオ','イベント','解説・比較'], ALL = 'すべて', grp = ALL, STYLE = 'line';
+  var ICON = {
+    '銘柄分析': {c: '#E06A00', e: '\ud83d\udcc8', s: '<path d="M4 4v16h16"/><path d="M7 15l4-5 3 3 5-6"/>'},
+    'シナリオ': {c: '#3340C9', e: '\ud83e\udded', s: '<path d="M12 3v18"/><path d="M12 6h6l2 2.5-2 2.5h-6"/><path d="M12 13H6l-2 2.5L6 18h6"/>'},
+    'イベント': {c: '#1E9E5A', e: '\ud83d\udcc5', s: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'},
+    '解説・比較': {c: '#8A4FD8', e: '\ud83d\udcd8', s: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5V5.5"/><path d="M8 7h8"/>'}
+  };
+  function ic(g, px){ var i = ICON[g]; if (!i) return ''; return STYLE === 'emoji' ? '<span class="ie">' + i.e + '</span>' : '<svg viewBox="0 0 24 24" width="' + px + '" height="' + px + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + i.s + '</svg>'; }
+  function col(g){ return ICON[g] ? ICON[g].c : ''; }
   try { grp = localStorage.getItem('lib-group') || ALL; } catch (err) {}
   var locked = {life: 'life.enc', research: 'research.enc'}, opened = {}, busy = {};
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -79,12 +92,14 @@ a.item:active{transform:scale(.99)}
     if (gs.length) {
       chips.innerHTML = [ALL].concat(gs).map(function(g){
         var n = g === ALL ? items.length : items.filter(function(p){ return p.group === g; }).length;
-        return '<button data-g="' + esc(g) + '" aria-pressed="' + (g === grp) + '">' + esc(g) + '<span class="n">' + n + '</span></button>';
+        return '<button data-g="' + esc(g) + '" aria-pressed="' + (g === grp) + '"' + (col(g) ? ' style="--c:' + col(g) + '"' : '') + '>' + (g === ALL ? '' : ic(g, 15)) + esc(g) + '<span class="n">' + n + '</span></button>';
       }).join('');
       if (grp !== ALL) items = items.filter(function(p){ return p.group === grp; });
     }
     list.innerHTML = items.length ? items.map(function(p, i){
-      return '<a class="item" style="animation-delay:' + (i * 50) + 'ms" href="' + esc(p.file) + '"><span class="top"><span class="d">' + esc(p.date) + '</span>' + (grp === ALL && p.group ? '<span class="g">' + esc(p.group) + '</span>' : '') + '</span><span class="t">' + esc(p.title) + '</span><span class="s">' + esc(p.note || '') + '</span></a>';
+      var g = p.group, c = col(g);
+      var head = '<span class="top"><span class="d">' + esc(p.date) + '</span>' + (grp === ALL && g ? '<span class="g">' + esc(g) + '</span>' : '') + '</span><span class="t">' + esc(p.title) + '</span><span class="s">' + esc(p.note || '') + '</span>';
+      return '<a class="item' + (c ? ' gi' : '') + '" style="animation-delay:' + (i * 50) + 'ms' + (c ? ';--c:' + c : '') + '" href="' + esc(p.file) + '">' + (c ? '<span class="icb">' + ic(g, 21) + '</span><span class="body">' + head + '</span>' : head) + '</a>';
     }).join('') : '<p class="empty">このカテゴリにはまだページがありません。</p>';
   }
   function unlock(c){
