@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>決算前 ORCL FY27 Q2</title>
+<style>
+:root{--bg:#F2F3F7;--card:#fff;--line:#E4E6EC;--or:#F26B00;--ort:#B84F00;--tx:#1B1D22;--sub:#6B7080;--mut:#9AA0AE;--up:#1E9E5A;--dn:#D93B3B;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Segoe UI",sans-serif;font-size:15px;line-height:1.65;padding-bottom:110px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{position:sticky;top:0;z-index:20;background:rgba(242,243,247,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:2px solid var(--or)}
+.hbar{max-width:760px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.tk{font-family:var(--mono);font-weight:700;font-size:15px;background:var(--or);color:#111;padding:2px 9px;border-radius:8px}
+.hbar b{font-size:15px}
+.hbar .back{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--ort);text-decoration:none;padding:6px 10px;border-radius:10px;transition:transform .15s}.hbar .back:active{transform:scale(.94)}
+main{max-width:760px;margin:0 auto;padding:18px}
+.intro h1{font-size:22px;margin:6px 0 6px}
+.intro p{color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(20,22,30,.05);padding:18px;margin:14px 0;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .45s ease,transform .6s var(--spring)}
+.card.in{opacity:1;transform:none}
+.kick{font-size:12px;font-weight:700;color:var(--ort);letter-spacing:.04em;margin-bottom:8px}
+h2{font-size:17px;margin-bottom:10px}
+h3{font-size:14px;margin:14px 0 6px}
+.concl{display:grid;gap:10px}
+.concl div{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.concl b{display:block;font-size:14px;margin-bottom:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st{background:var(--bg);border-radius:10px;padding:10px}
+.st .l{font-size:11px;color:var(--sub)}
+.st .v{font-family:var(--mono);font-size:18px;font-weight:700}
+.st .v.dn{color:var(--dn)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11px;color:var(--sub);font-weight:600;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.n{font-family:var(--mono);white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.term{font-size:12.5px;color:var(--sub);background:var(--bg);border-radius:10px;padding:9px 12px;margin-top:10px}
+.term b{color:var(--tx)}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+/* ladder */
+.lad{position:relative;height:440px;margin:8px 0 4px}
+.band{position:absolute;left:58px;width:10px;border-radius:5px;background:rgba(242,107,0,.18)}
+.axis{position:absolute;left:62px;top:0;bottom:0;width:2px;background:var(--line)}
+.lv{position:absolute;left:0;right:0;display:flex;align-items:center;gap:10px;transform:translateY(-50%)}
+.lv .p{width:48px;text-align:right;font-family:var(--mono);font-weight:700;font-size:13px}
+.lv .dot{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--mut);margin-left:2px;flex:none;position:relative;z-index:2}
+.lv .tx{font-size:12.5px;color:var(--sub);background:var(--card);padding:0 4px}
+.lv.now .dot{background:var(--or);border-color:var(--or);box-shadow:0 0 0 5px rgba(242,107,0,.18);animation:pulse 2.2s infinite}
+.lv.now .tx{color:var(--tx);font-weight:700}
+.lv.call .dot{border-color:var(--up)}.lv.put .dot{border-color:var(--dn)}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(242,107,0,.05)}}
+/* scenarios */
+.sc{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.sc .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sc .hd b{font-size:15px}
+.sc .hd .num{font-size:17px;font-weight:700}
+.sc dl{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:13px}
+.sc dt{color:var(--sub)}
+/* score */
+.sbox{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+#sc{font-family:var(--mono);font-size:44px;font-weight:700;line-height:1;transition:transform .5s var(--spring)}
+#sc.pop{transform:scale(1.12)}
+#jd{margin-left:auto;font-weight:700;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 112px 34px;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .lb{font-size:13px}
+.row .lb small{display:block;font-size:11px;color:var(--mut);font-family:var(--mono)}
+.row input,.row select{width:100%;font:inherit;font-family:var(--mono);font-size:14px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--tx)}
+.row input:focus,.row select:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(242,107,0,.15)}
+.chip{font-size:12px;font-weight:700;text-align:center;border-radius:7px;padding:3px 0;transition:transform .4s var(--spring)}
+.chip.g{background:#E3F5EB;color:var(--up)}.chip.m{background:var(--bg);color:var(--sub)}.chip.b{background:#FBE7E7;color:var(--dn)}
+.btn{font:inherit;font-size:13px;font-weight:700;background:var(--or);color:#111;border:none;border-radius:10px;padding:8px 14px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+ol.src{padding-left:18px;font-size:12px;color:var(--sub)}
+ol.src a{color:var(--ort);word-break:break-all}
+/* tabs */
+nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:30;display:flex;gap:4px;padding:5px;border-radius:18px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(228,230,236,.9);box-shadow:0 8px 30px rgba(20,22,30,.12)}
+nav a{white-space:nowrap;flex:none;font-size:12.5px;font-weight:600;color:var(--sub);text-decoration:none;padding:8px 13px;border-radius:13px;transition:background .25s,color .25s,transform .15s}
+nav a:active{transform:scale(.92)}
+nav a.on{background:var(--or);color:#111}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none;transition:none}.lv.now .dot{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="hbar"><span class="tk">ORCL</span><b>決算分析</b><a class="back" href="../index.html">← ライブラリ</a></div></header>
+<main>
+
+<section class="intro" id="sum">
+<h1>ORCL 決算分析（FY27 第2四半期）</h1>
+<p class="num" style="font-size:12px;color:var(--mut)">作成 2026-12-14 11:30 JST（moomooの数字は11:01時点）</p>
+<p>決算は日本時間12/15（火）6:10ごろ発表、7:00から電話会議。利益の数字より、設備投資の資金繰りの説明で株価が動きやすい決算です。</p>
+</section>
+
+<div class="card">
+<div class="kick">結論</div>
+<div class="concl">
+<div><b>見られているのは資金繰り</b>オプションは決算だけで±13〜15%の値動きを想定。2011年以降で最大。プットの方が高い。</div>
+<div><b>カギはQ3の売上ガイダンス</b>年間900億ドル以上の目標を守るには、下期は前年比+35〜37%への加速が必要（計算）。</div>
+<div><b>OpenAIの答えは電話会議で出る</b>OpenAIとの契約は2027年開始で、今回の数字には出ない。7時の発言が本番。</div>
+</div>
+</div>
+
+<div class="card">
+<div class="kick">今の状況（moomoo 12/14 11:01 JST）</div>
+<div class="stats">
+<div class="st"><div class="l">金曜終値</div><div class="v">$97.18</div></div>
+<div class="st"><div class="l">夜間（月曜朝）</div><div class="v">$98.3</div></div>
+<div class="st"><div class="l">決算の想定変動</div><div class="v">±14%</div></div>
+<div class="st"><div class="l">5年CDS</div><div class="v dn">400bp超</div></div>
+<div class="st"><div class="l">格付け（S&amp;P）</div><div class="v">BBB-</div></div>
+<div class="st"><div class="l">プット÷コール建玉</div><div class="v">2.1</div></div>
+</div>
+<div class="term"><b>CDS</b>：借金が返されない場合に備える保険料。400bpは「100億ドルの社債を守るのに年4億ドル」かかる水準で、過去最高。市場関係者は5年以内の倒産確率およそ30%に相当すると説明。</div>
+<div class="term"><b>BBB-</b>：投資適格の一番下。一段下がるとジャンク債になり、投資適格しか持てないファンドが社債を売る必要が出る。S&amp;P・ムーディーズとも見通しはネガティブ。</div>
+<h3>12/4の急落（-9.4%）の理由</h3>
+<p style="font-size:13.5px">OpenAIの11月末の年換算売上が約500億ドルで、9月からほぼ横ばい、社内目標より約2割低いとWSJが報道。OpenAI側は1,300億ドル超の資金があると反論。</p>
+<p class="note">空売りは少ない（11/13時点 5,237万株、買い戻しに1.1日分）。プットの多さは空売りではなく、株や社債を持つ人の保険とみる方が自然。</p>
+</div>
+
+<div class="card">
+<div class="kick">決算の数字</div>
+<h2>会社予想と市場予想</h2>
+<table>
+<tr><th>項目</th><th>会社予想</th><th>市場予想</th></tr>
+<tr><td>売上</td><td class="n">+30〜34%</td><td class="n">約213億ドル</td></tr>
+<tr><td>クラウド売上</td><td class="n">+65〜71%</td><td class="n">134.1億ドル（JPM）</td></tr>
+<tr><td>IaaS（インフラ）</td><td>—</td><td class="n">+122〜123%</td></tr>
+<tr><td>調整後EPS</td><td class="n">$1.85〜1.93</td><td class="n">$1.89</td></tr>
+<tr><td>年間設備投資</td><td class="n">900〜950億ドル</td><td>据え置き予想（JPM）</td></tr>
+</table>
+<div class="term"><b>RPO（受注残）</b>：契約済みで、まだ売上になっていない金額。今は6,640億ドルで、うち約3,000億ドルがOpenAI。12か月以内に売上になるのは約13%（約860億ドル）。</div>
+<p class="note">EPSが前年（$2.26）より低く見えるのは、前年にAmpere株の売却益27億ドルが乗っていたため。</p>
+<h3>前回（第1四半期）の実績</h3>
+<table>
+<tr><td>売上</td><td class="n">193億ドル（+30%）</td></tr>
+<tr><td>設備投資</td><td class="n">285億ドル（正味180億ドル）</td></tr>
+<tr><td>FCF</td><td class="n dn">-54億ドル（前受金を除くと-168億ドル）</td></tr>
+<tr><td>有利子負債</td><td class="n">1,253億ドル</td></tr>
+</table>
+</div>
+
+<div class="card" id="score">
+<div class="kick">朝6:10の採点シート</div>
+<h2>数字を入れると10点満点で判定</h2>
+<div class="sbox"><span id="sc">–</span><span class="num" style="color:var(--sub)">/ 10</span><span id="jd"></span></div>
+<div id="fl" class="note" style="margin:0 0 6px">数字を入れると採点します</div>
+<div class="row"><div class="lb">売上（十億ドル）<small>良 ≥21.5 ／ 悪 &lt;20.9</small></div><input id="rev" type="number" step="0.01" inputmode="decimal" placeholder="21.3"><div class="chip" id="c-rev"></div></div>
+<div class="row"><div class="lb">クラウド成長率（%）<small>良 ≥70 ／ 悪 &lt;65</small></div><input id="cloud" type="number" step="0.1" inputmode="decimal" placeholder="68"><div class="chip" id="c-cloud"></div></div>
+<div class="row"><div class="lb">今期の設備投資（十億ドル）<small>良 ≤22 ／ 悪 &gt;28.5</small></div><input id="capq" type="number" step="0.1" inputmode="decimal" placeholder="22"><div class="chip" id="c-capq"></div></div>
+<div class="row"><div class="lb">年間の設備投資見通し</div><select id="capfy"><option value="">選ぶ</option><option value="down">引き下げ</option><option value="flat">据え置き</option><option value="up">引き上げ</option></select><div class="chip" id="c-capfy"></div></div>
+<div class="row"><div class="lb">受注残 RPO（十億ドル）×2<small>良 ≥690 ／ 悪 &lt;664</small></div><input id="rpo" type="number" step="1" inputmode="decimal" placeholder="664"><div class="chip" id="c-rpo"></div></div>
+<div class="row"><div class="lb">Q3売上ガイド（前年比%）×2<small>良 ≥36 ／ 悪 &lt;33</small></div><input id="q3" type="number" step="0.5" inputmode="decimal" placeholder="35"><div class="chip" id="c-q3"></div></div>
+<div class="row"><div class="lb">資金調達（電話会議）</div><select id="fin"><option value="">選ぶ</option><option value="keep">上限を維持</option><option value="none">言及なし</option><option value="more">追加の調達</option></select><div class="chip" id="c-fin"></div></div>
+<div class="row"><div class="lb">OpenAIへの言及（電話会議）</div><select id="oai"><option value="">選ぶ</option><option value="good">安心材料</option><option value="vague">あいまい</option><option value="bad">不安材料</option></select><div class="chip" id="c-oai"></div></div>
+<div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" id="clr">リセット</button></div>
+<h3>基準の根拠</h3>
+<table>
+<tr><td>売上</td><td>前年同期160.6億ドル × 会社予想+30〜34% = 209〜215億ドル</td></tr>
+<tr><td>設備投資</td><td>年間900〜950億 − 第1四半期285億 = 残り615〜665億。3四半期で割ると約210〜220億／四半期。正味では（700億上限 − 180億）÷3 ≒ 170億</td></tr>
+<tr><td>受注残</td><td>毎四半期、売上として消化されて減る。6,640億を超えていれば「新規契約が消化分を上回った」</td></tr>
+<tr><td>Q3ガイド</td><td>第1四半期193億 + 第2四半期約213億 = 約406億。年間900億には下期約494億が必要で、前年比+35〜37%のペース</td></tr>
+</table>
+<p class="note">7.5点以上は上振れ寄り、4点未満は下振れ寄り。線引きは会社予想とアナリスト予想から決めたもので、過去の決算での検証はしていない。</p>
+</div>
+
+<div class="card" id="lines">
+<div class="kick">価格の地図</div>
+<h2>ORCLのライン</h2>
+<div class="lad" id="lad"></div>
+<p class="note">オレンジの帯は決算だけで動く想定幅（±14%＝$83.6〜110.7）。12/18満期と12/24満期のIVの差から計算。20日線$106.8、50日線$121.3、200日線$148.9。</p>
+<h3>12/18満期の建玉（moomoo）</h3>
+<table>
+<tr><th>価格</th><th>コール</th><th>プット</th><th>意味</th></tr>
+<tr><td class="n">120</td><td class="n">18,498</td><td class="n">18,988</td><td>上の大きな節目</td></tr>
+<tr><td class="n">110</td><td class="n">14,081</td><td class="n">12,873</td><td>金曜にコールが6,702枚と一番売買された</td></tr>
+<tr><td class="n">105</td><td class="n">14,873</td><td class="n">15,029</td><td>12/10高値103.84のすぐ上</td></tr>
+<tr><td class="n">100</td><td class="n">11,473</td><td class="n">26,084</td><td>夜間で100.07まで上げて跳ね返された</td></tr>
+<tr><td class="n">95</td><td class="n">1,264</td><td class="n">18,594</td><td>金曜安値95.35</td></tr>
+<tr><td class="n">90</td><td class="n">1,467</td><td class="n">37,437</td><td>一番大きいプットの壁</td></tr>
+<tr><td class="n">80</td><td class="n">353</td><td class="n">18,702</td><td>想定下限の下</td></tr>
+</table>
+<h3>moomooで分かったこと</h3>
+<table>
+<tr><td>値動きの範囲</td><td>直近5日の終値は94.80〜99.35。ただし場中は12/7に92.27、12/10に103.84まで動いた</td></tr>
+<tr><td>ガンマ</td><td>全価格帯でマイナス。下げも上げも勢いがつきやすい。特に90・95・100の下でマイナスが大きく、95・90を割ると下げが速まりやすい</td></tr>
+<tr><td>マックスペイン</td><td>12/18満期は$106。ただ決算の動きの方がはるかに大きいので参考程度</td></tr>
+<tr><td>金曜の売買</td><td>12/18満期のコール27,072枚・プット25,639枚でほぼ同じ。コールは110・120に集中（上振れ狙いの買いの可能性。買いか売りかは不明）</td></tr>
+</table>
+<p class="note">ガンマは「ディーラーはコールを買い持ち・プットを売り持ち」という一般的な仮定での推定。</p>
+</div>
+
+<div class="card">
+<div class="kick">周りの銘柄（moomoo 金曜終値 → 月曜夜間）</div>
+<h2>周りと重ねたライン</h2>
+<table>
+<tr><th>銘柄</th><th>終値→夜間</th><th>下の支え</th><th>上の壁</th></tr>
+<tr><td>SPY</td><td class="n">705.3→<span class="up">708.7</span></td><td class="n">700</td><td class="n">724.7（ガンマ転換）</td></tr>
+<tr><td>QQQ</td><td class="n">640.6→<span class="up">641.5</span></td><td class="n">635〜640</td><td class="n">658.2（ガンマ転換）</td></tr>
+<tr><td>SOXX</td><td class="n">133.8→<span class="dn">133.1</span></td><td class="n">130 / 120</td><td class="n">141.4 / 145</td></tr>
+<tr><td>NVDA</td><td class="n">127.5→<span class="dn">126.8</span></td><td class="n">125 / 120</td><td class="n">130 / 140.9</td></tr>
+<tr><td>NBIS</td><td class="n">84.3→<span class="up">84.8</span></td><td class="n">80 / 75.6</td><td class="n">90 / 95</td></tr>
+<tr><td>CRWV</td><td class="n">40.8→<span class="up">40.9</span></td><td class="n">40 / 37.4</td><td class="n">45 / 50</td></tr>
+<tr><td>MU</td><td class="n">756.8→<span class="up">762.3</span></td><td class="n">698（20日線）</td><td class="n">819（50日線）</td></tr>
+</table>
+<p class="note">SPY・QQQ・SOXX・NVDAはどれもガンマ転換点より下＝相場全体が値動きの大きくなりやすい状態。HYG（社債ETF）は76.1で20日線付近と落ち着いており、信用不安はORCL個別の話。</p>
+<h3>読み方</h3>
+<p style="font-size:13.5px">金曜は半導体が買われ、ネオクラウド（借金で設備を作る会社）だけが売られた。きっかけはNVDAの報告書の「ネオクラウドは資金調達の遅れに直面」という警告と、Nscaleの建設縮小。ORCLは借金で作る側の代表なので、結果はNBIS・CRWVに波及しやすい。</p>
+<h3>今週の予定</h3>
+<table>
+<tr><td class="n">12/14 月</td><td>ORCL決算（引け後）</td></tr>
+<tr><td class="n">12/15 火</td><td>PPI</td></tr>
+<tr><td class="n">12/16 水</td><td>小売売上高・PMI</td></tr>
+<tr><td class="n">12/17 木</td><td>MU決算（引け後）</td></tr>
+<tr><td class="n">12/18 金</td><td>トリプルウィッチング（$90〜100が磁石になりやすい）</td></tr>
+</table>
+</div>
+
+<div class="card" id="scen">
+<div class="kick">決算後のシナリオ</div>
+<h2>3つのシナリオ</h2>
+<div class="sc"><div class="hd"><b class="up">上振れ +10%超</b><span class="num">$107〜116</span></div>
+<dl><dt>条件</dt><dd>設備投資据え置き・受注残増・OpenAI以外の新規契約</dd><dt>壁</dt><dd class="num">105 → 110 → 116（増資価格）→ 120</dd><dt>動き方</dt><dd>6:10の初動では入らない。7時の会議後に$105を保てるか確認</dd><dt>波及</dt><dd>NBIS・CRWVの買い戻し。NBISは保てているのを確かめてから</dd></dl></div>
+<div class="sc"><div class="hd"><b>想定内 ±5%</b><span class="num">$92〜102</span></div>
+<dl><dt>条件</dt><dd>ほぼ予想どおり</dd><dt>壁・支え</dt><dd class="num">100 / 95・90</dd><dt>動き方</dt><dd>IVがしぼみ、金曜まで$90〜100で往復しやすい。デイトレ向き</dd><dt>波及</dt><dd>焦点が木曜のMUへ移る</dd></dl></div>
+<div class="sc"><div class="hd"><b class="dn">下振れ -10%超</b><span class="num">$81〜87</span></div>
+<dl><dt>条件</dt><dd>設備投資の上振れ・追加調達・OpenAI不安</dd><dt>支え</dt><dd class="num">92.3 → 90（最大の壁）→ 85 → 80</dd><dt>動き方</dt><dd>初日は拾わない。過去は翌日以降も下げが続いた</dd><dt>波及</dt><dd>CRWV $40・NBIS $73.5を試すか。NVDA $125.5が守れるか</dd></dl></div>
+<h3>過去4回の決算の翌日</h3>
+<table>
+<tr><th>決算</th><th>翌日</th><th>反応した材料</th></tr>
+<tr><td>2025年12月</td><td class="n dn">-10.8%</td><td>売上未達＋設備投資の上方修正（電話会議）。翌日さらに-3.4%</td></tr>
+<tr><td>2026年3月</td><td class="n up">約+9%</td><td>予想超え。資金は2月に調達済み</td></tr>
+<tr><td>2026年6月</td><td class="n dn">-8.5%</td><td>予想超えでも400億ドルの調達を発表</td></tr>
+<tr><td>2026年9月</td><td class="n dn">-1.7%</td><td>予想超え。その後じわじわ-24%</td></tr>
+</table>
+<p class="note">時間外の方向がそのまま翌日終値まで続いた（2025年12月・2026年3月・6月）。今回は資金調達を決算前に済ませた点が3月と同じ形。</p>
+<h3>明日の時間割（日本時間）</h3>
+<table>
+<tr><td class="n">6:10</td><td>決算発表（時間外）→ 採点シートの数字を入力</td></tr>
+<tr><td class="n">7:00</td><td>電話会議 → 資金調達・OpenAIを入力</td></tr>
+<tr><td class="n">10:00〜18:00</td><td>夜間取引。初動が保たれているか</td></tr>
+<tr><td class="n">18:00〜</td><td>プレマーケット。NBIS・CRWVのつられ方</td></tr>
+<tr><td class="n">23:30〜</td><td>通常取引。シナリオのライン</td></tr>
+</table>
+<h3>今夜（決算前の通常取引）</h3>
+<p style="font-size:13.5px">終値ベースでは$95〜100、場中は$92〜104まで振れている。$100は夜間で一度跳ね返された。6:00の引けまでに手じまえば決算をまたがずに済む。ガンマがマイナスなので、$95を割ると下げが速まりやすい点に注意。</p>
+</div>
+
+<div class="card">
+<div class="kick">弱いところ</div>
+<table>
+<tr><td>価格・建玉</td><td>moomooの12/14 11:01（JST）時点。建玉は金曜終了時点で、今夜の取引で変わる</td></tr>
+<tr><td>決算の数字・信用・OpenAI</td><td>ウェブの情報（12/8〜13時点）</td></tr>
+<tr><td>過去の傾向</td><td>決算4回分のみで統計としては弱い</td></tr>
+<tr><td>採点の基準</td><td>私が決めた線引きで、未検証</td></tr>
+</table>
+<h3>出典</h3>
+<ol class="src">
+<li><a href="https://www.morningstar.com/stocks/what-watch-oracle-earnings-amid-ai-financing-worries">Morningstar：What to Watch in Oracle Earnings</a></li>
+<li><a href="https://en.spaziocrypto.com/markets/oracle-q2-fy2027-earnings-december-14-ai-revenue-capex-cash-flow/">Oracle Q2 FY2027 Earnings Guide（Q1実績・予想）</a></li>
+<li><a href="https://www.tikr.com/blog/options-price-a-15-swing-in-oracle-after-earnings-the-biggest-since-2011-buckle-up">TIKR：Options Price a 15% Swing</a></li>
+<li><a href="https://www.home.saxo/en-sg/content/articles/options/oracle-earnings-a-wider-priced-range-than-recent-seasons-and-puts-still-cost-more-than-calls-11122026">Saxo：ストラドルと移動平均</a></li>
+<li><a href="https://tradestie.com/news/orcl-earnings-dec-14-67-expected-move-189-eps-on-deck-20261214/">Tradestie：建玉の壁と支持線</a></li>
+<li><a href="https://pro.thestreet.com/market-commentary/a-tech-bounce-and-an-oil-plunge-stabilize-indexes-but-cant-rescue-a-rough-week-for-stocks">TheStreet：12/11の相場まとめ</a></li>
+<li><a href="https://www.stockstracker.com/mobile/articles/279980">JPMorgan予想（StocksTracker）</a></li>
+<li><a href="https://www.tikr.com/blog/oracles-credit-swaps-imply-roughly-a-30-probability-of-default-in-five-years-shareholders-stand-behind-the-bondholders">TIKR：CDSと倒産確率</a></li>
+<li><a href="https://forklog.com/en/wsj-openai-misses-revenue-forecast-by-20/">WSJ報道（OpenAIの売上）</a></li>
+<li><a href="https://www.tikr.com/blog/nebius-sinks-7-as-nvidia-flags-neocloud-financing-delays-cramer-says-the-winnowing-out-is-beginning">TIKR：NVDAのネオクラウド警告</a></li>
+<li><a href="https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026">今週の予定（Schaeffer's）</a></li>
+</ol>
+</div>
+
+</main>
+
+<nav id="nav"><a href="#sum" class="on">要点</a><a href="#score">採点</a><a href="#lines">ライン</a><a href="#scen">シナリオ</a></nav>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+const lv=[[120,'12/18 コール・プット各1.9万枚','call'],[116,'11月の増資価格',''],[110,'12/18 コール1.4万枚・想定上限付近','call'],[105,'12/18 コール1.5万枚','call'],[100,'夜間で跳ね返された',''],[97.18,'金曜終値（夜間98.3）','now'],[95,'12/18 プット1.9万枚',''],[92.3,'12/7安値（20日安値）',''],[90,'12/18 プット3.7万枚（最大）','put'],[83.6,'想定下限（-14%）',''],[80,'12/18 プット1.9万枚','put']];
+const lad=document.getElementById('lad'),H=440,hi=122,lo=78,y=p=>(hi-p)/(hi-lo)*H;
+const band=document.createElement('div');band.className='band';band.style.top=y(110.7)+'px';band.style.height=(y(83.6)-y(110.7))+'px';lad.appendChild(band);
+const ax=document.createElement('div');ax.className='axis';lad.appendChild(ax);
+lv.forEach(([p,t,c])=>{const d=document.createElement('div');d.className='lv '+c;d.style.top=y(p)+'px';d.innerHTML='<span class="p">'+p+'</span><span class="dot"></span><span class="tx"></span>';d.querySelector('.tx').textContent=t;lad.appendChild(d)});
+
+const I=[{id:'rev',w:1,f:v=>v>=21.5?1:v>=20.9?.5:0},{id:'cloud',w:1,f:v=>v>=70?1:v>=65?.5:0},{id:'capq',w:1,f:v=>v<=22?1:v<=28.5?.5:0},{id:'capfy',w:1,m:{down:1,flat:.5,up:0}},{id:'rpo',w:2,f:v=>v>=690?1:v>=664?.5:0},{id:'q3',w:2,f:v=>v>=36?1:v>=33?.5:0},{id:'fin',w:1,m:{keep:1,none:.5,more:0}},{id:'oai',w:1,m:{good:1,vague:.5,bad:0}}];
+const C={1:['良','g'],.5:['中','m'],0:['悪','b']};
+const sc=document.getElementById('sc'),jd=document.getElementById('jd'),fl=document.getElementById('fl');
+function u(){let s=0,fw=0;I.forEach(it=>{const el=document.getElementById(it.id),c=document.getElementById('c-'+it.id);let r=null;if(el.value!==''){if(it.m)r=it.m[el.value];else{const v=parseFloat(el.value);if(!isNaN(v))r=it.f(v)}}
+if(r==null){c.textContent='';c.className='chip';return}fw+=it.w;s+=r*it.w;c.textContent=C[r][0];c.className='chip '+C[r][1]});
+if(!fw){sc.textContent='–';jd.textContent='';fl.textContent='数字を入れると採点します';return}
+sc.textContent=(Math.round(s*10)/10).toFixed(1);sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');setTimeout(()=>sc.classList.remove('pop'),300);
+fl.textContent='入力済み '+fw+' / 10点分'+(fw<10?'（途中経過）':'');
+const p=s/fw*10;if(p>=7.5){jd.textContent='上振れ寄り';jd.style.color='var(--up)'}else if(p>=4){jd.textContent='想定内';jd.style.color='var(--sub)'}else{jd.textContent='下振れ寄り';jd.style.color='var(--dn)'}}
+I.forEach(it=>{const el=document.getElementById(it.id);el.addEventListener('input',u);el.addEventListener('change',u)});
+document.getElementById('clr').addEventListener('click',()=>{I.forEach(it=>document.getElementById(it.id).value='');u()});
+
+const secs=['sum','score','lines','scen'].map(id=>document.getElementById(id)),links=[...document.querySelectorAll('nav a')];
+addEventListener('scroll',()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
+</script>
+</body>
+</html>

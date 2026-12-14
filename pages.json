@@ -1,70 +1,88 @@
 [
  {
   "category": "stocks",
-  "title": "12月第3週のシナリオ（12/14〜12/18）",
+  "group": "銘柄分析",
+  "title": "決算前 ORCL FY27 Q2",
+  "note": "12/15朝6:10発表。朝の採点シート（数字を入れると10点満点で判定）、moomooの建玉とライン、3つのシナリオ、NBIS・CRWV・NVDAへの波及",
+  "file": "stocks/orcl-q2-fy27.html",
+  "date": "2026-12-14"
+ },
+ {
+  "category": "stocks",
+  "group": "シナリオ",
+  "title": "週のシナリオ 12/14〜12/18",
   "note": "SPY 700が大事な理由、3つの道（戻り・行き来・二番底）、金曜の5分足、先週の答え合わせ、壁と支え",
   "file": "stocks/scenario-1214.html",
   "date": "2026-12-14"
  },
  {
   "category": "stocks",
-  "title": "2018年12月と今（SPY・SOXX・ダウ）",
+  "group": "解説・比較",
+  "title": "比較 2018年12月と今",
   "note": "2018年12月の日ごとの動き（出来事つき）と、今年をFOMCの日で揃えて重ねた線。似てる・違うの比較と、2018年の底で出たサイン",
   "file": "stocks/dec2018-vs-2026.html",
   "date": "2026-12-11"
  },
  {
   "category": "stocks",
-  "title": "SPY・QQQ・SOXXとは",
+  "group": "解説・比較",
+  "title": "解説 SPY・QQQ・SOXXの違い",
   "note": "3本のETFの中身と違い。ハイテク・成長株・半導体という言葉の違い、上位銘柄、経費率、値動きの大きさ、似たETF。下のタブで切り替え",
   "file": "stocks/etf-basics.html",
   "date": "2026-12-11"
  },
  {
   "category": "stocks",
-  "title": "今夜のシナリオ（12/10 CPI後）",
+  "group": "シナリオ",
+  "title": "当日のシナリオ 12/10 CPI後",
   "note": "CPI後の分かれ目はSPY 715。崩れ・拾われる・もみ合いの3択と、過去の似た日（12月のタカ派FOMC翌日、CPIの日の下げ始まり）、壁と支え",
   "file": "stocks/tonight-1210.html",
   "date": "2026-12-10"
  },
  {
   "category": "stocks",
-  "title": "FOMCの夜（12/10）",
+  "group": "イベント",
+  "title": "結果まとめ 12/10 FOMCとCPI",
   "note": "FOMCの結果（点図はタカ派・来年あと2回）とCPI（コア+0.245%）。AVGO・NVDA 10-Q、地図の壁と支え、過去のFOMCの日の深掘り付き",
   "file": "stocks/fomc-1210.html",
   "date": "2026-12-10"
  },
  {
   "category": "stocks",
-  "title": "雇用統計のきほん（12/4）",
+  "group": "解説・比較",
+  "title": "解説 雇用統計のきほん",
   "note": "雇用統計とは・利上げと株のつながり・数字ごとの株の動き。スライダーで数字を動かして見られる",
   "file": "stocks/nfp-1204.html",
   "date": "2026-12-04"
  },
  {
   "category": "stocks",
-  "title": "12月第1週シナリオ（12/4更新）",
+  "group": "シナリオ",
+  "title": "週のシナリオ 12/1〜12/4",
   "note": "今週のシナリオ・NVDA・下げの種類をタブで切り替え。雇用統計の分かれ道と、下げの見分け方・くくり別の下げやすさ",
   "file": "stocks/scenario-1201.html",
   "date": "2026-12-04"
  },
  {
   "category": "stocks",
-  "title": "テックイベント暦 11/29〜12/25",
+  "group": "イベント",
+  "title": "予定表 テックイベント 11/29〜12/25",
   "note": "決算・FOMC・CPI・カンファ・学会のカレンダー。12/3–4の結果まとめ付き。今週の山場は12/10（FOMC・AVGO・CPI）",
   "file": "stocks/tech-events-dec.html",
   "date": "2026-12-14"
  },
  {
   "category": "stocks",
-  "title": "NVIDIA決算 直前ブリーフ",
+  "group": "銘柄分析",
+  "title": "決算前 NVDA FY27 Q3",
   "note": "FY2027 Q3。合格ライン、シナリオ、6:20と7:00の確認項目",
   "file": "stocks/nvda-q3-fy27.html",
   "date": "2026-11-17"
  },
  {
   "category": "stocks",
-  "title": "AI株ノート",
+  "group": "銘柄分析",
+  "title": "ノート AI株",
   "note": "決算カレンダー、NBIS影響度、業界マップ、相場メモ",
   "file": "stocks/ai-note.html",
   "date": "2026-11-16"
