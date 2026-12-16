@@ -14,13 +14,11 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:light-
 .lock input{border:1px solid light-dark(#d9dcea,#2b2f4c);background:light-dark(#fff,#181b30);color:inherit;letter-spacing:.2em}
 .lock button{border:0;background:light-dark(#3340c9,#8b96ff);color:light-dark(#fff,#0f1120);font-weight:700;cursor:pointer}
 .lock p{margin:0;color:light-dark(#b3261e,#ff8a80);font-size:14px}
-a{position:fixed;left:12px;bottom:14px;color:inherit;font-size:13px}
 @keyframes in{from{opacity:0;transform:scale(.92)}}
 </style>
 </head>
 <body>
 <div id="box"><p class="lockmsg">開いています…</p></div>
-<a href="../../index.html">← ライブラリ</a>
 <script src="../../lock.js"></script>
 <script>
 libUnlock('page.enc',document.getElementById('box')).then(function(html){document.open();document.write(html);document.close()})
