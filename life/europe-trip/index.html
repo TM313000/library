@@ -23,8 +23,9 @@ a{position:fixed;left:12px;bottom:14px;color:inherit;font-size:13px}
 <a href="../../index.html">← ライブラリ</a>
 <script src="../../lock.js"></script>
 <script>
-libUnlock('page.enc',document.getElementById('box')).then(function(html){document.open();document.write(html);document.close()})
+libUnlock('page.enc',document.getElementById('box')).then(function(html){document.open();document.write(html+'<script src="../../share.js"><\/script>');document.close()})
  .catch(function(){document.getElementById('box').innerHTML='<p>読み込めませんでした。電波の状態を確かめて、もう一度開いてください。</p>'});
 </script>
+<script src="../../share.js"></script>
 </body>
 </html>

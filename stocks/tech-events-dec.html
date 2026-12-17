@@ -241,5 +241,6 @@ const show=()=>hls.querySelectorAll(".hl").forEach(e=>e.classList.add("in"));
 if("IntersectionObserver" in window){const io=new IntersectionObserver(en=>{if(en.some(e=>e.isIntersecting)){show();io.disconnect()}},{threshold:.15});io.observe(hls)}else show();
 }
 </script>
+<script src="../share.js" defer></script>
 </body>
 </html>

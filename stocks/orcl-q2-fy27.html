@@ -303,5 +303,6 @@ document.getElementById('clr').addEventListener('click',()=>{I.forEach(it=>docum
 const secs=['sum','score','lines','scen'].map(id=>document.getElementById(id)),links=[...document.querySelectorAll('nav a')];
 addEventListener('scroll',()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
 </script>
+<script src="../share.js" defer></script>
 </body>
 </html>

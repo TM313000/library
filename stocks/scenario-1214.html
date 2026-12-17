@@ -363,5 +363,6 @@ window.onTab=p=>{if(p==='f')chart();if(p==='p')requestAnimationFrame(()=>documen
  if(t>0){const h=Math.floor(t/36e5),m=Math.floor(t/6e4)%60;$('cd').textContent='ORCL決算まで '+h+':'+String(m).padStart(2,'0');setTimeout(tick,30000)}
  else{const u=Date.UTC(2026,11,17,21,0)-Date.now();$('cd').textContent=u>0?'MU決算まで '+Math.floor(u/36e5)+'時間':'MU決算 発表済み'}})();
 </script>
+<script src="../share.js" defer></script>
 </body>
 </html>
