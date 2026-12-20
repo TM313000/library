@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>テックイベント暦 11/29〜12/25</title>
+<title>テックイベント暦 11/29〜12/31</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -95,7 +95,7 @@ button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 </head>
 <body>
 <main class="band">
-<h1>テックイベント<span>11/29 – 12/25</span></h1>
+<h1>テックイベント<span>11/29 – 12/31</span></h1>
 <div class="bar" role="group" aria-label="絞り込み">
 <button data-f="all" aria-pressed="true">すべて</button>
 <button data-f="s" aria-pressed="false"><i style="background:var(--s)"></i>株</button>
@@ -103,7 +103,7 @@ button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 <button data-f="a" aria-pressed="false"><i style="background:var(--a)"></i>学会</button>
 </div>
 <div class="cal first" id="cal"></div>
-<section class="rev" id="rev"><h2>ここまで</h2><p class="sub">12/9–12/11（米国）の結果</p><div class="rg" id="rg"></div><p class="take" id="take"></p></section>
+<section class="rev" id="rev"><h2>ここまで</h2><p class="sub">12/14–12/18（米国）の結果</p><div class="rg" id="rg"></div><p class="take" id="take"></p></section>
 <div class="hls" id="hls"></div>
 <p class="foot">時刻は日本時間　ピンク枠＝山場　薄い色＝開催期間中</p>
 </main>
@@ -155,25 +155,35 @@ const E=[
 {d:"12-11",k:"s",n:"日本SQ",t:"日本のメジャーSQ",jst:"12/11 朝",p:"日経の値が飛びやすい"},
 {d:"12-11",k:"s",n:"NDX入替",t:"Nasdaq-100 入れ替え発表",jst:"12/12 6:00〜",p:"確定。Anthropic採用は決定済み。CRWV除外の観測。反映は12/21",r:"CRWV除外。Anthropic・GM・ヒルトンなど5社を採用。NBISは残る。反映は12/21"},
 {d:"12-12",e:"12-16",k:"a",n:"IEDM",t:"IEEE IEDM",p:"半導体デバイス学会"},
-{d:"12-14",k:"s",n:"ORCL決算",t:"Oracle 決算",jst:"12/15 6時台（会見7:00）",p:"確定。AIデータセンター投資とその資金繰り。値動きの見込みは±14%"},
-{d:"12-15",k:"s",n:"米PPI",t:"米PPI",jst:"22:30",p:"卸売の物価。強いと1月の利上げ観測が強まる"},
-{d:"12-16",k:"s",n:"小売売上高",t:"米小売売上高",jst:"22:30",p:"年末商戦（11月分）。予想 前月比0.0%・コア−0.1%"},
-{d:"12-17",k:"s",n:"MU決算",t:"Micron 決算",jst:"12/18 6:00（会見6:30）",p:"確定。AI向けメモリ。粗利益率86.25%（会社が来年度の底と説明）を保てるか"},
-{d:"12-17",e:"12-18",k:"s",n:"日銀会合",t:"日銀 金融政策決定会合",jst:"結果 12/18 昼",p:"1.5%へ利上げの方針と報道。円相場に影響"},
-{d:"12-18",k:"s",n:"SQ",t:"米メジャーSQ",jst:"12/19 6:00 引け",p:"3か月ごとの満期が重なる日。引けにNasdaq-100入れ替えの売買も集中"},
-{d:"12-17",k:"s",n:"英欧の金利",t:"英国・ユーロ圏の金利発表",jst:"21:00 / 22:15",p:"どちらも利上げの予想"},
-{d:"12-17",k:"s",n:"商務長官",t:"ラトニック商務長官 上院公聴会",jst:"23:00〜",p:"公開。AI半導体の輸出規制。NVDAに関係"},
-{d:"12-17",k:"s",n:"NKE・ACN",t:"Nike・Accenture 決算",jst:"ACN 寄り前 / NKE 12/18 6時台",p:"消費とITサービス"},
+{d:"12-14",k:"s",n:"ORCL決算",t:"Oracle 決算",jst:"12/15 6時台（会見7:00）",p:"確定。AIデータセンター投資とその資金繰り。値動きの見込みは±14%",r:"売上221億ドル・利益とも予想超え。クラウド+80%。翌日+9.9%、週+24%",up:1},
+{d:"12-15",k:"s",n:"米PPI",t:"米PPI",jst:"22:30",p:"卸売の物価。強いと1月の利上げ観測が強まる",r:"コアが前月比+0.4%と強め。1月の利上げ確率が上がり、S&P −1.3%（4月以来の安値）",dn:1},
+{d:"12-16",k:"s",n:"小売売上高",t:"米小売売上高",jst:"22:30",p:"年末商戦（11月分）。予想 前月比0.0%・コア−0.1%",r:"前月比0.0%（予想どおり）。ガソリンを除くと+0.5%"},
+{d:"12-17",k:"s",n:"MU決算",t:"Micron 決算",jst:"12/18 6:00（会見6:30）",p:"確定。AI向けメモリ。粗利益率86.25%（会社が来年度の底と説明）を保てるか",r:"売上636億ドルで過去最高・見通しも予想超え。それでも翌日 −6.2%",dn:1},
+{d:"12-17",e:"12-18",k:"s",n:"日銀会合",t:"日銀 金融政策決定会合",jst:"結果 12/18 昼",p:"1.5%へ利上げの方針と報道。円相場に影響",r:"0.25%上げて1.5%（7対2）。31年ぶりの高さ"},
+{d:"12-18",k:"s",n:"SQ",t:"米メジャーSQ",jst:"12/19 6:00 引け",p:"3か月ごとの満期が重なる日。引けにNasdaq-100入れ替えの売買も集中",r:"過去最大の満期。S&P +1.5%で全業種が上げ。週間でS&P +3.3%、Nasdaq +5.5%",up:1},
+{d:"12-15",k:"s",n:"NVDA中国",t:"NVDA 中国向け出荷を一部停止（ロイター）",p:"規制に沿った製品も止めたと報道",r:"NVDA −3.6%、52週安値。高値から−50%",dn:1},
+{d:"12-17",k:"s",n:"NVDA新方式",t:"NVDA 海外のサーバーを自社で持ち、貸して収入を分ける案（ブルームバーグ）",p:"資金と輸出規制の両方の不安を和らげる形",r:"NVDA +11.8%、AMD +11.6%",up:1},
+{d:"12-18",k:"s",n:"Anthropic",t:"Anthropic 時価総額2兆ドル超え",p:"Nasdaq-100に入る前の最終日",r:"+12%（155ドル）。引けに指数の買い",up:1},
+{d:"12-17",k:"s",n:"英欧の金利",t:"英国・ユーロ圏の金利発表",jst:"21:00 / 22:15",p:"どちらも利上げの予想",r:"ユーロ圏は利上げ。英国は5対4で据え置き"},
+{d:"12-17",k:"s",n:"商務長官",t:"ラトニック商務長官 上院公聴会",jst:"23:00〜",p:"公開。AI半導体の輸出規制。NVDAに関係",r:"新しい規制の話は出ず。NVDA +11.8%、半導体指数は2日で+15%（2002年以来）",up:1},
+{d:"12-17",k:"s",n:"NKE・ACN",t:"Nike・Accenture 決算",jst:"ACN 寄り前 / NKE 12/18 6時台",p:"消費とITサービス",r:"NKEは翌日 −6.7%",dn:1},
 {d:"12-20",k:"s",n:"NDX反映",t:"Nasdaq-100 入れ替え 反映",jst:"12/21 寄り前",p:"CRWVが外れ、Anthropicなどが入る"},
+{d:"12-22",k:"s",n:"消費者信頼感",t:"米消費者信頼感（12月）",jst:"12/23 0:00",p:"予想101.5（前回103.3）"},
+{d:"12-23",k:"s",n:"PCE・GDP",t:"米PCE物価・7〜9月期GDP確報・耐久財受注",jst:"22:30",p:"今週の山場。コアPCE予想 前月比+0.2%。0.3%以上なら1月利上げがほぼ確実と見られやすい"},
+{d:"12-24",k:"s",n:"失業保険",t:"米失業保険申請件数",jst:"22:30",p:"短縮取引の日"},
+{d:"12-29",k:"s",n:"年末",t:"米国株 年末の取引",p:"年末の手じまい・税金対策の売買が出やすい"},
+{d:"12-30",k:"s",n:"議事要旨",t:"FOMC議事要旨（12/8〜9の会合）",jst:"12/31 4:00",p:"1月の利上げにどれだけ前向きだったかの手がかり"},
+{d:"12-30",k:"s",n:"大納会",t:"東証 大納会",p:"日本株の今年最後の取引"},
+{d:"12-31",k:"s",n:"大みそか",t:"米失業保険・シカゴPMI",jst:"22:30 / 23:45",p:"今年最後の取引日"},
 {d:"12-24",k:"s",n:"短縮取引",t:"米市場 短縮取引（クリスマスイブ）",jst:"12/25 3:00終了",p:"薄商い。サンタラリーの期間（12/24〜1/5）が始まる"},
 {d:"12-25",k:"s",n:"休場",t:"米市場 休場（クリスマス）",p:"株式市場はお休み"}
 ];
-const HOT=["12-14","12-17","12-18"],TODAY="12-14",WD="日月火水木金土";
+const HOT=["12-23","12-24","12-30"],TODAY="12-21",WD="日月火水木金土";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const key=x=>String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
 const toD=s=>{const[m,d]=s.split("-").map(Number);return new Date(2026,m-1,d)};
 const fmt=s=>{const[m,d]=s.split("-").map(Number);return m+"/"+d};
-const DAYS=[];for(let x=toD("11-29");x<=toD("12-26");x.setDate(x.getDate()+1))DAYS.push(key(x));
+const DAYS=[];for(let x=toD("11-29");x<=toD("12-31");x.setDate(x.getDate()+1))DAYS.push(key(x));
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let filt="all",sel=null,busy=false;
 const dayEv=k=>{const x=toD(k),l=E.filter(e=>(filt==="all"||e.k===filt)&&(e.e?toD(e.d)<=x&&x<=toD(e.e):e.d===k));return l.filter(e=>!e.e||e.d===k).concat(l.filter(e=>e.e&&e.d!==k))};
@@ -183,7 +193,7 @@ const cal=$("cal"),ov=$("ov"),card=$("card");
 function drawCal(){
  let h=[...WD].map((w,i)=>`<div class="wd${i===0?" su":i===6?" sa":""}">${w}</div>`).join("");
  const s=new Date(2026,10,29);
- for(let i=0;i<28;i++){const x=new Date(s);x.setDate(s.getDate()+i);const k=key(x),inR=DAYS.includes(k);
+ for(let i=0;i<35;i++){const x=new Date(s);x.setDate(s.getDate()+i);const k=key(x),inR=DAYS.includes(k);
   const md=x.getDate()===1||i===0?`<span class="m">${x.getMonth()+1}月</span>`:"";
   if(!inR){h+=`<div class="cell out" style="--i:${i}"><span class="num">${x.getDate()}${md}</span></div>`;continue}
   const l=dayEv(k),cont=e=>e.e&&e.d!==k?" span":"";
@@ -229,11 +239,11 @@ card.addEventListener("touchstart",ev=>{tx=ev.touches[0].clientX},{passive:true}
 card.addEventListener("touchend",ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)step(dx<0?1:-1)},{passive:true});
 document.querySelectorAll(".bar button").forEach(b=>b.addEventListener("click",()=>{filt=b.dataset.f;document.querySelectorAll(".bar button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cal.classList.remove("first");drawCal()}));
 drawCal();
-const RV=[["FOMC","利上げ・2027年あと2回","点図はタカ派","d","↓"],["AVGO","売上・AI見通しとも予想超え","金曜 +8.7%","u","↑"],["CPI","予想どおり（コア+0.245%）","2年金利↑","f","→"],["Nscale","データセンター工事を中断","AI資金不安で S&P −2.9%","d","↓"],["金曜","SPY 700の手前で反発","週間 S&P −3.2%・SOXL −11.7%","f","→"]];
+const RV=[["前半","コアPPI強め・NVDA中国出荷停止","S&P 4月以来の安値（火曜）","d","↓"],["ORCL","予想超え・クラウド+80%","翌日+9.9%、週+24%","u","↑"],["NVDA","新しい貸し方の案・公聴会は無難","木曜+11.8%","u","↑"],["MU","過去最高の決算","それでも−6.2%","d","↓"],["週間","3日で+5.9%","S&P +3.3%・SOXL +34%","u","↑"]];
 $("rg").innerHTML=RV.map((r,i)=>`<div class="ri" style="--i:${i}"><b>${esc(r[0])}</b><span class="ar ${r[3]}" style="--i:${i}">${r[4]}</span><p>${esc(r[1])}<br>${esc(r[2])}</p></div>`).join("");
-$("take").textContent="利上げの見通しとAIの資金不安で週−3%。金曜は調整入り（高値から−10%）の手前で持ちこたえた";
+$("take").textContent="前半は物価と利上げの不安で700割れ。木曜からAI資金不安が和らぎ、3日で+5.9%。ただFRBは利上げ姿勢（1月利上げ確率86%）";
 const rv=$("rev");if("IntersectionObserver" in window){const io2=new IntersectionObserver(en=>{if(en.some(e=>e.isIntersecting)){rv.classList.add("in");io2.disconnect()}},{threshold:.15});io2.observe(rv)}else rv.classList.add("in");
-const HL=[{k:"12-14",d:"12/15",w:"火",it:[["6:05","ORCL 決算"],["22:30","米PPI"]]},{k:"12-16",d:"12/16",w:"水 夜",it:[["22:30","小売売上高"],["23:15","鉱工業生産"]]},{k:"12-17",d:"12/17",w:"木 夜",it:[["21:00","英・欧の金利"],["23:00","商務長官 公聴会"]]},{k:"12-18",d:"12/18〜19",w:"金・土",it:[["6:00","MU 決算"],["昼","日銀"],["夜","米メジャーSQ"]]}];
+const HL=[{k:"12-21",d:"12/21",w:"月 夜",it:[["23:30","NDX 入れ替え反映"]]},{k:"12-23",d:"12/23",w:"水 夜",it:[["22:30","PCE・GDP・耐久財"]]},{k:"12-24",d:"12/25",w:"金",it:[["3:00","米 短縮取引で終了"],["終日","米 休場"]]},{k:"12-30",d:"12/31",w:"木",it:[["4:00","FOMC議事要旨"],["22:30","失業保険"]]}];
 const hls=$("hls");
 hls.innerHTML=HL.map((x,i)=>`<button class="hl" style="--i:${i}" data-k="${x.k}"><span class="hd">${x.d}<small>${x.w}</small></span>${x.it.map((t,j)=>`<span class="hi" style="--j:${j}"><b>${t[0]}</b><span>${esc(t[1])}</span></span>`).join("")}</button>`).join("");
 hls.addEventListener("click",ev=>{const b=ev.target.closest(".hl");if(b)openCard(b.dataset.k,b)});

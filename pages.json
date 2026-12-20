@@ -1,6 +1,13 @@
 [
  {
   "category": "stocks",
+  "title": "12月第4週のシナリオ（12/21〜12/24）",
+  "note": "先週の答え合わせ（700割れから3日で+5.9%）、クリスマス週の3つの道、PCE、12月の残りの予定、壁と支え",
+  "file": "stocks/scenario-1221.html",
+  "date": "2026-12-21"
+ },
+ {
+  "category": "stocks",
   "group": "銘柄分析",
   "title": "決算前 ORCL FY27 Q2",
   "note": "12/15朝6:10発表。朝の採点シート（数字を入れると10点満点で判定）、moomooの建玉とライン、3つのシナリオ、NBIS・CRWV・NVDAへの波及",
@@ -66,10 +73,10 @@
  {
   "category": "stocks",
   "group": "イベント",
-  "title": "予定表 テックイベント 11/29〜12/25",
+  "title": "テックイベント暦 11/29〜12/31",
   "note": "決算・FOMC・CPI・カンファ・学会のカレンダー。12/3–4の結果まとめ付き。今週の山場は12/10（FOMC・AVGO・CPI）",
   "file": "stocks/tech-events-dec.html",
-  "date": "2026-12-14"
+  "date": "2026-12-21"
  },
  {
   "category": "stocks",
